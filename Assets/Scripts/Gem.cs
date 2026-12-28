@@ -17,14 +17,17 @@ public class Gem : MonoBehaviour
     public const float SelectedScale = 0.52f;
 
     public GemType Type { get; private set; }
+    public SpecialGemType Special { get; private set; }
     public int X { get; private set; }
     public int Y { get; private set; }
     public bool IsSelected => isSelected;
+    public bool IsSpecial => SpecialGemRules.IsSpecial(Special);
     public Color DisplayColor => spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
 
     private SpriteRenderer spriteRenderer;
     private Collider2D gemCollider;
     private bool isSelected;
+    private bool hintActive;
     private int animationVersion;
 
     private void Awake()
@@ -34,15 +37,21 @@ public class Gem : MonoBehaviour
 
     public void Initialize(int x, int y, GemType type)
     {
+        Initialize(x, y, type, SpecialGemType.None);
+    }
+
+    public void Initialize(int x, int y, GemType type, SpecialGemType special)
+    {
         CacheComponents();
         StopActiveAnimation();
 
         X = x;
         Y = y;
         Type = type;
+        Special = special;
         isSelected = false;
+        hintActive = false;
 
-        transform.localScale = Vector3.one * RestScale;
         transform.localRotation = Quaternion.identity;
 
         if (gemCollider != null)
@@ -50,15 +59,26 @@ public class Gem : MonoBehaviour
             gemCollider.enabled = true;
         }
 
-        ApplyRestColor();
+        ApplyVisualState();
         gameObject.name = $"Gem_{x}_{y}";
+    }
+
+    public void SetSpecial(SpecialGemType special)
+    {
+        Special = special;
+        ApplyVisualState();
     }
 
     public void SetSelected(bool selected)
     {
         isSelected = selected;
-        float scale = selected ? SelectedScale : RestScale;
-        transform.localScale = new Vector3(scale, scale, 1f);
+        ApplyScale();
+    }
+
+    public void SetHint(bool active)
+    {
+        hintActive = active;
+        ApplyScale();
     }
 
     public void SetPosition(int x, int y)
@@ -72,9 +92,10 @@ public class Gem : MonoBehaviour
     {
         StopActiveAnimation();
         isSelected = false;
-        transform.localScale = Vector3.one * RestScale;
+        hintActive = false;
+        Special = SpecialGemType.None;
         transform.localRotation = Quaternion.identity;
-        ApplyRestColor();
+        ApplyVisualState();
 
         if (gemCollider != null)
         {
@@ -180,12 +201,76 @@ public class Gem : MonoBehaviour
         }
     }
 
+    private void ApplyVisualState()
+    {
+        ApplyScale();
+        ApplyRestColor();
+        ApplySpecialMarker();
+    }
+
+    private void ApplyScale()
+    {
+        Vector3 scale = GetRestScale();
+        if (isSelected)
+        {
+            scale *= SelectedScale / RestScale;
+        }
+        else if (hintActive)
+        {
+            scale *= 1.12f;
+        }
+
+        transform.localScale = scale;
+    }
+
+    private Vector3 GetRestScale()
+    {
+        switch (Special)
+        {
+            case SpecialGemType.RocketHorizontal:
+                return new Vector3(0.56f, 0.34f, 1f);
+            case SpecialGemType.RocketVertical:
+                return new Vector3(0.34f, 0.56f, 1f);
+            case SpecialGemType.Bomb:
+                return new Vector3(0.52f, 0.52f, 1f);
+            case SpecialGemType.RoyalOrb:
+                return new Vector3(0.5f, 0.5f, 1f);
+            default:
+                return new Vector3(RestScale, RestScale, 1f);
+        }
+    }
+
     private void ApplyRestColor()
     {
-        if (spriteRenderer != null)
+        if (spriteRenderer == null)
         {
-            spriteRenderer.color = GemPalette.GetColor(Type);
+            return;
         }
+
+        if (Special == SpecialGemType.RoyalOrb)
+        {
+            spriteRenderer.color = new Color(1f, 0.92f, 0.45f, 1f);
+            return;
+        }
+
+        Color color = GemPalette.GetColor(Type);
+        if (Special == SpecialGemType.Bomb)
+        {
+            color = Color.Lerp(color, Color.white, 0.28f);
+        }
+        else if (SpecialGemRules.IsRocket(Special))
+        {
+            color = Color.Lerp(color, Color.white, 0.18f);
+        }
+
+        spriteRenderer.color = color;
+    }
+
+    private void ApplySpecialMarker()
+    {
+        transform.localRotation = Special == SpecialGemType.Bomb
+            ? Quaternion.Euler(0f, 0f, 45f)
+            : Quaternion.identity;
     }
 
     private void StopActiveAnimation()

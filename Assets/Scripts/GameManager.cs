@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
 
         boardManager.MatchesCleared += HandleMatchesCleared;
         boardManager.BoardSettled += HandleBoardSettled;
+        boardManager.ScoreChanged += HandleScoreChanged;
+        boardManager.ComboChanged += HandleComboChanged;
+        boardManager.MovesChanged += HandleMovesChanged;
     }
 
     private void OnDisable()
@@ -40,6 +43,9 @@ public class GameManager : MonoBehaviour
 
         boardManager.MatchesCleared -= HandleMatchesCleared;
         boardManager.BoardSettled -= HandleBoardSettled;
+        boardManager.ScoreChanged -= HandleScoreChanged;
+        boardManager.ComboChanged -= HandleComboChanged;
+        boardManager.MovesChanged -= HandleMovesChanged;
     }
 
     private static void ApplyPortraitLock()
@@ -53,11 +59,21 @@ public class GameManager : MonoBehaviour
 
     private void HandleMatchesCleared(int clearedCount)
     {
-        // Score, combo and objective systems will subscribe in a later phase.
     }
 
     private void HandleBoardSettled()
     {
-        // Level fail/win evaluation will subscribe in a later phase.
+    }
+
+    private void HandleScoreChanged(int score)
+    {
+    }
+
+    private void HandleComboChanged(int combo)
+    {
+    }
+
+    private void HandleMovesChanged(int remainingMoves)
+    {
     }
 }

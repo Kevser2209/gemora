@@ -82,6 +82,8 @@ public sealed class BoardInput : MonoBehaviour
             return;
         }
 
+        boardManager.NotifyPlayerInteraction();
+
         gestureActive = true;
         swipeConsumed = false;
         activePointerId = pointerId;

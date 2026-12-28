@@ -68,6 +68,26 @@ public sealed class VisualEffectsController : MonoBehaviour
         effect.ParticleSystem.Play(true);
     }
 
+    public void PlaySpecialActivation(Vector3 worldPosition, SpecialGemType special, Color gemColor)
+    {
+        Color color = gemColor;
+        if (special == SpecialGemType.RoyalOrb)
+        {
+            color = new Color(1f, 0.92f, 0.45f, 1f);
+        }
+        else if (special == SpecialGemType.Bomb)
+        {
+            color = Color.Lerp(gemColor, Color.white, 0.35f);
+        }
+        else if (SpecialGemRules.IsRocket(special))
+        {
+            color = Color.Lerp(gemColor, Color.cyan, 0.25f);
+        }
+
+        PlayGemPop(worldPosition, color);
+        PlayGemPop(worldPosition, Color.white);
+    }
+
     private bool EnsurePool()
     {
         if (poolReady)

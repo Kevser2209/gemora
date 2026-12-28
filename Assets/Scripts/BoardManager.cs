@@ -21,19 +21,36 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private float refillDuration = 0.35f;
     [SerializeField] private float postClearDelay = 0.1f;
     [SerializeField] private float postRefillDelay = 0.15f;
+    [SerializeField] private float hintDelay = 5f;
+
+    [Header("Specials")]
+    [SerializeField] private int bombRadius = SpecialEffectResolver.DefaultBombRadius;
+    [SerializeField] private int maxCascadeWaves = 40;
+    [SerializeField] private int maxShuffleAttempts = BoardShuffler.DefaultMaxAttempts;
+
+    [Header("Scoring")]
+    [SerializeField] private ScoreConfig scoreConfig = new ScoreConfig();
 
     public int Width => width;
     public int Height => height;
     public float CellSize => cellSize;
     public bool IsBusy => isBusy;
+    public int Score => scoreModel != null ? scoreModel.Score : 0;
+    public int Combo => scoreModel != null ? scoreModel.Combo : 0;
+    public int RemainingMoves => scoreModel != null ? scoreModel.RemainingMoves : 0;
     public Gem.GemType?[,] TypeGrid => typeGrid;
 
     public event Action<int> MatchesCleared;
     public event Action BoardSettled;
+    public event Action<int> ScoreChanged;
+    public event Action<int> ComboChanged;
+    public event Action<int> MovesChanged;
 
     private Gem[,] gems;
     private Gem.GemType?[,] typeGrid;
+    private SpecialGemType[,] specialGrid;
     private bool[,] matchMask;
+    private BoardModel boardModel;
     private Gem selectedGem;
     private bool isBusy;
     private bool boardReady;
@@ -42,15 +59,29 @@ public class BoardManager : MonoBehaviour
     private Transform gemPoolRoot;
     private VisualEffectsController visualEffects;
     private BoardInput boardInput;
+    private DebugHud debugHud;
+    private ScoreModel scoreModel;
+    private float idleTimer;
+    private Gem hintFirst;
+    private Gem hintSecond;
     private readonly List<Coroutine> routineBuffer = new List<Coroutine>(64);
     private readonly List<Gem> matchedGemBuffer = new List<Gem>(64);
     private readonly List<MatchDetector.MatchGroup> matchGroups = new List<MatchDetector.MatchGroup>(16);
+    private readonly List<SpecialCreation> specialCreations = new List<SpecialCreation>(8);
+    private readonly HashSet<Vector2Int> clearCells = new HashSet<Vector2Int>();
+    private readonly HashSet<int> scoredCells = new HashSet<int>();
+    private readonly List<SpecialActivation> activations = new List<SpecialActivation>(16);
+    private readonly HashSet<int> activatedSpecials = new HashSet<int>();
 
     public IReadOnlyList<MatchDetector.MatchGroup> LastMatchGroups => matchGroups;
 
     private void Awake()
     {
         random = new System.Random(Environment.TickCount);
+        scoreModel = new ScoreModel(scoreConfig);
+        scoreModel.ScoreChanged += value => ScoreChanged?.Invoke(value);
+        scoreModel.ComboChanged += value => ComboChanged?.Invoke(value);
+        scoreModel.MovesChanged += value => MovesChanged?.Invoke(value);
         EnsureRuntimeCollaborators();
     }
 
@@ -59,10 +90,25 @@ public class BoardManager : MonoBehaviour
         InitializeBoard();
     }
 
+    private void Update()
+    {
+        if (!boardReady || isBusy)
+        {
+            return;
+        }
+
+        idleTimer += Time.deltaTime;
+        if (idleTimer >= hintDelay && hintFirst == null)
+        {
+            TryShowHint();
+        }
+    }
+
     private void OnDisable()
     {
         ReleaseInputLock();
         ClearSelection();
+        ClearHint();
     }
 
     public Vector3 GetCellWorldPosition(int x, int y, float z = 0f)
@@ -83,12 +129,20 @@ public class BoardManager : MonoBehaviour
         return gems[x, y];
     }
 
+    public void NotifyPlayerInteraction()
+    {
+        idleTimer = 0f;
+        ClearHint();
+    }
+
     public void SelectGem(Gem gem)
     {
         if (isBusy || gem == null || !boardReady)
         {
             return;
         }
+
+        NotifyPlayerInteraction();
 
         if (selectedGem == null)
         {
@@ -122,6 +176,8 @@ public class BoardManager : MonoBehaviour
         {
             return;
         }
+
+        NotifyPlayerInteraction();
 
         int targetX = gem.X + direction.x;
         int targetY = gem.Y + direction.y;
@@ -158,8 +214,15 @@ public class BoardManager : MonoBehaviour
             boardInput = gameObject.AddComponent<BoardInput>();
         }
 
+        debugHud = GetComponent<DebugHud>();
+        if (debugHud == null)
+        {
+            debugHud = gameObject.AddComponent<DebugHud>();
+        }
+
         boardInput.Bind(this, Camera.main);
         visualEffects.Initialize(gemPopEffectPrefab);
+        debugHud.Bind(this);
     }
 
     private void InitializeBoard()
@@ -172,7 +235,9 @@ public class BoardManager : MonoBehaviour
 
         gems = new Gem[width, height];
         typeGrid = new Gem.GemType?[width, height];
+        specialGrid = new SpecialGemType[width, height];
         matchMask = new bool[width, height];
+        boardModel = new BoardModel(width, height);
 
         CreateGemPool();
 
@@ -183,16 +248,16 @@ public class BoardManager : MonoBehaviour
             for (int y = 0; y < height; y++)
             {
                 Vector3 position = GetCellWorldPosition(x, y);
-
                 GameObject tile = Instantiate(tilePrefab, position, Quaternion.identity, transform);
                 tile.name = $"Tile_{x}_{y}";
 
-                Gem gem = SpawnGem(x, y, generated[x, y], position);
+                Gem gem = SpawnGem(x, y, generated[x, y], SpecialGemType.None, position);
                 gems[x, y] = gem;
-                typeGrid[x, y] = generated[x, y];
             }
         }
 
+        SyncModelFromGems();
+        EnsurePlayableBoard();
         boardReady = true;
         BoardSettled?.Invoke();
     }
@@ -213,17 +278,16 @@ public class BoardManager : MonoBehaviour
             return;
         }
 
-        int prewarmCount = width * height + height;
-        gemPool = new ObjectPool<Gem>(gemPrefabComponent, gemPoolRoot, prewarmCount);
+        gemPool = new ObjectPool<Gem>(gemPrefabComponent, gemPoolRoot, width * height + height);
     }
 
-    private Gem SpawnGem(int x, int y, Gem.GemType type, Vector3 position)
+    private Gem SpawnGem(int x, int y, Gem.GemType type, SpecialGemType special, Vector3 position)
     {
         Gem gem = gemPool.Get();
         gem.transform.SetParent(transform, false);
         gem.transform.position = position;
         gem.transform.rotation = Quaternion.identity;
-        gem.Initialize(x, y, type);
+        gem.Initialize(x, y, type, special);
         return gem;
     }
 
@@ -238,24 +302,45 @@ public class BoardManager : MonoBehaviour
 
         try
         {
+            int firstX = first.X;
+            int firstY = first.Y;
+            int secondX = second.X;
+            int secondY = second.Y;
+
             yield return SwapGems(first, second);
+            SyncModelFromGems();
 
-            RefreshTypeGrid();
-            MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
+            bool specialSwap = SpecialEffectResolver.IsSpecialSwap(first.Special, second.Special);
+            RefreshMatchData();
 
-            if (MatchDetector.CountMatchedCells(matchMask) == 0)
+            if (!specialSwap && MatchDetector.CountMatchedCells(matchMask) == 0)
             {
                 yield return SwapGems(first, second);
+                SyncModelFromGems();
             }
             else
             {
-                yield return ResolveMatches();
+                scoreModel.TryConsumeMove();
+                int cascadeStart = 1;
+                if (specialSwap)
+                {
+                    yield return ResolveSpecialSwap(firstX, firstY, secondX, secondY);
+                    cascadeStart = 2;
+                }
+
+                yield return ResolveMatches(
+                    specialSwap ? (Vector2Int?)null : new Vector2Int(first.X, first.Y),
+                    specialSwap ? (Vector2Int?)null : new Vector2Int(second.X, second.Y),
+                    cascadeStart);
+                yield return EnsurePlayableBoardRoutine();
             }
         }
         finally
         {
+            scoreModel.ResetCombo();
             ReleaseInputLock();
             ClearSelection();
+            idleTimer = 0f;
         }
     }
 
@@ -280,38 +365,154 @@ public class BoardManager : MonoBehaviour
 
         first.SetPosition(secondX, secondY);
         second.SetPosition(firstX, firstY);
-
-        typeGrid[firstX, firstY] = second.Type;
-        typeGrid[secondX, secondY] = first.Type;
     }
 
-    private IEnumerator DestroyMatches()
+    private IEnumerator ResolveSpecialSwap(int firstX, int firstY, int secondX, int secondY)
     {
-        matchedGemBuffer.Clear();
-        routineBuffer.Clear();
+        // After the swap, the original first gem is at second position.
+        SpecialEffectResolver.ResolveSwap(
+            boardModel,
+            secondX,
+            secondY,
+            firstX,
+            firstY,
+            bombRadius,
+            clearCells,
+            activations);
+
+        yield return ClearResolvedCells(1);
+        yield return new WaitForSeconds(postClearDelay);
+        yield return ApplyGravity();
+        yield return RefillBoard();
+        yield return new WaitForSeconds(postRefillDelay);
+        SyncModelFromGems();
+    }
+
+    private IEnumerator ResolveMatches(Vector2Int? preferredA, Vector2Int? preferredB, int cascadeStart)
+    {
+        int waves = 0;
+        RefreshMatchData();
+
+        while (MatchDetector.CountMatchedCells(matchMask) > 0 && waves < maxCascadeWaves)
+        {
+            waves++;
+            int cascadeIndex = cascadeStart + waves - 1;
+            SpecialMatchAnalyzer.Analyze(
+                boardModel,
+                matchMask,
+                matchGroups,
+                waves == 1 ? preferredA : null,
+                waves == 1 ? preferredB : null,
+                specialCreations);
+
+            yield return DestroyMatchesAndCreateSpecials(cascadeIndex);
+            yield return new WaitForSeconds(postClearDelay);
+            yield return ApplyGravity();
+            yield return RefillBoard();
+            yield return new WaitForSeconds(postRefillDelay);
+            SyncModelFromGems();
+            RefreshMatchData();
+        }
+
+        BoardSettled?.Invoke();
+    }
+
+    private IEnumerator DestroyMatchesAndCreateSpecials(int cascadeIndex)
+    {
+        HashSet<int> reserved = new HashSet<int>();
+        for (int i = 0; i < specialCreations.Count; i++)
+        {
+            SpecialCreation creation = specialCreations[i];
+            reserved.Add(Pack(creation.X, creation.Y));
+            Gem gem = gems[creation.X, creation.Y];
+            if (gem != null)
+            {
+                gem.SetSpecial(creation.Special);
+            }
+        }
+
+        clearCells.Clear();
+        activations.Clear();
+        activatedSpecials.Clear();
 
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
-                if (!matchMask[x, y] || gems[x, y] == null)
+                if (!matchMask[x, y] || reserved.Contains(Pack(x, y)))
                 {
                     continue;
                 }
 
+                clearCells.Add(new Vector2Int(x, y));
                 Gem gem = gems[x, y];
-                matchedGemBuffer.Add(gem);
-
-                if (visualEffects != null)
+                if (gem != null && gem.IsSpecial)
                 {
-                    visualEffects.PlayGemPop(gem.transform.position, GemPalette.GetColor(gem.Type));
+                    activations.Add(new SpecialActivation(
+                        x,
+                        y,
+                        gem.Special,
+                        gem.Special == SpecialGemType.RoyalOrb ? gem.Type : (Gem.GemType?)null));
                 }
-
-                routineBuffer.Add(StartCoroutine(gem.PopAnimation()));
             }
         }
 
+        SpecialEffectResolver.ResolveChain(boardModel, clearCells, activations, bombRadius);
+        yield return ClearResolvedCells(cascadeIndex);
+    }
+
+    private IEnumerator ClearResolvedCells(int cascadeIndex)
+    {
+        matchedGemBuffer.Clear();
+        routineBuffer.Clear();
+        scoredCells.Clear();
+        int specialBonus = 0;
+
+        for (int i = 0; i < activations.Count; i++)
+        {
+            SpecialActivation activation = activations[i];
+            int key = Pack(activation.X, activation.Y);
+            if (!activatedSpecials.Add(key))
+            {
+                continue;
+            }
+
+            specialBonus += scoreModel.GetSpecialBonus(activation.Special);
+            Gem specialGem = GetGem(activation.X, activation.Y);
+            if (visualEffects != null && specialGem != null)
+            {
+                visualEffects.PlaySpecialActivation(
+                    specialGem.transform.position,
+                    activation.Special,
+                    GemPalette.GetColor(specialGem.Type));
+            }
+        }
+
+        foreach (Vector2Int cell in clearCells)
+        {
+            Gem gem = GetGem(cell.x, cell.y);
+            if (gem == null)
+            {
+                continue;
+            }
+
+            int key = Pack(cell.x, cell.y);
+            if (!scoredCells.Add(key))
+            {
+                continue;
+            }
+
+            matchedGemBuffer.Add(gem);
+            if (visualEffects != null)
+            {
+                visualEffects.PlayGemPop(gem.transform.position, GemPalette.GetColor(gem.Type));
+            }
+
+            routineBuffer.Add(StartCoroutine(gem.PopAnimation()));
+        }
+
         int clearedCount = matchedGemBuffer.Count;
+        scoreModel.RegisterClear(clearedCount, cascadeIndex, specialBonus);
 
         for (int i = 0; i < routineBuffer.Count; i++)
         {
@@ -326,11 +527,15 @@ public class BoardManager : MonoBehaviour
                 continue;
             }
 
-            gems[gem.X, gem.Y] = null;
-            typeGrid[gem.X, gem.Y] = null;
+            if (gems[gem.X, gem.Y] == gem)
+            {
+                gems[gem.X, gem.Y] = null;
+            }
+
             RecycleGem(gem);
         }
 
+        SyncModelFromGems();
         MatchesCleared?.Invoke(clearedCount);
     }
 
@@ -354,8 +559,6 @@ public class BoardManager : MonoBehaviour
                     Gem gem = gems[x, y];
                     gems[x, emptyY] = gem;
                     gems[x, y] = null;
-                    typeGrid[x, emptyY] = gem.Type;
-                    typeGrid[x, y] = null;
                     gem.SetPosition(x, emptyY);
 
                     Vector3 targetPosition = GetCellWorldPosition(x, emptyY, gem.transform.position.z);
@@ -370,6 +573,8 @@ public class BoardManager : MonoBehaviour
         {
             yield return routineBuffer[i];
         }
+
+        SyncModelFromGems();
     }
 
     private IEnumerator RefillBoard()
@@ -394,10 +599,8 @@ public class BoardManager : MonoBehaviour
                     0f);
 
                 Gem.GemType type = BoardGenerator.NextRandomType(random);
-                Gem gem = SpawnGem(x, y, type, spawnPosition);
+                Gem gem = SpawnGem(x, y, type, SpecialGemType.None, spawnPosition);
                 gems[x, y] = gem;
-                typeGrid[x, y] = type;
-
                 routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, refillDuration)));
                 spawnY++;
             }
@@ -407,26 +610,99 @@ public class BoardManager : MonoBehaviour
         {
             yield return routineBuffer[i];
         }
+
+        SyncModelFromGems();
     }
 
-    private IEnumerator ResolveMatches()
+    private IEnumerator EnsurePlayableBoardRoutine()
     {
-        RefreshTypeGrid();
-        MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
-
-        while (MatchDetector.CountMatchedCells(matchMask) > 0)
+        if (EnsurePlayableBoard())
         {
-            yield return DestroyMatches();
-            yield return new WaitForSeconds(postClearDelay);
-            yield return ApplyGravity();
-            yield return RefillBoard();
-            yield return new WaitForSeconds(postRefillDelay);
+            yield return null;
+        }
+    }
 
-            RefreshTypeGrid();
-            MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
+    private bool EnsurePlayableBoard()
+    {
+        SyncModelFromGems();
+        RefreshMatchData();
+
+        int safety = 0;
+        while ((MatchDetector.CountMatchedCells(matchMask) > 0 ||
+                ValidMoveFinder.IsDeadlocked(boardModel, matchMask)) &&
+               safety < 8)
+        {
+            safety++;
+            if (!BoardShuffler.TryShuffle(boardModel, random, matchMask, maxShuffleAttempts) &&
+                !TryRebuildPlayableBoard())
+            {
+                ApplyModelToGems();
+                RefreshMatchData();
+                return BoardShuffler.IsPlayable(boardModel, matchMask);
+            }
+
+            ApplyModelToGems();
+            RefreshMatchData();
         }
 
-        BoardSettled?.Invoke();
+        return BoardShuffler.IsPlayable(boardModel, matchMask);
+    }
+
+    private bool TryRebuildPlayableBoard()
+    {
+        for (int attempt = 0; attempt < maxShuffleAttempts; attempt++)
+        {
+            Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random);
+            boardModel = BoardModel.FromColors(generated);
+            if (BoardShuffler.IsPlayable(boardModel, matchMask))
+            {
+                return true;
+            }
+
+            if (BoardShuffler.TryShuffle(boardModel, random, matchMask, maxShuffleAttempts) &&
+                BoardShuffler.IsPlayable(boardModel, matchMask))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void TryShowHint()
+    {
+        SyncModelFromGems();
+        if (!ValidMoveFinder.TryFindMove(boardModel, matchMask, out BoardMove move))
+        {
+            return;
+        }
+
+        hintFirst = GetGem(move.From.x, move.From.y);
+        hintSecond = GetGem(move.To.x, move.To.y);
+        if (hintFirst != null)
+        {
+            hintFirst.SetHint(true);
+        }
+
+        if (hintSecond != null)
+        {
+            hintSecond.SetHint(true);
+        }
+    }
+
+    private void ClearHint()
+    {
+        if (hintFirst != null)
+        {
+            hintFirst.SetHint(false);
+            hintFirst = null;
+        }
+
+        if (hintSecond != null)
+        {
+            hintSecond.SetHint(false);
+            hintSecond = null;
+        }
     }
 
     private void RecycleGem(Gem gem)
@@ -435,15 +711,59 @@ public class BoardManager : MonoBehaviour
         gemPool.Release(gem);
     }
 
-    private void RefreshTypeGrid()
+    private void RefreshMatchData()
+    {
+        MatchDetector.FindMatches(typeGrid, specialGrid, matchMask, matchGroups);
+    }
+
+    private void SyncModelFromGems()
+    {
+        if (boardModel == null)
+        {
+            boardModel = new BoardModel(width, height);
+        }
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Gem gem = gems[x, y];
+                if (gem == null)
+                {
+                    typeGrid[x, y] = null;
+                    specialGrid[x, y] = SpecialGemType.None;
+                    boardModel.ClearCell(x, y);
+                }
+                else
+                {
+                    typeGrid[x, y] = gem.Type;
+                    specialGrid[x, y] = gem.Special;
+                    boardModel.SetCell(x, y, gem.Type, gem.Special);
+                }
+            }
+        }
+    }
+
+    private void ApplyModelToGems()
     {
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
-                typeGrid[x, y] = gems[x, y] != null ? gems[x, y].Type : (Gem.GemType?)null;
+                Gem.GemType? color = boardModel.GetColor(x, y);
+                SpecialGemType special = boardModel.GetSpecial(x, y);
+                Gem gem = gems[x, y];
+                if (gem == null || !color.HasValue)
+                {
+                    continue;
+                }
+
+                gem.Initialize(x, y, color.Value, special);
+                gem.transform.position = GetCellWorldPosition(x, y);
             }
         }
+
+        SyncModelFromGems();
     }
 
     private void ReleaseInputLock()
@@ -454,5 +774,10 @@ public class BoardManager : MonoBehaviour
     private bool IsInside(int x, int y)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
+    }
+
+    private int Pack(int x, int y)
+    {
+        return y * width + x;
     }
 }

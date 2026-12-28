@@ -85,6 +85,15 @@ public static class MatchDetector
         bool[,] matchedCells,
         List<MatchGroup> groups)
     {
+        FindMatches(board, null, matchedCells, groups);
+    }
+
+    public static void FindMatches(
+        Gem.GemType?[,] board,
+        SpecialGemType[,] specials,
+        bool[,] matchedCells,
+        List<MatchGroup> groups)
+    {
         int width = board.GetLength(0);
         int height = board.GetLength(1);
 
@@ -96,7 +105,7 @@ public static class MatchDetector
             int x = 0;
             while (x < width)
             {
-                Gem.GemType? type = board[x, y];
+                Gem.GemType? type = GetMatchType(board, specials, x, y);
                 if (!type.HasValue)
                 {
                     x++;
@@ -104,7 +113,7 @@ public static class MatchDetector
                 }
 
                 int runLength = 1;
-                while (x + runLength < width && board[x + runLength, y] == type)
+                while (x + runLength < width && GetMatchType(board, specials, x + runLength, y) == type)
                 {
                     runLength++;
                 }
@@ -128,7 +137,7 @@ public static class MatchDetector
             int y = 0;
             while (y < height)
             {
-                Gem.GemType? type = board[x, y];
+                Gem.GemType? type = GetMatchType(board, specials, x, y);
                 if (!type.HasValue)
                 {
                     y++;
@@ -136,7 +145,7 @@ public static class MatchDetector
                 }
 
                 int runLength = 1;
-                while (y + runLength < height && board[x, y + runLength] == type)
+                while (y + runLength < height && GetMatchType(board, specials, x, y + runLength) == type)
                 {
                     runLength++;
                 }
@@ -158,7 +167,12 @@ public static class MatchDetector
 
     public static bool HasAnyMatch(Gem.GemType?[,] board, bool[,] scratchMask)
     {
-        FindMatches(board, scratchMask, null);
+        return HasAnyMatch(board, null, scratchMask);
+    }
+
+    public static bool HasAnyMatch(Gem.GemType?[,] board, SpecialGemType[,] specials, bool[,] scratchMask)
+    {
+        FindMatches(board, specials, scratchMask, null);
 
         int width = board.GetLength(0);
         int height = board.GetLength(1);
@@ -234,5 +248,19 @@ public static class MatchDetector
     private static bool IsInside(int x, int y, int width, int height)
     {
         return x >= 0 && y >= 0 && x < width && y < height;
+    }
+
+    private static Gem.GemType? GetMatchType(
+        Gem.GemType?[,] board,
+        SpecialGemType[,] specials,
+        int x,
+        int y)
+    {
+        if (specials != null && specials[x, y] == SpecialGemType.RoyalOrb)
+        {
+            return null;
+        }
+
+        return board[x, y];
     }
 }
