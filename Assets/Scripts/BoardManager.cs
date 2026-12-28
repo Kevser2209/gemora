@@ -35,6 +35,7 @@ public class BoardManager : MonoBehaviour
     public int Height => height;
     public float CellSize => cellSize;
     public bool IsBusy => isBusy;
+    public bool CanAcceptInput => boardReady && !isBusy && !sessionInputLocked;
     public int Score => scoreModel != null ? scoreModel.Score : 0;
     public int Combo => scoreModel != null ? scoreModel.Combo : 0;
     public int RemainingMoves => scoreModel != null ? scoreModel.RemainingMoves : 0;
@@ -45,6 +46,11 @@ public class BoardManager : MonoBehaviour
     public event Action<int> ScoreChanged;
     public event Action<int> ComboChanged;
     public event Action<int> MovesChanged;
+    public event Action<int, Gem.GemType> GemCollected;
+    public event Action<int, SpecialGemType> SpecialGemActivated;
+    public event Action ClearWaveStarted;
+    public event Action SuccessfulActionStarted;
+    public event Action ResolutionCompleted;
 
     private Gem[,] gems;
     private Gem.GemType?[,] typeGrid;
@@ -61,6 +67,9 @@ public class BoardManager : MonoBehaviour
     private BoardInput boardInput;
     private DebugHud debugHud;
     private ScoreModel scoreModel;
+    private Gem.GemType[] availableColors = LevelDefinition.DefaultColors();
+    private bool boardObjectsCreated;
+    private bool sessionInputLocked;
     private float idleTimer;
     private Gem hintFirst;
     private Gem hintSecond;
@@ -78,21 +87,23 @@ public class BoardManager : MonoBehaviour
     private void Awake()
     {
         random = new System.Random(Environment.TickCount);
-        scoreModel = new ScoreModel(scoreConfig);
-        scoreModel.ScoreChanged += value => ScoreChanged?.Invoke(value);
-        scoreModel.ComboChanged += value => ComboChanged?.Invoke(value);
-        scoreModel.MovesChanged += value => MovesChanged?.Invoke(value);
+        BindScoreModel(new ScoreModel(scoreConfig));
         EnsureRuntimeCollaborators();
     }
 
     private void Start()
     {
-        InitializeBoard();
+        if (FindAnyObjectByType<GameManager>() != null)
+        {
+            return;
+        }
+
+        StartLevel(DefaultLevelLibrary.Create(1));
     }
 
     private void Update()
     {
-        if (!boardReady || isBusy)
+        if (!boardReady || isBusy || sessionInputLocked)
         {
             return;
         }
@@ -135,9 +146,48 @@ public class BoardManager : MonoBehaviour
         ClearHint();
     }
 
+    public void SetSessionInputLocked(bool locked)
+    {
+        sessionInputLocked = locked;
+        if (locked)
+        {
+            ClearSelection();
+            ClearHint();
+        }
+    }
+
+    public void ReplaceScoreModel(ScoreModel model)
+    {
+        BindScoreModel(model ?? new ScoreModel(scoreConfig));
+    }
+
+    public void StartLevel(LevelDefinition level)
+    {
+        if (level == null)
+        {
+            level = DefaultLevelLibrary.Create(1);
+        }
+
+        width = Mathf.Max(1, level.boardWidth);
+        height = Mathf.Max(1, level.boardHeight);
+        availableColors = level.availableColors != null && level.availableColors.Length > 0
+            ? level.availableColors
+            : LevelDefinition.DefaultColors();
+        random = level.useDeterministicSeed
+            ? new System.Random(level.seed)
+            : new System.Random(Environment.TickCount);
+
+        if (scoreModel != null)
+        {
+            scoreModel.Reset(level.startingMoves);
+        }
+
+        RebuildBoard();
+    }
+
     public void SelectGem(Gem gem)
     {
-        if (isBusy || gem == null || !boardReady)
+        if (isBusy || sessionInputLocked || gem == null || !boardReady)
         {
             return;
         }
@@ -172,7 +222,7 @@ public class BoardManager : MonoBehaviour
 
     public void TrySwipeSwap(Gem gem, Vector2Int direction)
     {
-        if (isBusy || gem == null || !boardReady)
+        if (isBusy || sessionInputLocked || gem == null || !boardReady)
         {
             return;
         }
@@ -225,11 +275,47 @@ public class BoardManager : MonoBehaviour
         debugHud.Bind(this);
     }
 
-    private void InitializeBoard()
+    private void BindScoreModel(ScoreModel model)
+    {
+        scoreModel = model;
+        scoreModel.ScoreChanged += value => ScoreChanged?.Invoke(value);
+        scoreModel.ComboChanged += value => ComboChanged?.Invoke(value);
+        scoreModel.MovesChanged += value => MovesChanged?.Invoke(value);
+    }
+
+    private void RebuildBoard()
     {
         if (tilePrefab == null || gemPrefab == null)
         {
             Debug.LogError("BoardManager is missing tile or gem prefab references.");
+            return;
+        }
+
+        boardReady = false;
+        EnsureBoardObjects();
+        RecycleActiveGems();
+
+        Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random, availableColors);
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector3 position = GetCellWorldPosition(x, y);
+                Gem gem = SpawnGem(x, y, generated[x, y], SpecialGemType.None, position);
+                gems[x, y] = gem;
+            }
+        }
+
+        SyncModelFromGems();
+        EnsurePlayableBoard();
+        boardReady = true;
+        BoardSettled?.Invoke();
+    }
+
+    private void EnsureBoardObjects()
+    {
+        if (boardObjectsCreated && gems != null && gems.GetLength(0) == width && gems.GetLength(1) == height)
+        {
             return;
         }
 
@@ -241,8 +327,6 @@ public class BoardManager : MonoBehaviour
 
         CreateGemPool();
 
-        Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random);
-
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
@@ -250,16 +334,33 @@ public class BoardManager : MonoBehaviour
                 Vector3 position = GetCellWorldPosition(x, y);
                 GameObject tile = Instantiate(tilePrefab, position, Quaternion.identity, transform);
                 tile.name = $"Tile_{x}_{y}";
-
-                Gem gem = SpawnGem(x, y, generated[x, y], SpecialGemType.None, position);
-                gems[x, y] = gem;
             }
         }
 
-        SyncModelFromGems();
-        EnsurePlayableBoard();
-        boardReady = true;
-        BoardSettled?.Invoke();
+        boardObjectsCreated = true;
+    }
+
+    private void RecycleActiveGems()
+    {
+        if (gems == null)
+        {
+            return;
+        }
+
+        for (int x = 0; x < gems.GetLength(0); x++)
+        {
+            for (int y = 0; y < gems.GetLength(1); y++)
+            {
+                Gem gem = gems[x, y];
+                if (gem == null)
+                {
+                    continue;
+                }
+
+                RecycleGem(gem);
+                gems[x, y] = null;
+            }
+        }
     }
 
     private void CreateGemPool()
@@ -299,6 +400,7 @@ public class BoardManager : MonoBehaviour
         }
 
         isBusy = true;
+        bool successfulAction = false;
 
         try
         {
@@ -320,6 +422,8 @@ public class BoardManager : MonoBehaviour
             }
             else
             {
+                successfulAction = true;
+                SuccessfulActionStarted?.Invoke();
                 scoreModel.TryConsumeMove();
                 int cascadeStart = 1;
                 if (specialSwap)
@@ -338,9 +442,16 @@ public class BoardManager : MonoBehaviour
         finally
         {
             scoreModel.ResetCombo();
-            ReleaseInputLock();
             ClearSelection();
             idleTimer = 0f;
+            if (successfulAction && ResolutionCompleted != null)
+            {
+                ResolutionCompleted.Invoke();
+            }
+            else
+            {
+                ReleaseInputLock();
+            }
         }
     }
 
@@ -466,6 +577,7 @@ public class BoardManager : MonoBehaviour
         matchedGemBuffer.Clear();
         routineBuffer.Clear();
         scoredCells.Clear();
+        ClearWaveStarted?.Invoke();
         int specialBonus = 0;
 
         for (int i = 0; i < activations.Count; i++)
@@ -478,6 +590,7 @@ public class BoardManager : MonoBehaviour
             }
 
             specialBonus += scoreModel.GetSpecialBonus(activation.Special);
+            SpecialGemActivated?.Invoke(Pack(activation.X, activation.Y), activation.Special);
             Gem specialGem = GetGem(activation.X, activation.Y);
             if (visualEffects != null && specialGem != null)
             {
@@ -503,6 +616,7 @@ public class BoardManager : MonoBehaviour
             }
 
             matchedGemBuffer.Add(gem);
+            GemCollected?.Invoke(key, gem.Type);
             if (visualEffects != null)
             {
                 visualEffects.PlayGemPop(gem.transform.position, GemPalette.GetColor(gem.Type));
@@ -598,7 +712,7 @@ public class BoardManager : MonoBehaviour
                     GetCellWorldPosition(x, spawnY).y,
                     0f);
 
-                Gem.GemType type = BoardGenerator.NextRandomType(random);
+                Gem.GemType type = BoardGenerator.NextRandomType(random, availableColors);
                 Gem gem = SpawnGem(x, y, type, SpecialGemType.None, spawnPosition);
                 gems[x, y] = gem;
                 routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, refillDuration)));
@@ -652,7 +766,7 @@ public class BoardManager : MonoBehaviour
     {
         for (int attempt = 0; attempt < maxShuffleAttempts; attempt++)
         {
-            Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random);
+            Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random, availableColors);
             boardModel = BoardModel.FromColors(generated);
             if (BoardShuffler.IsPlayable(boardModel, matchMask))
             {
@@ -766,7 +880,7 @@ public class BoardManager : MonoBehaviour
         SyncModelFromGems();
     }
 
-    private void ReleaseInputLock()
+    public void ReleaseInputLock()
     {
         isBusy = false;
     }

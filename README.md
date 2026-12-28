@@ -14,17 +14,16 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 |---|---|---|
 | Faz 1 — Denetim ve yedek | Tamamlandı | `7976810` baseline |
 | Faz 2 — Mimari, mobil girdi, VFX, testler | Tamamlandı | `92537f3` |
-| Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | Bu commit |
-| Faz 4 | Başlamadı | — |
+| Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | `cb064d4` |
+| Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | Bu commit |
+| Faz 5 — Görsel tasarım ve UI | Başlamadı | — |
 
-Faz 3 kullanıcı doğrulaması:
+Faz 4 kullanıcı doğrulaması:
 
 - Unity derlemesi başarılı
-- EditMode testleri: 50/50
+- EditMode testleri: 67/67
 - Console: 0 hata, 0 uyarı
-- Play Mode regresyonu başarılı
-- Otomatik karıştırma regresyon testleri başarılı
-- Manuel deadlock senaryosu ayrıca doğrulanmadı
+- Kazanma, kaybetme, hedef ilerlemesi, yıldız, Restart, Next Level ve ilerleme kaydı doğrulandı
 
 ## Oynanış
 
@@ -51,15 +50,49 @@ Geçerli takas eşleşme üretir. Geçersiz takas geri alınır. Eşleşmeler te
 
 Her özel taş bir çözümleme dalgasında yalnızca bir kez aktive olur.
 
+## Seviye, hedef ve ilerleme
+
+Seviyeler ScriptableObject `LevelData` ile tanımlanır. Katalog yoksa oyun `DefaultLevelLibrary` yedeğini kullanır.
+
+Hedef türleri:
+
+- ReachScore
+- CollectColor
+- ActivateSpecialGem
+
+Bir seviyede birden fazla hedef olabilir. Sonuç, animasyonlar, özel taş zincirleri ve kaskadlar bittikten sonra verilir. Son hamlede hedefler tamamlanırsa kazanma önceliklidir. Won veya Lost durumunda girdi kilitlenir.
+
+Yıldızlar yalnızca kazanılan seviyede, skor eşiklerine göre 1, 2 veya 3 olarak hesaplanır. İlerleme yerel ve sürümlü kaydedilir. Tekrar oynanınca en iyi skor ve yıldız düşmez.
+
+### İlk 10 seviye
+
+Bu değerler geçici dengelemedir. Hamle, hedef ve yıldız eşikleri Faz 5 ve sonraki dengeleme turlarında değişebilir.
+
+| Seviye | Hamle | Hedef | Geçici yıldız eşikleri |
+|---|---|---|---|
+| 1 | 30 | 500 puan | 500 / 900 / 1400 |
+| 2 | 28 | 20 kırmızı | 400 / 800 / 1200 |
+| 3 | 28 | 20 mavi + 15 yeşil | 500 / 900 / 1400 |
+| 4 | 26 | 1500 puan | 1500 / 2200 / 3000 |
+| 5 | 25 | 30 mor + 20 sarı | 600 / 1100 / 1700 |
+| 6 | 25 | 2500 puan | 2500 / 3400 / 4500 |
+| 7 | 24 | 3 Magic Rocket aktivasyonu | 700 / 1200 / 1800 |
+| 8 | 24 | 3 Arcane Bomb aktivasyonu | 800 / 1400 / 2100 |
+| 9 | 22 | 2 Royal Orb aktivasyonu | 900 / 1500 / 2300 |
+| 10 | 25 | 4000 puan + 35 kırmızı | 4000 / 5200 / 6800 |
+
+Tüm seviyeler mevcut 6 taş rengiyle uyumludur. Seviye 5 mor ve sarı kullanır; bu renkler palette vardır.
+
 ## Skor ve hamle
 
 - Temel skor: taş başına 10
 - Combo çarpanı: kaskad indeksi
 - Roket +40, bomba +70, orb +120; bonus da combo ile çarpılır
-- Başlangıç hamlesi: 30
+- Başlangıç hamlesi seviyeden gelir
 - Geçerli oyuncu hamlesi 1 hak düşürür
 - Geçersiz takas, kaskad ve otomatik karıştırma ek hamle düşürmez
-- Hamle 0 olduğunda prototip oynanış devam eder; kazanma/kaybetme sonraki faza bırakıldı
+- Hamle 0 olduğunda sonuç, kaskad ve özel taş zinciri bittikten sonra verilir
+- Son hamlede hedefler tamamlanırsa kazanma önceliklidir
 
 ## İpucu ve deadlock
 
@@ -76,17 +109,22 @@ Saf kurallar `Assets/Scripts/Core` altındadır:
 - `BoardModel`, `MatchDetector`, `BoardGenerator`
 - `SpecialMatchAnalyzer`, `SpecialEffectResolver`
 - `ScoreModel`, `ValidMoveFinder`, `BoardShuffler`
+- `LevelDefinition`, `ObjectiveTracker`, `LevelSession`
+- `StarCalculator`, `ProgressSaveService`
 
-`BoardManager` çözümleme, animasyon ve havuzu yönetir. Görsel katman skor kurallarından ayrıdır.
+`BoardManager` çözümleme, animasyon ve havuzu yönetir. `GameManager` seviye akışını yönetir. Görsel katman skor kurallarından ayrıdır.
 
 ## Kurulum
 
 1. Projeyi Unity 6000.7.1f1 ile açın.
 2. Gerekirse **Gemora > Phase 2 > Setup Scene And Prefabs**
 3. Gerekirse **Gemora > Phase 3 > Setup Scene**
-4. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+4. **Gemora > Phase 4 > Setup Scene**
+5. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
-Debug HUD sol üstte skor, combo ve kalan hamleyi gösterir. Özel taş görselleri geçicidir.
+Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir. Özel taş görselleri geçicidir.
+
+Faz 4 kapanışında `Assets/ScriptableObjects/Levels` altında 10 seviye asset’i ve `LevelCatalog` bulunamadı. `Gameplay` sahnesinde `levelCatalog` ataması da yok. Katalog bağlı değilse oyun `DefaultLevelLibrary` yedeğini kullanır. ScriptableObject asset’lerini üretmek için Phase 4 setup menüsü çalıştırılmalıdır.
 
 ## Testler
 
@@ -94,12 +132,26 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Beklenen sonuç: 50/50.
+Doğrulanan sonuç: 67/67.
+
+## Faz 5 görsel tasarım gereksinimleri
+
+Bu maddeler yalnızca dokümantasyondur. Faz 5 başlamadan uygulanmayacak.
+
+- Enchanted Kingdom teması
+- 3D hissi veren kaliteli 2D grafikler
+- Altı normal taş için farklı silüetler, desenler ve renkler
+- Turuncu ve sarı taşların birbirine karışması önlenecek
+- Renk dışında şekil ve sembollerle ayırt edilebilirlik sağlanacak
+- Özel taşlar için özgün görsel tasarımlar
+- Profesyonel mobil UI
+- Geçici Debug HUD’un değiştirilmesi
 
 ## Bilinen sınırlar
 
-- Final sanat ve arayüz henüz yok; Enchanted Kingdom görselleri sonraki fazlara aittir.
+- Final sanat ve arayüz henüz yok; Enchanted Kingdom görselleri Faz 5’e aittir.
 - Debug HUD `OnGUI` kullanır.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
-- Seviye hedefi, kazanma/kaybetme ve kalıcı ilerleme henüz yok.
+- İlk 10 seviyenin skor, hamle ve yıldız eşikleri geçici dengeleme değerleridir.
+- Seviye ScriptableObject asset’leri ve sahne katalog bağlantısı kapanış kontrolünde diskte yoktu; runtime yedek kütüphane kullanılıyor.

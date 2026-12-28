@@ -41,7 +41,7 @@ public sealed class BoardInput : MonoBehaviour
             return;
         }
 
-        if (boardManager.IsBusy)
+        if (boardManager.IsBusy || !boardManager.CanAcceptInput)
         {
             ResetGesture();
             return;

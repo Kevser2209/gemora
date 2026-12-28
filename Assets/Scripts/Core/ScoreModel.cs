@@ -28,6 +28,16 @@ public sealed class ScoreModel
         RemainingMoves = this.config.startingMoves;
     }
 
+    public void Reset(int startingMoves)
+    {
+        Score = 0;
+        Combo = 0;
+        RemainingMoves = Math.Max(0, startingMoves);
+        ScoreChanged?.Invoke(Score);
+        ComboChanged?.Invoke(Combo);
+        MovesChanged?.Invoke(RemainingMoves);
+    }
+
     public bool TryConsumeMove()
     {
         if (RemainingMoves <= 0)
