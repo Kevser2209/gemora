@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6090fac7958ce45adb1382adc54dd1d1, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: Gemora.Runtime::LevelCatalog
+  levels:
+  - {fileID: 11400000, guid: 3451170eb1cbf4708b5cb20f475f3fa2, type: 2}
+  - {fileID: 11400000, guid: d1e9e09d61f94446cbb762128ef8c2ea, type: 2}
+  - {fileID: 11400000, guid: 489b88598ca794851ac1fbde8e2bf528, type: 2}
+  - {fileID: 11400000, guid: ca3632b54d8f4481bafec84138f4273e, type: 2}
+  - {fileID: 11400000, guid: 8ec19005de52f4daa83cb7b9a7a89df7, type: 2}
+  - {fileID: 11400000, guid: c95411b945cca4c47ad3fd6084c35383, type: 2}
+  - {fileID: 11400000, guid: c61c511850de2495d8d65e6a39d8d1fe, type: 2}
+  - {fileID: 11400000, guid: 6e8c7207997d04d4498ac3f961b6d85e, type: 2}
+  - {fileID: 11400000, guid: d1405e9df664c423c80ad03d3c1b5cfa, type: 2}
+  - {fileID: 11400000, guid: 15eeb71ca2f854a55aa323a83f2e4f80, type: 2}

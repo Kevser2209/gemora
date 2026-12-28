@@ -15,7 +15,7 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 1 — Denetim ve yedek | Tamamlandı | `7976810` baseline |
 | Faz 2 — Mimari, mobil girdi, VFX, testler | Tamamlandı | `92537f3` |
 | Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | `cb064d4` |
-| Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | Bu commit |
+| Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | `f6f0967` + seviye asset entegrasyonu |
 | Faz 5 — Görsel tasarım ve UI | Başlamadı | — |
 
 Faz 4 kullanıcı doğrulaması:
@@ -24,6 +24,9 @@ Faz 4 kullanıcı doğrulaması:
 - EditMode testleri: 67/67
 - Console: 0 hata, 0 uyarı
 - Kazanma, kaybetme, hedef ilerlemesi, yıldız, Restart, Next Level ve ilerleme kaydı doğrulandı
+- Phase 4 setup sonrası `Level_01`–`Level_10` ve `LevelCatalog` oluşturuldu
+- `Gameplay` sahnesindeki Level Catalog bağlantısı doğrulandı
+- Kurulum sonrası EditMode testleri yeniden çalıştırıldı: 67/67
 
 ## Oynanış
 
@@ -52,7 +55,7 @@ Her özel taş bir çözümleme dalgasında yalnızca bir kez aktive olur.
 
 ## Seviye, hedef ve ilerleme
 
-Seviyeler ScriptableObject `LevelData` ile tanımlanır. Katalog yoksa oyun `DefaultLevelLibrary` yedeğini kullanır.
+Seviyeler `Assets/ScriptableObjects/Levels` altındaki ScriptableObject `LevelData` asset’leri ile tanımlanır. `LevelCatalog` bu 10 seviyeyi sırayla referanslar. Katalog yoksa oyun `DefaultLevelLibrary` yedeğini kullanır.
 
 Hedef türleri:
 
@@ -124,7 +127,7 @@ Saf kurallar `Assets/Scripts/Core` altındadır:
 
 Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir. Özel taş görselleri geçicidir.
 
-Faz 4 kapanışında `Assets/ScriptableObjects/Levels` altında 10 seviye asset’i ve `LevelCatalog` bulunamadı. `Gameplay` sahnesinde `levelCatalog` ataması da yok. Katalog bağlı değilse oyun `DefaultLevelLibrary` yedeğini kullanır. ScriptableObject asset’lerini üretmek için Phase 4 setup menüsü çalıştırılmalıdır.
+Phase 4 setup tamamlandı. `Assets/ScriptableObjects/Levels` altında `Level_01`–`Level_10` ve `LevelCatalog.asset` vardır. `Gameplay` sahnesindeki `GameManager` bu kataloga bağlıdır.
 
 ## Testler
 
@@ -132,7 +135,7 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Doğrulanan sonuç: 67/67.
+Doğrulanan sonuç: 67/67. Kurulum sonrası yeniden çalıştırılan EditMode testleri de 67/67 geçti.
 
 ## Faz 5 görsel tasarım gereksinimleri
 
@@ -154,4 +157,3 @@ Bu maddeler yalnızca dokümantasyondur. Faz 5 başlamadan uygulanmayacak.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
 - İlk 10 seviyenin skor, hamle ve yıldız eşikleri geçici dengeleme değerleridir.
-- Seviye ScriptableObject asset’leri ve sahne katalog bağlantısı kapanış kontrolünde diskte yoktu; runtime yedek kütüphane kullanılıyor.

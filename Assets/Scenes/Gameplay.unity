@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 361562286}
   - component: {fileID: 361562289}
   - component: {fileID: 361562288}
+  - component: {fileID: 361562290}
   m_Layer: 0
   m_Name: BoardManager
   m_TagString: Untagged
@@ -161,6 +162,16 @@ MonoBehaviour:
   refillDuration: 0.35
   postClearDelay: 0.1
   postRefillDelay: 0.15
+  hintDelay: 5
+  bombRadius: 1
+  maxCascadeWaves: 40
+  maxShuffleAttempts: 40
+  scoreConfig:
+    baseScorePerGem: 10
+    rocketBonus: 40
+    bombBonus: 70
+    orbBonus: 120
+    startingMoves: 30
 --- !u!4 &361562287
 Transform:
   m_ObjectHideFlags: 0
@@ -262,6 +273,20 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &361562290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361562285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c02ce2903cd84a0b8028f949a3412525, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gemora.Runtime::DebugHud
+  boardManager: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!1 &439568374
 GameObject:
   m_ObjectHideFlags: 0
@@ -291,8 +316,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee89bb288888f4d8e9adda1026a40a0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  boardManager: {fileID: 0}
+  boardManager: {fileID: 361562286}
+  levelCatalog: {fileID: 11400000, guid: 18f549985b03b4efb844652996e1731f, type: 2}
   lockPortraitOrientation: 1
+  startingLevelId: 1
 --- !u!4 &439568376
 Transform:
   m_ObjectHideFlags: 0
