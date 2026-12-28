@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class Gem : MonoBehaviour
 {
@@ -13,155 +13,184 @@ public class Gem : MonoBehaviour
         Orange
     }
 
+    public const float RestScale = 0.45f;
+    public const float SelectedScale = 0.52f;
+
     public GemType Type { get; private set; }
     public int X { get; private set; }
     public int Y { get; private set; }
+    public bool IsSelected => isSelected;
+    public Color DisplayColor => spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
 
     private SpriteRenderer spriteRenderer;
+    private Collider2D gemCollider;
+    private bool isSelected;
+    private int animationVersion;
+
+    private void Awake()
+    {
+        CacheComponents();
+    }
 
     public void Initialize(int x, int y, GemType type)
     {
+        CacheComponents();
+        StopActiveAnimation();
+
         X = x;
         Y = y;
         Type = type;
+        isSelected = false;
 
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        transform.localScale = Vector3.one * RestScale;
+        transform.localRotation = Quaternion.identity;
 
-        UpdateColor();
+        if (gemCollider != null)
+        {
+            gemCollider.enabled = true;
+        }
+
+        ApplyRestColor();
+        gameObject.name = $"Gem_{x}_{y}";
     }
 
-    private void UpdateColor()
+    public void SetSelected(bool selected)
     {
-        switch (Type)
+        isSelected = selected;
+        float scale = selected ? SelectedScale : RestScale;
+        transform.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    public void SetPosition(int x, int y)
+    {
+        X = x;
+        Y = y;
+        gameObject.name = $"Gem_{x}_{y}";
+    }
+
+    public void PrepareForPool()
+    {
+        StopActiveAnimation();
+        isSelected = false;
+        transform.localScale = Vector3.one * RestScale;
+        transform.localRotation = Quaternion.identity;
+        ApplyRestColor();
+
+        if (gemCollider != null)
         {
-            case GemType.Red:
-                spriteRenderer.color = new Color32(231, 76, 85, 255);
-                break;
-
-            case GemType.Blue:
-                spriteRenderer.color = new Color32(56, 155, 235, 255);
-                break;
-
-            case GemType.Green:
-                spriteRenderer.color = new Color32(67, 199, 121, 255);
-                break;
-
-            case GemType.Yellow:
-                spriteRenderer.color = new Color32(243, 202, 67, 255);
-                break;
-
-            case GemType.Purple:
-                spriteRenderer.color = new Color32(163, 106, 232, 255);
-                break;
-
-            case GemType.Orange:
-                spriteRenderer.color = new Color32(243, 148, 66, 255);
-                break;
+            gemCollider.enabled = false;
         }
     }
-  private bool isSelected = false;
 
-private void OnMouseDown()
-{
-    BoardManager boardManager = GetComponentInParent<BoardManager>();
-
-    if (boardManager != null)
+    public IEnumerator MoveTo(Vector3 targetPosition, float duration)
     {
-        boardManager.SelectGem(this);
+        int version = animationVersion;
+        Vector3 startPosition = transform.position;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            if (version != animationVersion)
+            {
+                yield break;
+            }
+
+            elapsedTime += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsedTime / duration);
+            t = Mathf.SmoothStep(0f, 1f, t);
+            transform.position = Vector3.Lerp(startPosition, targetPosition, t);
+            yield return null;
+        }
+
+        if (version == animationVersion)
+        {
+            transform.position = targetPosition;
+        }
     }
 
-    Debug.Log($"Selected Gem: {Type} at ({X}, {Y})");
-}
-
-public void SetSelected(bool selected)
-
-{
-    isSelected = selected;
-
-    transform.localScale = selected
-        ? new Vector3(0.52f, 0.52f, 1f)
-        : new Vector3(0.45f, 0.45f, 1f);
-}
-public void SetPosition(int x, int y)
-{
-    X = x;
-    Y = y;
-}
-public IEnumerator MoveTo(Vector3 targetPosition, float duration)
-{
-    Vector3 startPosition = transform.position;
-    float elapsedTime = 0f;
-
-    while (elapsedTime < duration)
+    public IEnumerator PopAnimation()
     {
-        elapsedTime += Time.deltaTime;
+        int version = animationVersion;
+        CacheComponents();
 
-        float t = Mathf.Clamp01(elapsedTime / duration);
-        t = Mathf.SmoothStep(0f, 1f, t);
+        Vector3 originalScale = transform.localScale;
+        Vector3 expandedScale = originalScale * 1.2f;
+        Color originalColor = spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
 
-        transform.position = Vector3.Lerp(
-            startPosition,
-            targetPosition,
-            t
-        );
+        float elapsedTime = 0f;
+        float duration = 0.08f;
 
-        yield return null;
+        while (elapsedTime < duration)
+        {
+            if (version != animationVersion)
+            {
+                yield break;
+            }
+
+            elapsedTime += Time.deltaTime;
+            transform.localScale = Vector3.Lerp(
+                originalScale,
+                expandedScale,
+                Mathf.Clamp01(elapsedTime / duration));
+            yield return null;
+        }
+
+        elapsedTime = 0f;
+        duration = 0.15f;
+
+        while (elapsedTime < duration)
+        {
+            if (version != animationVersion)
+            {
+                yield break;
+            }
+
+            elapsedTime += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsedTime / duration);
+            transform.localScale = Vector3.Lerp(expandedScale, Vector3.zero, t);
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = new Color(
+                    originalColor.r,
+                    originalColor.g,
+                    originalColor.b,
+                    1f - t);
+            }
+
+            yield return null;
+        }
+
+        if (version == animationVersion)
+        {
+            transform.localScale = Vector3.zero;
+        }
     }
 
-    transform.position = targetPosition;
-}
-
-public IEnumerator PopAnimation()
-{
-    Vector3 originalScale = transform.localScale;
-    Vector3 expandedScale = originalScale * 1.2f;
-
-    Color originalColor = spriteRenderer.color;
-
-    float elapsedTime = 0f;
-    float duration = 0.08f;
-
-    // Grow
-    while (elapsedTime < duration)
+    private void CacheComponents()
     {
-        elapsedTime += Time.deltaTime;
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
 
-        transform.localScale = Vector3.Lerp(
-            originalScale,
-            expandedScale,
-            Mathf.Clamp01(elapsedTime / duration)
-        );
-
-        yield return null;
+        if (gemCollider == null)
+        {
+            gemCollider = GetComponent<Collider2D>();
+        }
     }
 
-    // Shrink and fade
-    elapsedTime = 0f;
-    duration = 0.15f;
-
-    while (elapsedTime < duration)
+    private void ApplyRestColor()
     {
-        elapsedTime += Time.deltaTime;
-
-        float t = Mathf.Clamp01(elapsedTime / duration);
-
-        transform.localScale = Vector3.Lerp(
-            expandedScale,
-            Vector3.zero,
-            t
-        );
-
-        spriteRenderer.color = new Color(
-            originalColor.r,
-            originalColor.g,
-            originalColor.b,
-            1f - t
-        );
-
-        yield return null;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = GemPalette.GetColor(Type);
+        }
     }
 
-    transform.localScale = Vector3.zero;
-}
-
+    private void StopActiveAnimation()
+    {
+        animationVersion++;
+        StopAllCoroutines();
+    }
 }

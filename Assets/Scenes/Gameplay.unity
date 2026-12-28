@@ -129,6 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 361562287}
   - component: {fileID: 361562286}
+  - component: {fileID: 361562289}
+  - component: {fileID: 361562288}
   m_Layer: 0
   m_Name: BoardManager
   m_TagString: Untagged
@@ -153,6 +155,12 @@ MonoBehaviour:
   cellSize: 0.6
   tilePrefab: {fileID: 2652072218400289573, guid: fbe2fbdc74aed42af97978fdefb7acfb, type: 3}
   gemPrefab: {fileID: 3146200195747110498, guid: 0cb3a7ad1b1fa4e51bf4738bf03473ae, type: 3}
+  gemPopEffectPrefab: {fileID: 8889273715613111798, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
+  swapDuration: 0.2
+  fallDuration: 0.25
+  refillDuration: 0.35
+  postClearDelay: 0.1
+  postRefillDelay: 0.15
 --- !u!4 &361562287
 Transform:
   m_ObjectHideFlags: 0
@@ -168,6 +176,92 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &361562288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361562285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecd17f36965a47778cb914d4472b4ce5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gemora.Runtime::BoardInput
+  boardManager: {fileID: 0}
+  worldCamera: {fileID: 0}
+  swipeThresholdPixels: 48
+  tapSlopPixels: 18
+--- !u!114 &361562289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361562285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ad6528540564079b85714ab7de349d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gemora.Runtime::VisualEffectsController
+  gemPopEffectPrefab: {fileID: 8889273715613111798, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
+  sortingOrder: 20
+  sortingLayerName: Default
+  startSize: 0.08
+  sizeVariation: 0.025
+  startSpeed: 2
+  speedVariation: 0.45
+  startLifetime: 0.4
+  burstCount: 12
+  poolPrewarmCount: 24
+  sizeOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  alphaOverLifetime:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &439568374
 GameObject:
   m_ObjectHideFlags: 0
@@ -197,6 +291,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee89bb288888f4d8e9adda1026a40a0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  boardManager: {fileID: 0}
+  lockPortraitOrientation: 1
 --- !u!4 &439568376
 Transform:
   m_ObjectHideFlags: 0
@@ -453,63 +549,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2546458307689299932
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5163251131780701691, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8889273715613111798, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
-      propertyPath: m_Name
-      value: GemPopEffect
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -518,4 +557,3 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 439568376}
   - {fileID: 361562287}
-  - {fileID: 2546458307689299932}

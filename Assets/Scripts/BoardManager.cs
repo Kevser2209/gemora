@@ -1,7 +1,7 @@
-
-using UnityEngine;
-using System.Collections.Generic;
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class BoardManager : MonoBehaviour
 {
@@ -13,98 +13,82 @@ public class BoardManager : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private GameObject tilePrefab;
     [SerializeField] private GameObject gemPrefab;
+    [SerializeField] private GameObject gemPopEffectPrefab;
+
+    [Header("Timing")]
+    [SerializeField] private float swapDuration = 0.2f;
+    [SerializeField] private float fallDuration = 0.25f;
+    [SerializeField] private float refillDuration = 0.35f;
+    [SerializeField] private float postClearDelay = 0.1f;
+    [SerializeField] private float postRefillDelay = 0.15f;
+
+    public int Width => width;
+    public int Height => height;
+    public float CellSize => cellSize;
+    public bool IsBusy => isBusy;
+    public Gem.GemType?[,] TypeGrid => typeGrid;
+
+    public event Action<int> MatchesCleared;
+    public event Action BoardSettled;
 
     private Gem[,] gems;
+    private Gem.GemType?[,] typeGrid;
+    private bool[,] matchMask;
     private Gem selectedGem;
-    private bool isBusy = false;
+    private bool isBusy;
+    private bool boardReady;
+    private System.Random random;
+    private ObjectPool<Gem> gemPool;
+    private Transform gemPoolRoot;
+    private VisualEffectsController visualEffects;
+    private BoardInput boardInput;
+    private readonly List<Coroutine> routineBuffer = new List<Coroutine>(64);
+    private readonly List<Gem> matchedGemBuffer = new List<Gem>(64);
+    private readonly List<MatchDetector.MatchGroup> matchGroups = new List<MatchDetector.MatchGroup>(16);
+
+    public IReadOnlyList<MatchDetector.MatchGroup> LastMatchGroups => matchGroups;
+
+    private void Awake()
+    {
+        random = new System.Random(Environment.TickCount);
+        EnsureRuntimeCollaborators();
+    }
 
     private void Start()
     {
         InitializeBoard();
     }
 
-    private void InitializeBoard()
+    private void OnDisable()
     {
-        gems = new Gem[width, height];
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                Vector2 position = new Vector2(
-                    (x - (width - 1) / 2f) * cellSize,
-                    (y - (height - 1) / 2f) * cellSize
-                );
-
-                GameObject tile = Instantiate(
-                    tilePrefab,
-                    position,
-                    Quaternion.identity,
-                    transform
-                );
-
-                tile.name = $"Tile_{x}_{y}";
-
-                GameObject gemObject = Instantiate(
-                    gemPrefab,
-                    position,
-                    Quaternion.identity,
-                    transform
-                );
-
-                gemObject.name = $"Gem_{x}_{y}";
-
-                Gem gem = gemObject.GetComponent<Gem>();
-
-                Gem.GemType randomType =
-                    GetValidGemType(x, y);
-
-                gem.Initialize(x, y, randomType);
-
-                gems[x, y] = gem;
-            }
-        }
-
-        Debug.Log("Gemora Board Initialized!");
+        ReleaseInputLock();
+        ClearSelection();
     }
 
-    private Gem.GemType GetValidGemType(int x, int y)
+    public Vector3 GetCellWorldPosition(int x, int y, float z = 0f)
     {
-        Gem.GemType type;
-
-        do
-        {
-            type = (Gem.GemType)Random.Range(0, 6);
-        }
-        while (CreatesMatch(x, y, type));
-
-        return type;
+        return new Vector3(
+            (x - (width - 1) / 2f) * cellSize,
+            (y - (height - 1) / 2f) * cellSize,
+            z);
     }
 
-    private bool CreatesMatch(
-        int x, int y, Gem.GemType type)
+    public Gem GetGem(int x, int y)
     {
-        if (x >= 2 &&
-            gems[x - 1, y].Type == type &&
-            gems[x - 2, y].Type == type)
+        if (!IsInside(x, y) || gems == null)
         {
-            return true;
+            return null;
         }
 
-        if (y >= 2 &&
-            gems[x, y - 1].Type == type &&
-            gems[x, y - 2].Type == type)
-        {
-            return true;
-        }
-
-        return false;
+        return gems[x, y];
     }
 
     public void SelectGem(Gem gem)
     {
-        if (isBusy || gem == null)
+        if (isBusy || gem == null || !boardReady)
+        {
             return;
+        }
 
         if (selectedGem == null)
         {
@@ -115,20 +99,14 @@ public class BoardManager : MonoBehaviour
 
         if (selectedGem == gem)
         {
-            selectedGem.SetSelected(false);
-            selectedGem = null;
+            ClearSelection();
             return;
         }
 
-        if (AreAdjacent(selectedGem, gem))
+        if (MatchDetector.AreAdjacent(selectedGem.X, selectedGem.Y, gem.X, gem.Y))
         {
             Gem first = selectedGem;
-
-            selectedGem.SetSelected(false);
-            selectedGem = null;
-
-            isBusy = true;
-
+            ClearSelection();
             StartCoroutine(HandleSwap(first, gem));
             return;
         }
@@ -138,56 +116,161 @@ public class BoardManager : MonoBehaviour
         selectedGem.SetSelected(true);
     }
 
-    private IEnumerator HandleSwap(Gem first, Gem second)
+    public void TrySwipeSwap(Gem gem, Vector2Int direction)
     {
-        yield return StartCoroutine(
-            SwapGems(first, second)
-        );
-
-        HashSet<Gem> matches = FindMatches();
-
-        if (matches.Count == 0)
+        if (isBusy || gem == null || !boardReady)
         {
-            yield return StartCoroutine(
-                SwapGems(first, second)
-            );
-
-            Debug.Log("Invalid move! Gems returned.");
-        }
-        else
-        {
-           yield return StartCoroutine(ResolveMatches());
+            return;
         }
 
-        isBusy = false;
+        int targetX = gem.X + direction.x;
+        int targetY = gem.Y + direction.y;
+        Gem neighbor = GetGem(targetX, targetY);
+        if (neighbor == null)
+        {
+            return;
+        }
+
+        ClearSelection();
+        StartCoroutine(HandleSwap(gem, neighbor));
     }
 
-    private bool AreAdjacent(Gem first, Gem second)
+    public void ClearSelection()
     {
-        int xDifference = Mathf.Abs(first.X - second.X);
-        int yDifference = Mathf.Abs(first.Y - second.Y);
+        if (selectedGem != null)
+        {
+            selectedGem.SetSelected(false);
+            selectedGem = null;
+        }
+    }
 
-        return xDifference + yDifference == 1;
+    private void EnsureRuntimeCollaborators()
+    {
+        visualEffects = GetComponent<VisualEffectsController>();
+        if (visualEffects == null)
+        {
+            visualEffects = gameObject.AddComponent<VisualEffectsController>();
+        }
+
+        boardInput = GetComponent<BoardInput>();
+        if (boardInput == null)
+        {
+            boardInput = gameObject.AddComponent<BoardInput>();
+        }
+
+        boardInput.Bind(this, Camera.main);
+        visualEffects.Initialize(gemPopEffectPrefab);
+    }
+
+    private void InitializeBoard()
+    {
+        if (tilePrefab == null || gemPrefab == null)
+        {
+            Debug.LogError("BoardManager is missing tile or gem prefab references.");
+            return;
+        }
+
+        gems = new Gem[width, height];
+        typeGrid = new Gem.GemType?[width, height];
+        matchMask = new bool[width, height];
+
+        CreateGemPool();
+
+        Gem.GemType[,] generated = BoardGenerator.Generate(width, height, random);
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector3 position = GetCellWorldPosition(x, y);
+
+                GameObject tile = Instantiate(tilePrefab, position, Quaternion.identity, transform);
+                tile.name = $"Tile_{x}_{y}";
+
+                Gem gem = SpawnGem(x, y, generated[x, y], position);
+                gems[x, y] = gem;
+                typeGrid[x, y] = generated[x, y];
+            }
+        }
+
+        boardReady = true;
+        BoardSettled?.Invoke();
+    }
+
+    private void CreateGemPool()
+    {
+        if (gemPoolRoot == null)
+        {
+            GameObject root = new GameObject("GemPool");
+            gemPoolRoot = root.transform;
+            gemPoolRoot.SetParent(transform, false);
+        }
+
+        Gem gemPrefabComponent = gemPrefab.GetComponent<Gem>();
+        if (gemPrefabComponent == null)
+        {
+            Debug.LogError("Gem prefab is missing the Gem component.");
+            return;
+        }
+
+        int prewarmCount = width * height + height;
+        gemPool = new ObjectPool<Gem>(gemPrefabComponent, gemPoolRoot, prewarmCount);
+    }
+
+    private Gem SpawnGem(int x, int y, Gem.GemType type, Vector3 position)
+    {
+        Gem gem = gemPool.Get();
+        gem.transform.SetParent(transform, false);
+        gem.transform.position = position;
+        gem.transform.rotation = Quaternion.identity;
+        gem.Initialize(x, y, type);
+        return gem;
+    }
+
+    private IEnumerator HandleSwap(Gem first, Gem second)
+    {
+        if (first == null || second == null)
+        {
+            yield break;
+        }
+
+        isBusy = true;
+
+        try
+        {
+            yield return SwapGems(first, second);
+
+            RefreshTypeGrid();
+            MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
+
+            if (MatchDetector.CountMatchedCells(matchMask) == 0)
+            {
+                yield return SwapGems(first, second);
+            }
+            else
+            {
+                yield return ResolveMatches();
+            }
+        }
+        finally
+        {
+            ReleaseInputLock();
+            ClearSelection();
+        }
     }
 
     private IEnumerator SwapGems(Gem first, Gem second)
     {
         int firstX = first.X;
         int firstY = first.Y;
-
         int secondX = second.X;
         int secondY = second.Y;
 
         Vector3 firstPosition = first.transform.position;
         Vector3 secondPosition = second.transform.position;
 
-        Coroutine firstMove = StartCoroutine(
-            first.MoveTo(secondPosition, 0.2f)
-        );
-
-        Coroutine secondMove = StartCoroutine(
-            second.MoveTo(firstPosition, 0.2f)
-        );
+        Coroutine firstMove = StartCoroutine(first.MoveTo(secondPosition, swapDuration));
+        Coroutine secondMove = StartCoroutine(second.MoveTo(firstPosition, swapDuration));
 
         yield return firstMove;
         yield return secondMove;
@@ -198,217 +281,178 @@ public class BoardManager : MonoBehaviour
         first.SetPosition(secondX, secondY);
         second.SetPosition(firstX, firstY);
 
-        Debug.Log("Gems swapped!");
+        typeGrid[firstX, firstY] = second.Type;
+        typeGrid[secondX, secondY] = first.Type;
     }
 
-    private HashSet<Gem> FindMatches()
+    private IEnumerator DestroyMatches()
     {
-        HashSet<Gem> matches = new HashSet<Gem>();
+        matchedGemBuffer.Clear();
+        routineBuffer.Clear();
 
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
-                Gem current = gems[x, y];
-
-                if (current == null)
+                if (!matchMask[x, y] || gems[x, y] == null)
+                {
                     continue;
-
-                // Horizontal match
-                if (x < width - 2)
-                {
-                    Gem next = gems[x + 1, y];
-                    Gem third = gems[x + 2, y];
-
-                    if (next != null && third != null &&
-                        current.Type == next.Type &&
-                        current.Type == third.Type)
-                    {
-                        matches.Add(current);
-                        matches.Add(next);
-                        matches.Add(third);
-                    }
                 }
 
-                // Vertical match
-                if (y < height - 2)
-                {
-                    Gem next = gems[x, y + 1];
-                    Gem third = gems[x, y + 2];
+                Gem gem = gems[x, y];
+                matchedGemBuffer.Add(gem);
 
-                    if (next != null && third != null &&
-                        current.Type == next.Type &&
-                        current.Type == third.Type)
-                    {
-                        matches.Add(current);
-                        matches.Add(next);
-                        matches.Add(third);
-                    }
+                if (visualEffects != null)
+                {
+                    visualEffects.PlayGemPop(gem.transform.position, GemPalette.GetColor(gem.Type));
                 }
+
+                routineBuffer.Add(StartCoroutine(gem.PopAnimation()));
             }
         }
 
-        return matches;
-    }
+        int clearedCount = matchedGemBuffer.Count;
 
-
-private IEnumerator DestroyMatches(HashSet<Gem> matches)
-{
-    List<Coroutine> animations = new List<Coroutine>();
-
-    foreach (Gem gem in matches)
-    {
-        animations.Add(StartCoroutine(
-            gem.PopAnimation()
-        ));
-    }
-
-    foreach (Coroutine animation in animations)
-    {
-        yield return animation;
-    }
-
-    foreach (Gem gem in matches)
-    {
-        gems[gem.X, gem.Y] = null;
-        Destroy(gem.gameObject);
-    }
-
-    Debug.Log($"Destroyed gems: {matches.Count}");
-}
-
-
-   
-private IEnumerator ApplyGravity()
-{
-    List<Coroutine> movements = new List<Coroutine>();
-
-    for (int x = 0; x < width; x++)
-    {
-        int emptyY = 0;
-
-        for (int y = 0; y < height; y++)
+        for (int i = 0; i < routineBuffer.Count; i++)
         {
-            if (gems[x, y] != null)
+            yield return routineBuffer[i];
+        }
+
+        for (int i = 0; i < matchedGemBuffer.Count; i++)
+        {
+            Gem gem = matchedGemBuffer[i];
+            if (gem == null)
             {
+                continue;
+            }
+
+            gems[gem.X, gem.Y] = null;
+            typeGrid[gem.X, gem.Y] = null;
+            RecycleGem(gem);
+        }
+
+        MatchesCleared?.Invoke(clearedCount);
+    }
+
+    private IEnumerator ApplyGravity()
+    {
+        routineBuffer.Clear();
+
+        for (int x = 0; x < width; x++)
+        {
+            int emptyY = 0;
+
+            for (int y = 0; y < height; y++)
+            {
+                if (gems[x, y] == null)
+                {
+                    continue;
+                }
+
                 if (y != emptyY)
                 {
                     Gem gem = gems[x, y];
-
                     gems[x, emptyY] = gem;
                     gems[x, y] = null;
-
+                    typeGrid[x, emptyY] = gem.Type;
+                    typeGrid[x, y] = null;
                     gem.SetPosition(x, emptyY);
 
-                    Vector3 targetPosition = new Vector3(
-                        (x - (width - 1) / 2f) * cellSize,
-                        (emptyY - (height - 1) / 2f) * cellSize,
-                        gem.transform.position.z
-                    );
-
-                    movements.Add(StartCoroutine(
-                        gem.MoveTo(targetPosition, 0.25f)
-                    ));
+                    Vector3 targetPosition = GetCellWorldPosition(x, emptyY, gem.transform.position.z);
+                    routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, fallDuration)));
                 }
 
                 emptyY++;
             }
         }
-    }
 
-    foreach (Coroutine movement in movements)
-    {
-        yield return movement;
-    }
-
-    Debug.Log("Gravity animation completed!");
-}
-
-
-    
-private IEnumerator RefillBoard()
-{
-    List<Coroutine> movements = new List<Coroutine>();
-
-    for (int x = 0; x < width; x++)
-    {
-        int spawnY = height;
-
-        for (int y = 0; y < height; y++)
+        for (int i = 0; i < routineBuffer.Count; i++)
         {
-            if (gems[x, y] == null)
-            {
-                Vector3 targetPosition = new Vector3(
-                    (x - (width - 1) / 2f) * cellSize,
-                    (y - (height - 1) / 2f) * cellSize,
-                    0f
-                );
+            yield return routineBuffer[i];
+        }
+    }
 
+    private IEnumerator RefillBoard()
+    {
+        routineBuffer.Clear();
+
+        for (int x = 0; x < width; x++)
+        {
+            int spawnY = height;
+
+            for (int y = 0; y < height; y++)
+            {
+                if (gems[x, y] != null)
+                {
+                    continue;
+                }
+
+                Vector3 targetPosition = GetCellWorldPosition(x, y);
                 Vector3 spawnPosition = new Vector3(
                     targetPosition.x,
-                    (spawnY - (height - 1) / 2f) * cellSize,
-                    0f
-                );
+                    GetCellWorldPosition(x, spawnY).y,
+                    0f);
 
-                GameObject gemObject = Instantiate(
-                    gemPrefab,
-                    spawnPosition,
-                    Quaternion.identity,
-                    transform
-                );
-
-                Gem gem = gemObject.GetComponent<Gem>();
-
-                Gem.GemType type =
-                    (Gem.GemType)Random.Range(0, 6);
-
-                gem.Initialize(x, y, type);
-
+                Gem.GemType type = BoardGenerator.NextRandomType(random);
+                Gem gem = SpawnGem(x, y, type, spawnPosition);
                 gems[x, y] = gem;
+                typeGrid[x, y] = type;
 
-                gemObject.name = $"Gem_{x}_{y}";
-
-                movements.Add(StartCoroutine(
-                    gem.MoveTo(targetPosition, 0.35f)
-                ));
-
+                routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, refillDuration)));
                 spawnY++;
+            }
+        }
+
+        for (int i = 0; i < routineBuffer.Count; i++)
+        {
+            yield return routineBuffer[i];
+        }
+    }
+
+    private IEnumerator ResolveMatches()
+    {
+        RefreshTypeGrid();
+        MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
+
+        while (MatchDetector.CountMatchedCells(matchMask) > 0)
+        {
+            yield return DestroyMatches();
+            yield return new WaitForSeconds(postClearDelay);
+            yield return ApplyGravity();
+            yield return RefillBoard();
+            yield return new WaitForSeconds(postRefillDelay);
+
+            RefreshTypeGrid();
+            MatchDetector.FindMatches(typeGrid, matchMask, matchGroups);
+        }
+
+        BoardSettled?.Invoke();
+    }
+
+    private void RecycleGem(Gem gem)
+    {
+        gem.PrepareForPool();
+        gemPool.Release(gem);
+    }
+
+    private void RefreshTypeGrid()
+    {
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                typeGrid[x, y] = gems[x, y] != null ? gems[x, y].Type : (Gem.GemType?)null;
             }
         }
     }
 
-    foreach (Coroutine movement in movements)
+    private void ReleaseInputLock()
     {
-        yield return movement;
+        isBusy = false;
     }
 
-    Debug.Log("Refill animation completed!");
-}
-
-
- 
-private IEnumerator ResolveMatches()
-{
-    HashSet<Gem> matches = FindMatches();
-
-    while (matches.Count > 0)
+    private bool IsInside(int x, int y)
     {
-        yield return StartCoroutine(DestroyMatches(matches));
-
-        yield return new WaitForSeconds(0.1f);
-
-        yield return StartCoroutine(ApplyGravity());
-
-        yield return StartCoroutine(RefillBoard());
-
-        yield return new WaitForSeconds(0.15f);
-
-        matches = FindMatches();
+        return x >= 0 && y >= 0 && x < width && y < height;
     }
-
-    Debug.Log("All matches resolved!");
 }
-
-
-}
-
