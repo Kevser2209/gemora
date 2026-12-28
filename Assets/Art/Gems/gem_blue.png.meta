@@ -1,0 +1,1069 @@
+fileFormatVersion: 2
+guid: 2f9b819b2c3644c599be2181163f549b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4332065794632645858
+    second: gem_blue_0
+  - first:
+      213: 2593945630073054216
+    second: gem_blue_1
+  - first:
+      213: -5224688347012024295
+    second: gem_blue_2
+  - first:
+      213: 6355303165388373599
+    second: gem_blue_3
+  - first:
+      213: 7553855712873858808
+    second: gem_blue_4
+  - first:
+      213: 4340135949214471482
+    second: gem_blue_5
+  - first:
+      213: -4155414738236270797
+    second: gem_blue_6
+  - first:
+      213: 7126187488886115384
+    second: gem_blue_7
+  - first:
+      213: 624940710052592051
+    second: gem_blue_8
+  - first:
+      213: -3121850652611184432
+    second: gem_blue_9
+  - first:
+      213: 8180638716380310131
+    second: gem_blue_10
+  - first:
+      213: -2256134736116010879
+    second: gem_blue_11
+  - first:
+      213: -1285968640246310472
+    second: gem_blue_12
+  - first:
+      213: -3218630496150006108
+    second: gem_blue_13
+  - first:
+      213: 3586696468996459707
+    second: gem_blue_14
+  - first:
+      213: -378991290225872813
+    second: gem_blue_15
+  - first:
+      213: 464538019308896919
+    second: gem_blue_16
+  - first:
+      213: -4374063399712623642
+    second: gem_blue_17
+  - first:
+      213: 3745132751544900210
+    second: gem_blue_18
+  - first:
+      213: -4483528140241133436
+    second: gem_blue_19
+  - first:
+      213: -5518974371383889518
+    second: gem_blue_20
+  - first:
+      213: 6694184337233703592
+    second: gem_blue_21
+  - first:
+      213: -5712121040145217269
+    second: gem_blue_22
+  - first:
+      213: 1934461165805329565
+    second: gem_blue_23
+  - first:
+      213: 7780973988705707001
+    second: gem_blue_24
+  - first:
+      213: -7753837145313142546
+    second: gem_blue_25
+  - first:
+      213: 6726573981584513379
+    second: gem_blue_26
+  - first:
+      213: -9139109431064142032
+    second: gem_blue_27
+  - first:
+      213: -2354099882838778812
+    second: gem_blue_28
+  - first:
+      213: 8808280489960256939
+    second: gem_blue_29
+  - first:
+      213: 425275379972326606
+    second: gem_blue_30
+  - first:
+      213: -6595085200006662695
+    second: gem_blue_31
+  - first:
+      213: -5172215444834346999
+    second: gem_blue_32
+  - first:
+      213: 8124865150446776939
+    second: gem_blue_33
+  - first:
+      213: 2155361228492891969
+    second: gem_blue_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gem_blue_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1164
+        width: 43
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e130d4fac1961e3c0800000000000000
+      internalID: -4332065794632645858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1164
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8046e27aecb8ff320800000000000000
+      internalID: 2593945630073054216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_2
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1163
+        width: 82
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918b93641ad2e77b0800000000000000
+      internalID: -5224688347012024295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_3
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 1154
+        width: 104
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5eb3ec9e82923850800000000000000
+      internalID: 6355303165388373599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_4
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 1195
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6c662bfbfa4d860800000000000000
+      internalID: 7553855712873858808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_5
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1173
+        width: 95
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35d4d996a24b3c30800000000000000
+      internalID: 4340135949214471482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1249
+        height: 1166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3371109df400556c0800000000000000
+      internalID: -4155414738236270797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_7
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1162
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83cc3e5d3cd45e260800000000000000
+      internalID: 7126187488886115384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_8
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1140
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b97d54c34c3ca800800000000000000
+      internalID: 624940710052592051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1138
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8f9492f55fca4d0800000000000000
+      internalID: -3121850652611184432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_10
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 812
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ae7a5d197778170800000000000000
+      internalID: 8180638716380310131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_11
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 794
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180b268396990b0e0800000000000000
+      internalID: -2256134736116010879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_12
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 779
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b993d5c552572ee0800000000000000
+      internalID: -1285968640246310472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_13
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 740
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a65db5ed902553d0800000000000000
+      internalID: -3218630496150006108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_14
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 755
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc8ea77f6186c130800000000000000
+      internalID: 3586696468996459707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_15
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 755
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350be15fd6d8dbaf0800000000000000
+      internalID: -378991290225872813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 730
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79202990ede527600800000000000000
+      internalID: 464538019308896919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_17
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 733
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3771343843c43c0800000000000000
+      internalID: -4374063399712623642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_18
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 730
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ad38c156269f330800000000000000
+      internalID: 3745132751544900210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_19
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 741
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480a57449ee47c1c0800000000000000
+      internalID: -4483528140241133436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_20
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 714
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291bd2dcc0aa863b0800000000000000
+      internalID: -5518974371383889518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_21
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 722
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a27cc9ff2586ec50800000000000000
+      internalID: 6694184337233703592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_22
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 724
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b090c189d287ab0b0800000000000000
+      internalID: -5712121040145217269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_23
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 722
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9c5d9b5e2698da10800000000000000
+      internalID: 1934461165805329565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_24
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f3ab5b0e929bfb60800000000000000
+      internalID: 7780973988705707001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_25
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 700
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8916ba236d46490800000000000000
+      internalID: -7753837145313142546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_26
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 602
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369dab7b567995d50800000000000000
+      internalID: 6726573981584513379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 537
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fdffdb46c5b2180800000000000000
+      internalID: -9139109431064142032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_28
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 548
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c1b9d01ae845fd0800000000000000
+      internalID: -2354099882838778812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_29
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 515
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5b516ff6c4d3a70800000000000000
+      internalID: 8808280489960256939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_30
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 513
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec448f274b1e6e500800000000000000
+      internalID: 425275379972326606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_31
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 489
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5ba2ee3fc8974a0800000000000000
+      internalID: -6595085200006662695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_32
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 91
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9081cdcd4799838b0800000000000000
+      internalID: -5172215444834346999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_33
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 93
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62b4549ec151c070800000000000000
+      internalID: 8124865150446776939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gem_blue_34
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 25
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147e7f22e9169ed10800000000000000
+      internalID: 2155361228492891969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gem_blue_0: -4332065794632645858
+      gem_blue_1: 2593945630073054216
+      gem_blue_10: 8180638716380310131
+      gem_blue_11: -2256134736116010879
+      gem_blue_12: -1285968640246310472
+      gem_blue_13: -3218630496150006108
+      gem_blue_14: 3586696468996459707
+      gem_blue_15: -378991290225872813
+      gem_blue_16: 464538019308896919
+      gem_blue_17: -4374063399712623642
+      gem_blue_18: 3745132751544900210
+      gem_blue_19: -4483528140241133436
+      gem_blue_2: -5224688347012024295
+      gem_blue_20: -5518974371383889518
+      gem_blue_21: 6694184337233703592
+      gem_blue_22: -5712121040145217269
+      gem_blue_23: 1934461165805329565
+      gem_blue_24: 7780973988705707001
+      gem_blue_25: -7753837145313142546
+      gem_blue_26: 6726573981584513379
+      gem_blue_27: -9139109431064142032
+      gem_blue_28: -2354099882838778812
+      gem_blue_29: 8808280489960256939
+      gem_blue_3: 6355303165388373599
+      gem_blue_30: 425275379972326606
+      gem_blue_31: -6595085200006662695
+      gem_blue_32: -5172215444834346999
+      gem_blue_33: 8124865150446776939
+      gem_blue_34: 2155361228492891969
+      gem_blue_4: 7553855712873858808
+      gem_blue_5: 4340135949214471482
+      gem_blue_6: -4155414738236270797
+      gem_blue_7: 7126187488886115384
+      gem_blue_8: 624940710052592051
+      gem_blue_9: -3121850652611184432
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

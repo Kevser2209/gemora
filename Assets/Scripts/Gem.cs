@@ -15,6 +15,7 @@ public class Gem : MonoBehaviour
 
     public const float RestScale = 0.45f;
     public const float SelectedScale = 0.52f;
+    public const string VisualChildName = "Visual";
 
     public GemType Type { get; private set; }
     public SpecialGemType Special { get; private set; }
@@ -23,9 +24,28 @@ public class Gem : MonoBehaviour
     public bool IsSelected => isSelected;
     public bool IsSpecial => SpecialGemRules.IsSpecial(Special);
     public Color DisplayColor => spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
+    public Sprite DisplaySprite => spriteRenderer != null ? spriteRenderer.sprite : null;
+    public GemVisualLibrary VisualLibrary => visualLibrary;
+    public float ColliderWorldRadius
+    {
+        get
+        {
+            CircleCollider2D circle = gemCollider as CircleCollider2D;
+            if (circle == null)
+            {
+                circle = GetComponent<CircleCollider2D>();
+            }
+
+            return circle != null ? circle.radius * Mathf.Abs(transform.lossyScale.x) : 0f;
+        }
+    }
+
+    [SerializeField] private GemVisualLibrary visualLibrary;
 
     private SpriteRenderer spriteRenderer;
     private Collider2D gemCollider;
+    private Transform visualTransform;
+    private Sprite fallbackSprite;
     private bool isSelected;
     private bool hintActive;
     private int animationVersion;
@@ -135,6 +155,11 @@ public class Gem : MonoBehaviour
         CacheComponents();
 
         Vector3 originalScale = transform.localScale;
+        if (originalScale.sqrMagnitude <= 0.0001f)
+        {
+            originalScale = new Vector3(RestScale, RestScale, 1f);
+        }
+
         Vector3 expandedScale = originalScale * 1.2f;
         Color originalColor = spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
 
@@ -190,41 +215,145 @@ public class Gem : MonoBehaviour
 
     private void CacheComponents()
     {
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
-
         if (gemCollider == null)
         {
             gemCollider = GetComponent<Collider2D>();
         }
+
+        if (visualTransform == null)
+        {
+            visualTransform = transform.Find(VisualChildName);
+        }
+
+        if (spriteRenderer == null)
+        {
+            if (visualTransform != null)
+            {
+                spriteRenderer = visualTransform.GetComponent<SpriteRenderer>();
+            }
+
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+        }
+
+        if (fallbackSprite == null && spriteRenderer != null)
+        {
+            fallbackSprite = spriteRenderer.sprite;
+        }
     }
+
+    private void EnsureArtworkVisual()
+    {
+        if (!UsesArtworkSprites)
+        {
+            return;
+        }
+
+        CacheComponents();
+        if (visualTransform == null)
+        {
+            GameObject visualObject = new GameObject(VisualChildName);
+            visualTransform = visualObject.transform;
+            visualTransform.SetParent(transform, false);
+            visualTransform.localPosition = Vector3.zero;
+            visualTransform.localRotation = Quaternion.identity;
+            visualTransform.localScale = Vector3.one;
+        }
+
+        SpriteRenderer childRenderer = visualTransform.GetComponent<SpriteRenderer>();
+        if (childRenderer == null)
+        {
+            childRenderer = visualTransform.gameObject.AddComponent<SpriteRenderer>();
+        }
+
+        SpriteRenderer rootRenderer = GetComponent<SpriteRenderer>();
+        if (rootRenderer != null && rootRenderer != childRenderer)
+        {
+            if (childRenderer.sprite == null)
+            {
+                childRenderer.sprite = rootRenderer.sprite;
+            }
+
+            childRenderer.color = rootRenderer.color;
+            childRenderer.sortingLayerID = rootRenderer.sortingLayerID;
+            childRenderer.sortingOrder = rootRenderer.sortingOrder;
+            childRenderer.sharedMaterial = rootRenderer.sharedMaterial;
+            childRenderer.maskInteraction = rootRenderer.maskInteraction;
+            rootRenderer.enabled = false;
+        }
+
+        spriteRenderer = childRenderer;
+        if (fallbackSprite == null && spriteRenderer != null)
+        {
+            fallbackSprite = spriteRenderer.sprite;
+        }
+    }
+
+    public void BindVisualLibrary(GemVisualLibrary library)
+    {
+        visualLibrary = library;
+        ApplyVisualState();
+    }
+
+    private bool UsesArtworkSprites => visualLibrary != null && visualLibrary.HasCompleteMapping;
 
     private void ApplyVisualState()
     {
+        EnsureArtworkVisual();
+        ApplySprite();
         ApplyScale();
         ApplyRestColor();
         ApplySpecialMarker();
     }
 
+    private void ApplySprite()
+    {
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+
+        if (UsesArtworkSprites)
+        {
+            Sprite artwork = visualLibrary.GetSprite(Type, Special);
+            if (artwork != null)
+            {
+                spriteRenderer.sprite = artwork;
+                return;
+            }
+        }
+
+        if (fallbackSprite != null)
+        {
+            spriteRenderer.sprite = fallbackSprite;
+        }
+    }
+
     private void ApplyScale()
     {
-        Vector3 scale = GetRestScale();
+        Vector3 rootScale = GetRootRestScale();
         if (isSelected)
         {
-            scale *= SelectedScale / RestScale;
+            rootScale *= SelectedScale / RestScale;
         }
         else if (hintActive)
         {
-            scale *= 1.12f;
+            rootScale *= 1.12f;
         }
 
-        transform.localScale = scale;
+        transform.localScale = rootScale;
+        ApplyArtworkVisualScale();
     }
 
-    private Vector3 GetRestScale()
+    private Vector3 GetRootRestScale()
     {
+        if (UsesArtworkSprites)
+        {
+            return new Vector3(RestScale, RestScale, 1f);
+        }
+
         switch (Special)
         {
             case SpecialGemType.RocketHorizontal:
@@ -240,10 +369,28 @@ public class Gem : MonoBehaviour
         }
     }
 
+    private void ApplyArtworkVisualScale()
+    {
+        if (!UsesArtworkSprites || visualTransform == null || spriteRenderer == null || spriteRenderer.sprite == null)
+        {
+            return;
+        }
+
+        float artworkScale = visualLibrary.GetUniformScale(Type, Special, spriteRenderer.sprite);
+        float childScale = artworkScale / RestScale;
+        visualTransform.localScale = new Vector3(childScale, childScale, 1f);
+    }
+
     private void ApplyRestColor()
     {
         if (spriteRenderer == null)
         {
+            return;
+        }
+
+        if (UsesArtworkSprites)
+        {
+            spriteRenderer.color = Color.white;
             return;
         }
 
@@ -268,6 +415,12 @@ public class Gem : MonoBehaviour
 
     private void ApplySpecialMarker()
     {
+        if (UsesArtworkSprites)
+        {
+            transform.localRotation = Quaternion.identity;
+            return;
+        }
+
         transform.localRotation = Special == SpecialGemType.Bomb
             ? Quaternion.Euler(0f, 0f, 45f)
             : Quaternion.identity;

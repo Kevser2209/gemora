@@ -148,7 +148,7 @@ public sealed class BoardInput : MonoBehaviour
         world.z = 0f;
 
         Collider2D hit = Physics2D.OverlapPoint(world);
-        return hit != null ? hit.GetComponent<Gem>() : null;
+        return hit != null ? hit.GetComponentInParent<Gem>() : null;
     }
 
     private static Vector2Int GetDominantDirection(Vector2 delta)

@@ -16,7 +16,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 2 — Mimari, mobil girdi, VFX, testler | Tamamlandı | `92537f3` |
 | Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | `cb064d4` |
 | Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | `f6f0967` + seviye asset entegrasyonu |
-| Faz 5 — Görsel tasarım ve UI | Başlamadı | — |
+| Faz 5.1 — Gem görsel entegrasyonu | Tamamlandı | Bu commit |
+| Faz 5.2 — Görsel tasarım ve UI | Başlamadı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -27,6 +28,15 @@ Faz 4 kullanıcı doğrulaması:
 - Phase 4 setup sonrası `Level_01`–`Level_10` ve `LevelCatalog` oluşturuldu
 - `Gameplay` sahnesindeki Level Catalog bağlantısı doğrulandı
 - Kurulum sonrası EditMode testleri yeniden çalıştırıldı: 67/67
+
+Faz 5.1 kullanıcı doğrulaması:
+
+- 6 normal ve 4 özel taş görseli tahtada doğru göründü
+- Seçim, takas, eşleşme, düşme ve kaskad çalıştı
+- Skor, hamle ve object pooling doğrulandı
+- Collider düzeltmesinden sonra taşlar mouse/touch girdisine yanıt verdi
+- Mevcut ve yeni EditMode testleri kullanıcı tarafından çalıştırıldı ve geçti
+- Console: 0 hata, 0 uyarı
 
 ## Oynanış
 
@@ -117,17 +127,22 @@ Saf kurallar `Assets/Scripts/Core` altındadır:
 
 `BoardManager` çözümleme, animasyon ve havuzu yönetir. `GameManager` seviye akışını yönetir. Görsel katman skor kurallarından ayrıdır.
 
+Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` üzerinden bağlanır. Normal taşlar renk tipine, özel taşlar `SpecialGemType` değerine göre sprite alır. Kristal ölçeği `Gem` kökünden ayrı `Visual` child üzerinde uygulanır. `CircleCollider2D` kökte kalır; böylece görsel sığdırma tıklama alanını küçültmez.
+
 ## Kurulum
 
 1. Projeyi Unity 6000.7.1f1 ile açın.
 2. Gerekirse **Gemora > Phase 2 > Setup Scene And Prefabs**
 3. Gerekirse **Gemora > Phase 3 > Setup Scene**
 4. **Gemora > Phase 4 > Setup Scene**
-5. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+5. **Gemora > Phase 5.1 > Setup Gem Visuals**
+6. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
-Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir. Özel taş görselleri geçicidir.
+Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir.
 
 Phase 4 setup tamamlandı. `Assets/ScriptableObjects/Levels` altında `Level_01`–`Level_10` ve `LevelCatalog.asset` vardır. `Gameplay` sahnesindeki `GameManager` bu kataloga bağlıdır.
+
+Phase 5.1 setup tamamlandı. Sprite import ayarları Single, 100 PPU, Full Rect, Center pivot, max size 512 ve sıkıştırmasızdır. `Gem.prefab` `GemVisualLibrary` referansına ve `Visual` child’ına sahiptir.
 
 ## Testler
 
@@ -135,24 +150,39 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Doğrulanan sonuç: 67/67. Kurulum sonrası yeniden çalıştırılan EditMode testleri de 67/67 geçti.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 ile görsel eşleme, havuz sıfırlama ve collider bağımsızlığı testleri eklendi. Kullanıcı mevcut ve yeni EditMode testlerinin geçtiğini doğruladı.
 
-## Faz 5 görsel tasarım gereksinimleri
+## Faz 5.1 gem görselleri
 
-Bu maddeler yalnızca dokümantasyondur. Faz 5 başlamadan uygulanmayacak.
+Normal taşlar:
 
-- Enchanted Kingdom teması
-- 3D hissi veren kaliteli 2D grafikler
-- Altı normal taş için farklı silüetler, desenler ve renkler
-- Turuncu ve sarı taşların birbirine karışması önlenecek
-- Renk dışında şekil ve sembollerle ayırt edilebilirlik sağlanacak
-- Özel taşlar için özgün görsel tasarımlar
+- `Assets/Art/Gems/gem_red.png`
+- `Assets/Art/Gems/gem_blue.png`
+- `Assets/Art/Gems/gem_green.png`
+- `Assets/Art/Gems/gem_yellow.png`
+- `Assets/Art/Gems/gem_purple.png`
+- `Assets/Art/Gems/gem_orange.png`
+
+Özel taşlar:
+
+- `Assets/Art/SpecialGems/rocket_horizontal.png`
+- `Assets/Art/SpecialGems/rocket_vertical.png`
+- `Assets/Art/SpecialGems/arcane_bomb.png`
+- `Assets/Art/SpecialGems/royal_orb.png`
+
+Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. Sarı ve turuncu taşlar renk ve silüet ile ayrılır. SpriteRenderer tint uygulanmaz.
+
+## Faz 5 kalan görsel tasarım gereksinimleri
+
+Bu maddeler Faz 5.1 sonrasına aittir:
+
 - Profesyonel mobil UI
 - Geçici Debug HUD’un değiştirilmesi
+- Arka plan, tahta ve HUD görsellerinin entegrasyonu
 
 ## Bilinen sınırlar
 
-- Final sanat ve arayüz henüz yok; Enchanted Kingdom görselleri Faz 5’e aittir.
+- Final arayüz henüz yok; HUD, arka plan ve tahta görselleri sonraki Faz 5 işlerine aittir.
 - Debug HUD `OnGUI` kullanır.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.

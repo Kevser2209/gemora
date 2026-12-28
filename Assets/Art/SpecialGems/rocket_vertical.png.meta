@@ -1,0 +1,1511 @@
+fileFormatVersion: 2
+guid: 17ca4fa53886f455786da6ef53fe85b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6968594752984853437
+    second: rocket_vertical_0
+  - first:
+      213: -7134079567849177546
+    second: rocket_vertical_1
+  - first:
+      213: -7553137262943932575
+    second: rocket_vertical_2
+  - first:
+      213: -5871353770080946623
+    second: rocket_vertical_3
+  - first:
+      213: 7174404548030213714
+    second: rocket_vertical_4
+  - first:
+      213: -4990908163618108432
+    second: rocket_vertical_5
+  - first:
+      213: 4100706118931246766
+    second: rocket_vertical_6
+  - first:
+      213: -5156835083322007004
+    second: rocket_vertical_7
+  - first:
+      213: 4723775135366521193
+    second: rocket_vertical_8
+  - first:
+      213: 6743536821129993297
+    second: rocket_vertical_9
+  - first:
+      213: -8549726501963541291
+    second: rocket_vertical_10
+  - first:
+      213: -5556839910052448009
+    second: rocket_vertical_11
+  - first:
+      213: 594131097296318228
+    second: rocket_vertical_12
+  - first:
+      213: 3547906065820091195
+    second: rocket_vertical_13
+  - first:
+      213: 4837482199700964173
+    second: rocket_vertical_14
+  - first:
+      213: 5955777065023522256
+    second: rocket_vertical_15
+  - first:
+      213: -4125029791117535458
+    second: rocket_vertical_16
+  - first:
+      213: 657568095959961817
+    second: rocket_vertical_17
+  - first:
+      213: -7248417314118708459
+    second: rocket_vertical_18
+  - first:
+      213: -5687527008140399263
+    second: rocket_vertical_19
+  - first:
+      213: 6655241119274087889
+    second: rocket_vertical_20
+  - first:
+      213: -8327474881120240695
+    second: rocket_vertical_21
+  - first:
+      213: -605554076039984685
+    second: rocket_vertical_22
+  - first:
+      213: -4615205323007262966
+    second: rocket_vertical_23
+  - first:
+      213: -4521729184462659634
+    second: rocket_vertical_24
+  - first:
+      213: 2071495018379187306
+    second: rocket_vertical_25
+  - first:
+      213: 8361004105446165188
+    second: rocket_vertical_26
+  - first:
+      213: 3836140029825154409
+    second: rocket_vertical_27
+  - first:
+      213: 5312032868099228477
+    second: rocket_vertical_28
+  - first:
+      213: 1646130984310595780
+    second: rocket_vertical_29
+  - first:
+      213: -730528464618660988
+    second: rocket_vertical_30
+  - first:
+      213: -9110920672879284551
+    second: rocket_vertical_31
+  - first:
+      213: -4063058013903813848
+    second: rocket_vertical_32
+  - first:
+      213: 7506319889730394180
+    second: rocket_vertical_33
+  - first:
+      213: 1907065169829237623
+    second: rocket_vertical_34
+  - first:
+      213: -5579249293250873136
+    second: rocket_vertical_35
+  - first:
+      213: -4972964960700806350
+    second: rocket_vertical_36
+  - first:
+      213: 6893002609108416793
+    second: rocket_vertical_37
+  - first:
+      213: 3693697970813549694
+    second: rocket_vertical_38
+  - first:
+      213: -409095549254042668
+    second: rocket_vertical_39
+  - first:
+      213: -8765835591044718357
+    second: rocket_vertical_40
+  - first:
+      213: 6156258410801601273
+    second: rocket_vertical_41
+  - first:
+      213: 1026923248854279630
+    second: rocket_vertical_42
+  - first:
+      213: -4900263464346166452
+    second: rocket_vertical_43
+  - first:
+      213: 5720546138904048606
+    second: rocket_vertical_44
+  - first:
+      213: 7976747394625603602
+    second: rocket_vertical_45
+  - first:
+      213: 3412630333074345340
+    second: rocket_vertical_46
+  - first:
+      213: -708101670115099538
+    second: rocket_vertical_47
+  - first:
+      213: 2535104891351681713
+    second: rocket_vertical_48
+  - first:
+      213: -2830794660219046315
+    second: rocket_vertical_49
+  - first:
+      213: -2067647747865179228
+    second: rocket_vertical_50
+  - first:
+      213: -7564651701797778848
+    second: rocket_vertical_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rocket_vertical_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 761
+        width: 323
+        height: 493
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb2053b10c65b060800000000000000
+      internalID: 6968594752984853437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 1090
+        height: 1240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e3af65e68aefc90800000000000000
+      internalID: -7134079567849177546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_2
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1217
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fe5767daddd2790800000000000000
+      internalID: -7553137262943932575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_3
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1205
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146bca79ad2c48ea0800000000000000
+      internalID: -5871353770080946623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_4
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1145
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ea940ccea909360800000000000000
+      internalID: 7174404548030213714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_5
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 1140
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb02f8d77bbcbab0800000000000000
+      internalID: -4990908163618108432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1140
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeea2b1d72a8e830800000000000000
+      internalID: 4100706118931246766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_7
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1110
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422e15550dd3f68b0800000000000000
+      internalID: -5156835083322007004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_8
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1090
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961285e35783e8140800000000000000
+      internalID: 4723775135366521193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_9
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1074
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c5831920bd59d50800000000000000
+      internalID: 6743536821129993297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_10
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 996
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d458bb7b05495980800000000000000
+      internalID: -8549726501963541291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_11
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 1014
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f83c9f0b8322e2b0800000000000000
+      internalID: -5556839910052448009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_12
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 980
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f2c5cc517ce3800800000000000000
+      internalID: 594131097296318228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_13
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 988
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3309ade4c1bc3130800000000000000
+      internalID: 3547906065820091195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_14
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 955
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4383783e60322340800000000000000
+      internalID: 4837482199700964173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_15
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 923
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d545228fab27a250800000000000000
+      internalID: 5955777065023522256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_16
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 933
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e171984a243f0c6c0800000000000000
+      internalID: -4125029791117535458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_17
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 934
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0d25703b6202900800000000000000
+      internalID: 657568095959961817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_18
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 915
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 513d9284bd2786b90800000000000000
+      internalID: -7248417314118708459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_19
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 918
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16de955e158d111b0800000000000000
+      internalID: -5687527008140399263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_20
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 915
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5b7e8798a2c5c50800000000000000
+      internalID: 6655241119274087889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_21
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 859
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbf6da67bdde6c80800000000000000
+      internalID: -8327474881120240695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_22
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 811
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9c855b6c3a897f0800000000000000
+      internalID: -605554076039984685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_23
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 737
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ff8ac063f73ffb0800000000000000
+      internalID: -4615205323007262966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_24
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 313
+        width: 194
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf169d83479f31c0800000000000000
+      internalID: -4521729184462659634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_25
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 666
+        width: 53
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a649b747ebd6fbc10800000000000000
+      internalID: 2071495018379187306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_26
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 666
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca83b67fe0480470800000000000000
+      internalID: 8361004105446165188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_27
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 665
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d726a4805bc3530800000000000000
+      internalID: 3836140029825154409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_28
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 640
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33014acfb128b940800000000000000
+      internalID: 5312032868099228477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_29
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 626
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0e89d986b38d610800000000000000
+      internalID: 1646130984310595780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_30
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 633
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bd7106b34acd5f0800000000000000
+      internalID: -730528464618660988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_31
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 638
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be64447be18f8180800000000000000
+      internalID: -9110920672879284551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_32
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 630
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823857b634e1d97c0800000000000000
+      internalID: -4063058013903813848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_33
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 594
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44854d56b2ecb2860800000000000000
+      internalID: 7506319889730394180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_34
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 569
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773113bfaa1477a10800000000000000
+      internalID: 1907065169829237623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_35
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 568
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8be62f3568292b0800000000000000
+      internalID: -5579249293250873136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_36
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 578
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23bc6f457ba7cfab0800000000000000
+      internalID: -4972964960700806350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_37
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 546
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9197fbf2a5dd8af50800000000000000
+      internalID: 6893002609108416793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_38
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 425
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c3ce10cb6a24330800000000000000
+      internalID: 3693697970813549694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_39
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 419
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbf483f3c9925af0800000000000000
+      internalID: -409095549254042668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_40
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 341
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0ad4c29fe795680800000000000000
+      internalID: -8765835591044718357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_41
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 323
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa1759486c6f6550800000000000000
+      internalID: 6156258410801601273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_42
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 304
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5ac83014d504e00800000000000000
+      internalID: 1026923248854279630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_43
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 298
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b52d58754cefbb0800000000000000
+      internalID: -4900263464346166452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_44
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 294
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3bb929766736f40800000000000000
+      internalID: 5720546138904048606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_45
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 272
+        width: 30
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2188ea72e7913be60800000000000000
+      internalID: 7976747394625603602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_46
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 228
+        width: 90
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d8e9005391c5f20800000000000000
+      internalID: 3412630333074345340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_47
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 280
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6cbdef58415c26f0800000000000000
+      internalID: -708101670115099538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_48
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 212
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba4f5597708e2320800000000000000
+      internalID: 2535104891351681713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_49
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 216
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5563295314ff6b8d0800000000000000
+      internalID: -2830794660219046315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_50
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 202
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab0cd3045d3e43e0800000000000000
+      internalID: -2067647747865179228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocket_vertical_51
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 208
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a0ac04b55f40790800000000000000
+      internalID: -7564651701797778848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rocket_vertical_0: 6968594752984853437
+      rocket_vertical_1: -7134079567849177546
+      rocket_vertical_10: -8549726501963541291
+      rocket_vertical_11: -5556839910052448009
+      rocket_vertical_12: 594131097296318228
+      rocket_vertical_13: 3547906065820091195
+      rocket_vertical_14: 4837482199700964173
+      rocket_vertical_15: 5955777065023522256
+      rocket_vertical_16: -4125029791117535458
+      rocket_vertical_17: 657568095959961817
+      rocket_vertical_18: -7248417314118708459
+      rocket_vertical_19: -5687527008140399263
+      rocket_vertical_2: -7553137262943932575
+      rocket_vertical_20: 6655241119274087889
+      rocket_vertical_21: -8327474881120240695
+      rocket_vertical_22: -605554076039984685
+      rocket_vertical_23: -4615205323007262966
+      rocket_vertical_24: -4521729184462659634
+      rocket_vertical_25: 2071495018379187306
+      rocket_vertical_26: 8361004105446165188
+      rocket_vertical_27: 3836140029825154409
+      rocket_vertical_28: 5312032868099228477
+      rocket_vertical_29: 1646130984310595780
+      rocket_vertical_3: -5871353770080946623
+      rocket_vertical_30: -730528464618660988
+      rocket_vertical_31: -9110920672879284551
+      rocket_vertical_32: -4063058013903813848
+      rocket_vertical_33: 7506319889730394180
+      rocket_vertical_34: 1907065169829237623
+      rocket_vertical_35: -5579249293250873136
+      rocket_vertical_36: -4972964960700806350
+      rocket_vertical_37: 6893002609108416793
+      rocket_vertical_38: 3693697970813549694
+      rocket_vertical_39: -409095549254042668
+      rocket_vertical_4: 7174404548030213714
+      rocket_vertical_40: -8765835591044718357
+      rocket_vertical_41: 6156258410801601273
+      rocket_vertical_42: 1026923248854279630
+      rocket_vertical_43: -4900263464346166452
+      rocket_vertical_44: 5720546138904048606
+      rocket_vertical_45: 7976747394625603602
+      rocket_vertical_46: 3412630333074345340
+      rocket_vertical_47: -708101670115099538
+      rocket_vertical_48: 2535104891351681713
+      rocket_vertical_49: -2830794660219046315
+      rocket_vertical_5: -4990908163618108432
+      rocket_vertical_50: -2067647747865179228
+      rocket_vertical_51: -7564651701797778848
+      rocket_vertical_6: 4100706118931246766
+      rocket_vertical_7: -5156835083322007004
+      rocket_vertical_8: 4723775135366521193
+      rocket_vertical_9: 6743536821129993297
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
