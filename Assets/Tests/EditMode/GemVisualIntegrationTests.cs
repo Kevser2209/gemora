@@ -97,8 +97,11 @@ public class GemVisualIntegrationTests
         Assert.AreEqual(0.5f, Mathf.Max(redVisible.x, redVisible.y), 0.001f);
         Assert.AreEqual(0.5f, Mathf.Max(purpleVisible.x, purpleVisible.y), 0.001f);
         Assert.AreEqual(0.52f, Mathf.Max(rocketVisible.x, rocketVisible.y), 0.001f);
-        Assert.AreEqual(redSprite.bounds.size.x / redSprite.bounds.size.y, redVisible.x / redVisible.y, 0.001f);
-        Assert.AreEqual(rocketHorizontalSprite.bounds.size.x / rocketHorizontalSprite.bounds.size.y, rocketVisible.x / rocketVisible.y, 0.001f);
+        AssertUniformSpriteAspect(redSprite, library.GetNormalVisual(Gem.GemType.Red), redVisible);
+        AssertUniformSpriteAspect(
+            rocketHorizontalSprite,
+            library.GetVisual(Gem.GemType.Red, SpecialGemType.RocketHorizontal),
+            rocketVisible);
     }
 
     [Test]
@@ -248,6 +251,22 @@ public class GemVisualIntegrationTests
         Assert.AreEqual(expectedWorldScale, visual.lossyScale.x, 0.001f);
         Assert.AreEqual(expectedWorldScale, visual.lossyScale.y, 0.001f);
         Assert.AreEqual(visual.localScale.x, visual.localScale.y, 0.0001f);
+    }
+
+    private static void AssertUniformSpriteAspect(
+        Sprite sprite,
+        GemVisualLibrary.GemVisual visual,
+        Vector2 visibleSize)
+    {
+        float spriteAspect = sprite.bounds.size.x / sprite.bounds.size.y;
+        float scaledSpriteAspect =
+            (visibleSize.x / visual.ResolvedWidthFraction) /
+            (visibleSize.y / visual.ResolvedHeightFraction);
+        Assert.AreEqual(spriteAspect, scaledSpriteAspect, 0.001f);
+        Assert.AreEqual(
+            spriteAspect * visual.ResolvedWidthFraction / visual.ResolvedHeightFraction,
+            visibleSize.x / visibleSize.y,
+            0.001f);
     }
 
     private static Vector2 VisibleSize(Sprite sprite, GemVisualLibrary.GemVisual visual, float scale)

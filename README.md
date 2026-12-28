@@ -35,7 +35,7 @@ Faz 5.1 kullanıcı doğrulaması:
 - Seçim, takas, eşleşme, düşme ve kaskad çalıştı
 - Skor, hamle ve object pooling doğrulandı
 - Collider düzeltmesinden sonra taşlar mouse/touch girdisine yanıt verdi
-- Mevcut ve yeni EditMode testleri kullanıcı tarafından çalıştırıldı ve geçti
+- EditMode testleri: 73/73
 - Console: 0 hata, 0 uyarı
 
 ## Oynanış
@@ -150,7 +150,7 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 ile görsel eşleme, havuz sıfırlama ve collider bağımsızlığı testleri eklendi. Kullanıcı mevcut ve yeni EditMode testlerinin geçtiğini doğruladı.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer.
 
 ## Faz 5.1 gem görselleri
 
