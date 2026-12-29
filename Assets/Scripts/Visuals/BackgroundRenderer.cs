@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
+[ExecuteAlways]
 public sealed class BackgroundRenderer : MonoBehaviour
 {
     private static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -63,21 +64,15 @@ public sealed class BackgroundRenderer : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (unlitMaterial == null)
-        {
-            return;
-        }
+        ReleaseUnlitMaterial();
+    }
 
-        if (Application.isPlaying)
+    private void OnDisable()
+    {
+        if (!Application.isPlaying)
         {
-            Destroy(unlitMaterial);
+            ReleaseUnlitMaterial();
         }
-        else
-        {
-            DestroyImmediate(unlitMaterial);
-        }
-
-        unlitMaterial = null;
     }
 
     public void Apply()
@@ -146,32 +141,78 @@ public sealed class BackgroundRenderer : MonoBehaviour
             return;
         }
 
-        if (unlitMaterial == null)
+        if (!IsUsableMaterial(unlitMaterial))
         {
-            Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
-            if (shader == null)
-            {
-                shader = Shader.Find("Sprites/Default");
-            }
-
-            if (shader != null)
-            {
-                unlitMaterial = new Material(shader)
-                {
-                    name = "EnchantedKingdomBackgroundUnlit",
-                    hideFlags = HideFlags.HideAndDontSave
-                };
-                if (unlitMaterial.HasProperty(ColorId))
-                {
-                    unlitMaterial.SetColor(ColorId, Color.white);
-                }
-            }
+            unlitMaterial = CreateUnlitMaterial();
         }
 
-        if (unlitMaterial != null)
+        if (IsUsableMaterial(unlitMaterial))
         {
             spriteRenderer.sharedMaterial = unlitMaterial;
+            return;
         }
+
+        spriteRenderer.sharedMaterial = null;
+    }
+
+    private static Material CreateUnlitMaterial()
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+        if (shader == null || !shader.isSupported)
+        {
+            shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Lit-Default");
+        }
+
+        if (shader == null || !shader.isSupported)
+        {
+            shader = Shader.Find("Sprites/Default");
+        }
+
+        if (shader == null || !shader.isSupported)
+        {
+            return null;
+        }
+
+        Material material = new Material(shader)
+        {
+            name = "EnchantedKingdomBackgroundUnlit",
+            hideFlags = HideFlags.HideAndDontSave
+        };
+        if (material.HasProperty(ColorId))
+        {
+            material.SetColor(ColorId, Color.white);
+        }
+
+        return material;
+    }
+
+    private static bool IsUsableMaterial(Material material)
+    {
+        return material != null && material.shader != null && material.shader.isSupported;
+    }
+
+    private void ReleaseUnlitMaterial()
+    {
+        if (spriteRenderer != null && spriteRenderer.sharedMaterial == unlitMaterial)
+        {
+            spriteRenderer.sharedMaterial = null;
+        }
+
+        if (unlitMaterial == null)
+        {
+            return;
+        }
+
+        if (Application.isPlaying)
+        {
+            Destroy(unlitMaterial);
+        }
+        else
+        {
+            DestroyImmediate(unlitMaterial);
+        }
+
+        unlitMaterial = null;
     }
 
     private Camera ResolveCamera()

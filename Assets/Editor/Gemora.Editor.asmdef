@@ -2,7 +2,9 @@
     "name": "Gemora.Editor",
     "rootNamespace": "",
     "references": [
-        "Gemora.Runtime"
+        "Gemora.Runtime",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [
         "Editor"

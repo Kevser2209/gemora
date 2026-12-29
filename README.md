@@ -20,7 +20,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.2 — Mystic Crystal tahta | Tamamlandı | `93526c4` |
 | Faz 5.2A.1 — Frozen Tile engelleri | Tamamlandı | — |
 | Faz 5.2A.2 — Frozen Tile görselleri | Tamamlandı | `d6736ba` |
-| Faz 5.3 — Enchanted Kingdom arka plan | Tamamlandı | — |
+| Faz 5.3 — Enchanted Kingdom arka plan | Tamamlandı | `413af1b` |
+| Faz 5.4 — Türkçe oynanış HUD | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -75,6 +76,13 @@ Faz 5.3 kullanıcı doğrulaması:
 - Oynanış doğru çalıştı
 - EditMode testleri: 115/115
 - Failed: 0, Skipped: 0
+
+Faz 5.4 kullanıcı doğrulaması:
+
+- Unity EditMode testleri: 130/130
+- Failed: 0, Skipped: 0
+- Manuel oynanış doğru çalıştı
+- Türkçe HUD onaylandı
 
 ## Oynanış
 
@@ -178,9 +186,10 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 7. **Gemora > Phase 5.2A.1 > Setup Frozen Tile Test**
 8. **Gemora > Phase 5.2A.2 > Setup Frozen Tile Visuals**
 9. **Gemora > Phase 5.3 > Setup Background**
-10. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+10. **Gemora > Phase 5.4 > Setup Gameplay HUD**
+11. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
-Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir.
+Oyun içi HUD Türkçedir. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
 
 Phase 4 setup tamamlandı. `Assets/ScriptableObjects/Levels` altında `Level_01`–`Level_10` ve `LevelCatalog.asset` vardır. `Gameplay` sahnesindeki `GameManager` bu kataloga bağlıdır.
 
@@ -194,13 +203,15 @@ Phase 5.2A.2 setup, buz PNG’lerini Single Sprite olarak içe aktarır, alfa s�
 
 Phase 5.3 setup, `background_enchanted_kingdom.png` dosyasını Single Sprite olarak içe aktarır, `Gameplay` sahnesinde tek bir `EnchantedKingdomBackground` nesnesi oluşturur ve sprite’ı atar. Setup Play Mode sırasında çalışmaz. Kamera boyutu ve tahta konumu değişmez.
 
+Phase 5.4 setup, Screen Space Overlay Canvas, güvenli alan, `GameplayHud` ve EventSystem oluşturur. Geçici OnGUI HUD kapatılır. Setup Play Mode sırasında çalışmaz. Aynı menü tekrar çalışınca kopya Canvas oluşmaz.
+
 ## Testler
 
 Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. Faz 5.4 sonrası kullanıcı tarafından doğrulanan sonuç: 130/130. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
 
 ## Faz 5.1 gem görselleri
 
@@ -241,6 +252,12 @@ Kalan dayanıklılık sprite eşlemesi: 3 → `ice_layer_3`, 2 → `ice_layer_2`
 
 Arka plan 1024x1536 pikseldir. `BackgroundRenderer` görüntüyü orthographic kameranın tüm görüş alanına cover ölçeklemesiyle yerleştirir; en-boy oranı korunur, gerekirse merkezden kırpılır. Sorting order `-100` değerindedir. Nesnede collider yoktur. 9:16, 9:19.5 ve 9:20 dikey oranlar desteklenir.
 
+## Faz 5.4 Türkçe oynanış HUD
+
+HUD `Canvas` + TextMeshPro kullanır. Referans çözünürlük 1080x1920’dir. Üst panel Gemora, bölüm, kalan hamle, skor, en yüksek skor ve yıldız eşiğini gösterir. Alt panel hedefleri mevcut taş, buz ve özel taş sprite’ları ile gösterir. Tamamlanan hedef onay işareti alır. Can ve ayar için yer ayrılmıştır; sahte can veya çalışmayan ayar düğmesi yoktur. Kazanma/kaybetme panelleri geçici ve Türkçedir. Nihai sonuç görselleri Faz 5.5’e aittir.
+
+Seviye asset adları ve kimlikleri değişmez. Görünen adlar `GameLocalization` üzerinden Türkçeleştirilir.
+
 ## Faz 5.2 tahta görselleri
 
 - `Assets/Art/Board/board_backplate.png`
@@ -254,14 +271,13 @@ Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. 
 
 Bu maddeler Faz 5.2 sonrasına aittir:
 
-- Profesyonel mobil UI
-- Geçici Debug HUD’un değiştirilmesi
-- HUD görsellerinin entegrasyonu
+- Kazanma ve kaybetme için nihai görseller
+- İsteğe bağlı özel HUD çerçeve artwork’ü
 
 ## Bilinen sınırlar
 
-- Final arayüz henüz yok; HUD görselleri Faz 5.4 işine aittir.
-- Debug HUD `OnGUI` kullanır.
+- Kazanma/kaybetme panelleri geçicidir; nihai görseller Faz 5.5’e aittir.
+- Geçici OnGUI HUD kapatılmıştır; buz testi editör menüsünden başlar.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
 - İlk 10 seviyenin skor, hamle ve yıldız eşikleri geçici dengeleme değerleridir.
