@@ -14,9 +14,23 @@ public class GameManager : MonoBehaviour
     public int CurrentLevelId { get; private set; } = 1;
     public int BestScore => GetRecord().bestScore;
     public int BestStars => GetRecord().bestStars;
+    public bool IsDevelopmentTestMode { get; private set; }
+    private int levelIdBeforeDevelopment = 1;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetDevelopmentTestStateForPlayMode()
+    {
+        GameManager[] managers = FindObjectsByType<GameManager>(FindObjectsInactive.Include);
+        for (int i = 0; i < managers.Length; i++)
+        {
+            managers[i].ResetDevelopmentTestState();
+        }
+    }
 
     private void Awake()
     {
+        ResetDevelopmentTestState();
+
         if (lockPortraitOrientation)
         {
             ApplyPortraitLock();
@@ -48,6 +62,7 @@ public class GameManager : MonoBehaviour
         boardManager.ClearWaveStarted += HandleClearWaveStarted;
         boardManager.GemCollected += HandleGemCollected;
         boardManager.SpecialGemActivated += HandleSpecialGemActivated;
+        boardManager.IceDestroyed += HandleIceDestroyed;
         boardManager.ScoreChanged += HandleScoreChanged;
         boardManager.ComboChanged += HandleComboChanged;
         boardManager.MovesChanged += HandleMovesChanged;
@@ -57,7 +72,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        ResetDevelopmentTestState();
         StartLevel(CurrentLevelId);
+    }
+
+    private void ResetDevelopmentTestState()
+    {
+        IsDevelopmentTestMode = false;
+        levelIdBeforeDevelopment = Mathf.Max(1, startingLevelId);
     }
 
     private void OnDisable()
@@ -72,6 +94,7 @@ public class GameManager : MonoBehaviour
         boardManager.ClearWaveStarted -= HandleClearWaveStarted;
         boardManager.GemCollected -= HandleGemCollected;
         boardManager.SpecialGemActivated -= HandleSpecialGemActivated;
+        boardManager.IceDestroyed -= HandleIceDestroyed;
         boardManager.ScoreChanged -= HandleScoreChanged;
         boardManager.ComboChanged -= HandleComboChanged;
         boardManager.MovesChanged -= HandleMovesChanged;
@@ -102,7 +125,44 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        if (IsDevelopmentTestMode)
+        {
+            StartDevelopmentLevel(FrozenTileTestLibrary.Create());
+            return;
+        }
+
         StartLevel(CurrentLevelId);
+    }
+
+    public void StartFrozenTileTest()
+    {
+        StartDevelopmentLevel(FrozenTileTestLibrary.Create());
+    }
+
+    public void StartDevelopmentLevel(LevelDefinition definition)
+    {
+        if (boardManager == null || Session == null || definition == null || !definition.IsValid())
+        {
+            return;
+        }
+
+        if (!IsDevelopmentTestMode)
+        {
+            levelIdBeforeDevelopment = CurrentLevelId;
+        }
+
+        IsDevelopmentTestMode = true;
+        Session.Begin(definition);
+        boardManager.ReplaceScoreModel(Session.Score);
+        boardManager.SetSessionInputLocked(false);
+        boardManager.StartLevel(definition);
+        Session.Objectives.RegisterScore(Session.Score.Score);
+    }
+
+    public void RestoreNormalGameplay()
+    {
+        IsDevelopmentTestMode = false;
+        StartLevel(Mathf.Max(1, levelIdBeforeDevelopment));
     }
 
     public bool TryStartNextLevel()
@@ -184,8 +244,12 @@ public class GameManager : MonoBehaviour
         GameState outcome = Session.EvaluateAfterResolution();
         if (outcome == GameState.Won)
         {
-            int nextLevelId = GetNextLevelId();
-            Progress.RecordWin(CurrentLevelId, Session.Score.Score, Session.AwardedStars, nextLevelId > 0 ? nextLevelId : CurrentLevelId);
+            if (!IsDevelopmentTestMode)
+            {
+                int nextLevelId = GetNextLevelId();
+                Progress.RecordWin(CurrentLevelId, Session.Score.Score, Session.AwardedStars, nextLevelId > 0 ? nextLevelId : CurrentLevelId);
+            }
+
             boardManager.SetSessionInputLocked(true);
         }
         else if (outcome == GameState.Lost)
@@ -217,6 +281,11 @@ public class GameManager : MonoBehaviour
     private void HandleSpecialGemActivated(int cellKey, SpecialGemType special)
     {
         Session?.Objectives.RegisterSpecialActivation(cellKey, special);
+    }
+
+    private void HandleIceDestroyed(int cellKey)
+    {
+        Session?.Objectives.RegisterClearedIce(cellKey);
     }
 
     private void HandleMatchesCleared(int clearedCount)

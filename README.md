@@ -17,7 +17,9 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | `cb064d4` |
 | Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | `f6f0967` + seviye asset entegrasyonu |
 | Faz 5.1 — Gem görsel entegrasyonu | Tamamlandı | `f5e5023` |
-| Faz 5.2 — Mystic Crystal tahta | Tamamlandı | Bu commit |
+| Faz 5.2 — Mystic Crystal tahta | Tamamlandı | `93526c4` |
+| Faz 5.2A.1 — Frozen Tile engelleri | Tamamlandı | — |
+| Faz 5.2A.2 — Frozen Tile görselleri | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -44,6 +46,24 @@ Faz 5.2 kullanıcı doğrulaması:
 - Çerçeve ve karolar hizalıydı
 - Taşlar girdi ve harekete doğru yanıt verdi
 - EditMode testleri: 81/81
+- Console: 0 hata, 0 uyarı
+
+Faz 5.2A.1 kullanıcı doğrulaması:
+
+- Frozen tile geliştirme testi çalıştı
+- Normal oynanış geri yüklenebildi
+- EditMode testleri: 105/105
+
+Faz 5.2A.2 kullanıcı doğrulaması:
+
+- Altı yeni sade taş sprite’ı doğru göründü
+- Normal oynanış, eşleşme ve seviye ilerlemesi çalıştı
+- Üç buz dayanıklılık sprite’ı doğru göründü
+- Buz hasarı, shard efektleri ve kırılan buz görsellerinin kalkması doğrulandı
+- ClearIce hedefi doğru güncellendi
+- Frozen tile geliştirme testi çalıştı; normal oynanış geri yüklenebildi
+- Geliştirme modu üretim kayıt verisini değiştirmedi
+- EditMode testleri: 109/109
 - Console: 0 hata, 0 uyarı
 
 ## Oynanış
@@ -145,7 +165,9 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 4. **Gemora > Phase 4 > Setup Scene**
 5. **Gemora > Phase 5.1 > Setup Gem Visuals**
 6. **Gemora > Phase 5.2 > Setup Board Visuals**
-7. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+7. **Gemora > Phase 5.2A.1 > Setup Frozen Tile Test**
+8. **Gemora > Phase 5.2A.2 > Setup Frozen Tile Visuals**
+9. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
 Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir.
 
@@ -155,13 +177,17 @@ Phase 5.1 setup tamamlandı. Sprite import ayarları Single, 100 PPU, Full Rect,
 
 Phase 5.2 setup tamamlandı. Tahta sprite import ayarları Single, 100 PPU, Full Rect, Center pivot, max size 2048 ve sıkıştırmasızdır. `BoardVisualLibrary.asset` dört tahta sprite’ını referanslar. `Gameplay` sahnesindeki `BoardManager` üzerinde tek bir `BoardVisualRenderer` vardır. Backplate, dama düzenindeki karolar ve altın çerçeve gerçek tahta boyutuna göre kurulur. Hücre boyutu 0.6, taş konumları ve collider davranışı değişmez.
 
+Phase 5.2A.1 frozen tile testi üretim katalogundan ayrıdır. Play Mode’da **Gemora > Phase 5.2A.1 > Start Frozen Tile Test** ile başlar, **Restore Normal Gameplay** ile üretim akışına döner. Bu test üretim kayıt verisini yazmaz.
+
+Phase 5.2A.2 setup, buz PNG’lerini Single Sprite olarak içe aktarır, alfa sınırlarını PNG baytlarından ölçer, `ObstacleVisualLibrary` eşlemesini ve `Gameplay` sahnesindeki ice shard referansını günceller. Ölçüm sonrası dokular yeniden okunamaz kalır. Setup Play Mode sırasında çalışmaz.
+
 ## Testler
 
 Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
 
 ## Faz 5.1 gem görselleri
 
@@ -182,6 +208,19 @@ Normal taşlar:
 - `Assets/Art/SpecialGems/royal_orb.png`
 
 Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. Sarı ve turuncu taşlar renk ve silüet ile ayrılır. SpriteRenderer tint uygulanmaz.
+
+## Faz 5.2A.1 frozen tile
+
+Buz, taş örneğine değil tahta koordinatına aittir. Geçerli eşleşme veya özel taş etkisi aynı çözümleme dalgasında bir hücreye en fazla bir kat hasar verir. `ClearIce` yalnızca tamamen kırılan buz hücrelerini sayar.
+
+## Faz 5.2A.2 frozen tile görselleri
+
+- `Assets/Art/Obstacles/ice_layer_1.png`
+- `Assets/Art/Obstacles/ice_layer_2.png`
+- `Assets/Art/Obstacles/ice_layer_3.png`
+- `Assets/Art/Obstacles/ice_shard.png`
+
+Kalan dayanıklılık sprite eşlemesi: 3 → `ice_layer_3`, 2 → `ice_layer_2`, 1 → `ice_layer_1`, 0 → görsel kaldırılır. Buz taşların üstünde, yarı saydam çizilir; taş renkleri ve şekilleri görünür kalır. Her geçerli vuruş sprite’ı hemen günceller ve `ice_shard` ile kısa bir kırılma efekti oynatır. Tam kırılma daha büyük ve daha uzun bir shard efekti kullanır. Buz görselleri collider taşımaz ve girdiyi kesmez.
 
 ## Faz 5.2 tahta görselleri
 

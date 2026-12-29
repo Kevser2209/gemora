@@ -36,7 +36,8 @@ public sealed class DebugHud : MonoBehaviour
     private void DrawStatusPanel(float width)
     {
         const float panelWidth = 320f;
-        GUI.Box(new Rect(16f, 16f, panelWidth, 118f), "GEMORA");
+        float panelHeight = gameManager != null && gameManager.IsDevelopmentTestMode ? 138f : 118f;
+        GUI.Box(new Rect(16f, 16f, panelWidth, panelHeight), "GEMORA");
 
         string levelLabel = "Level: -";
         if (gameManager != null && gameManager.GetCurrentLevel() != null)
@@ -49,6 +50,10 @@ public sealed class DebugHud : MonoBehaviour
         GUI.Label(new Rect(28f, 60f, panelWidth - 24f, 20f), $"Moves: {boardManager.RemainingMoves}");
         GUI.Label(new Rect(28f, 80f, panelWidth - 24f, 20f), $"Score: {boardManager.Score}");
         GUI.Label(new Rect(28f, 100f, panelWidth - 24f, 20f), $"Combo: {boardManager.Combo}");
+        if (gameManager != null && gameManager.IsDevelopmentTestMode)
+        {
+            GUI.Label(new Rect(28f, 118f, panelWidth - 24f, 20f), "DEV: Frozen Tile Test");
+        }
     }
 
     private void DrawObjectivePanel(float width)
@@ -66,7 +71,7 @@ public sealed class DebugHud : MonoBehaviour
         for (int i = 0; i < objectives.Count; i++)
         {
             ObjectiveProgress objective = objectives[i];
-            string line = $"{objective.Definition.Describe()}  {objective.Current}/{objective.Target}";
+            string line = $"{objective.Definition.Describe()}  {objective.Current}/{objective.Target}  Left {objective.Remaining}";
             GUI.Label(new Rect(x + 12f, 40f + i * 22f, 296f, 20f), line);
         }
     }
@@ -84,7 +89,7 @@ public sealed class DebugHud : MonoBehaviour
         }
 
         float panelWidth = 360f;
-        float panelHeight = 210f;
+        float panelHeight = gameManager.IsDevelopmentTestMode ? 250f : 210f;
         float x = (width - panelWidth) * 0.5f;
         float y = 240f;
         bool won = gameManager.State == GameState.Won;
@@ -104,6 +109,12 @@ public sealed class DebugHud : MonoBehaviour
         if (GUI.Button(new Rect(x + 20f, y + 120f, 150f, 36f), "Restart"))
         {
             gameManager.RestartLevel();
+        }
+
+        if (gameManager.IsDevelopmentTestMode &&
+            GUI.Button(new Rect(x + 20f, y + 162f, 320f, 32f), "Restore Normal Gameplay"))
+        {
+            gameManager.RestoreNormalGameplay();
         }
 
         GUI.enabled = won && gameManager.GetNextLevelId() > 0;

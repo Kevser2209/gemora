@@ -4,6 +4,7 @@ public sealed class VisualEffectsController : MonoBehaviour
 {
     [Header("Prefab")]
     [SerializeField] private GameObject gemPopEffectPrefab;
+    [SerializeField] private Sprite iceShardSprite;
 
     [Header("Rendering")]
     [SerializeField] private int sortingOrder = 20;
@@ -29,7 +30,12 @@ public sealed class VisualEffectsController : MonoBehaviour
     private readonly System.Collections.Generic.HashSet<PooledParticleEffect> inactiveLookup =
         new System.Collections.Generic.HashSet<PooledParticleEffect>();
 
+    private readonly System.Collections.Generic.Stack<IceShardBurst> inactiveIceShards =
+        new System.Collections.Generic.Stack<IceShardBurst>();
+    private readonly System.Collections.Generic.List<IceShardBurst> activeIceShards =
+        new System.Collections.Generic.List<IceShardBurst>();
     private Transform poolRoot;
+    private Transform iceShardRoot;
     private bool poolReady;
     private readonly Gradient fadeGradient = new Gradient();
     private readonly GradientColorKey[] colorKeys = new GradientColorKey[2];
@@ -40,6 +46,14 @@ public sealed class VisualEffectsController : MonoBehaviour
         get => gemPopEffectPrefab;
         set => gemPopEffectPrefab = value;
     }
+
+    public Sprite IceShardSprite
+    {
+        get => iceShardSprite;
+        set => iceShardSprite = value;
+    }
+
+    public int ActiveIceShardCount => activeIceShards.Count;
 
     public void Initialize(GameObject effectPrefab)
     {
@@ -86,6 +100,34 @@ public sealed class VisualEffectsController : MonoBehaviour
 
         PlayGemPop(worldPosition, color);
         PlayGemPop(worldPosition, Color.white);
+    }
+
+    public void BindIceShardSprite(Sprite sprite)
+    {
+        if (sprite != null)
+        {
+            iceShardSprite = sprite;
+        }
+    }
+
+    public void PlayIceHit(Vector3 worldPosition)
+    {
+        PlayIceShard(worldPosition, false);
+    }
+
+    public void PlayIceDestroyed(Vector3 worldPosition)
+    {
+        PlayIceShard(worldPosition, true);
+    }
+
+    public int CountIceShardColliders()
+    {
+        if (iceShardRoot == null)
+        {
+            return 0;
+        }
+
+        return iceShardRoot.GetComponentsInChildren<Collider2D>(true).Length;
     }
 
     private bool EnsurePool()
@@ -234,6 +276,81 @@ public sealed class VisualEffectsController : MonoBehaviour
         effect.transform.SetParent(poolRoot, false);
         inactive.Push(effect);
         inactiveLookup.Add(effect);
+    }
+
+    private void Update()
+    {
+        for (int i = activeIceShards.Count - 1; i >= 0; i--)
+        {
+            IceShardBurst burst = activeIceShards[i];
+            if (burst == null || burst.Tick(Time.deltaTime))
+            {
+                ReleaseIceShard(burst);
+                activeIceShards.RemoveAt(i);
+            }
+        }
+    }
+
+    private void PlayIceShard(Vector3 worldPosition, bool destroyed)
+    {
+        if (iceShardSprite == null)
+        {
+            return;
+        }
+
+        IceShardBurst burst = GetIceShard();
+        burst.Play(worldPosition, iceShardSprite, destroyed, sortingLayerName, ObstacleVisualLayout.IceShardSortingOrder);
+        activeIceShards.Add(burst);
+    }
+
+    private IceShardBurst GetIceShard()
+    {
+        EnsureIceShardRoot();
+        IceShardBurst burst = inactiveIceShards.Count > 0 ? inactiveIceShards.Pop() : CreateIceShard();
+        burst.gameObject.SetActive(true);
+        return burst;
+    }
+
+    private IceShardBurst CreateIceShard()
+    {
+        EnsureIceShardRoot();
+        GameObject shardObject = new GameObject("IceShardBurst");
+        shardObject.transform.SetParent(iceShardRoot, false);
+        IceShardBurst burst = shardObject.AddComponent<IceShardBurst>();
+        burst.Cache();
+        return burst;
+    }
+
+    private void ReleaseIceShard(IceShardBurst burst)
+    {
+        if (burst == null)
+        {
+            return;
+        }
+
+        burst.Stop();
+        burst.gameObject.SetActive(false);
+        burst.transform.SetParent(iceShardRoot, false);
+        inactiveIceShards.Push(burst);
+    }
+
+    private void EnsureIceShardRoot()
+    {
+        if (iceShardRoot != null)
+        {
+            return;
+        }
+
+        Transform existing = transform.Find(ObstacleVisualLayout.IceShardRootName);
+        if (existing != null)
+        {
+            iceShardRoot = existing;
+            return;
+        }
+
+        GameObject root = new GameObject(ObstacleVisualLayout.IceShardRootName);
+        iceShardRoot = root.transform;
+        iceShardRoot.SetParent(transform, false);
     }
 
     private void RemoveStraySceneEffects()

@@ -40,6 +40,7 @@ public class BoardManager : MonoBehaviour
     public int Combo => scoreModel != null ? scoreModel.Combo : 0;
     public int RemainingMoves => scoreModel != null ? scoreModel.RemainingMoves : 0;
     public Gem.GemType?[,] TypeGrid => typeGrid;
+    public ObstacleBoard Obstacles => obstacleBoard;
 
     public event Action<int> MatchesCleared;
     public event Action BoardSettled;
@@ -51,6 +52,8 @@ public class BoardManager : MonoBehaviour
     public event Action ClearWaveStarted;
     public event Action SuccessfulActionStarted;
     public event Action ResolutionCompleted;
+    public event Action<int, int> IceDamaged;
+    public event Action<int> IceDestroyed;
 
     private Gem[,] gems;
     private Gem.GemType?[,] typeGrid;
@@ -67,6 +70,10 @@ public class BoardManager : MonoBehaviour
     private BoardInput boardInput;
     private DebugHud debugHud;
     private BoardVisualRenderer boardVisualRenderer;
+    private ObstacleVisualRenderer obstacleVisualRenderer;
+    private readonly ObstacleBoard obstacleBoard = new ObstacleBoard();
+    private ObstaclePlacement[] obstaclePlacements = System.Array.Empty<ObstaclePlacement>();
+    private readonly System.Collections.Generic.HashSet<int> obstacleWaveDamage = new System.Collections.Generic.HashSet<int>();
     private ScoreModel scoreModel;
     private Gem.GemType[] availableColors = LevelDefinition.DefaultColors();
     private bool boardObjectsCreated;
@@ -174,6 +181,7 @@ public class BoardManager : MonoBehaviour
         availableColors = level.availableColors != null && level.availableColors.Length > 0
             ? level.availableColors
             : LevelDefinition.DefaultColors();
+        obstaclePlacements = ObstacleBoard.ClonePlacements(level.obstacles);
         random = level.useDeterministicSeed
             ? new System.Random(level.seed)
             : new System.Random(Environment.TickCount);
@@ -272,9 +280,15 @@ public class BoardManager : MonoBehaviour
         }
 
         boardVisualRenderer = GetComponent<BoardVisualRenderer>();
+        obstacleVisualRenderer = GetComponent<ObstacleVisualRenderer>();
 
         boardInput.Bind(this, Camera.main);
         visualEffects.Initialize(gemPopEffectPrefab);
+        if (obstacleVisualRenderer != null && obstacleVisualRenderer.Library != null)
+        {
+            visualEffects.BindIceShardSprite(obstacleVisualRenderer.Library.IceShard);
+        }
+
         debugHud.Bind(this);
     }
 
@@ -311,7 +325,9 @@ public class BoardManager : MonoBehaviour
 
         SyncModelFromGems();
         EnsurePlayableBoard();
+        obstacleBoard.Load(width, height, obstaclePlacements);
         RefreshBoardVisuals();
+        RefreshObstacleVisuals();
         boardReady = true;
         BoardSettled?.Invoke();
     }
@@ -326,6 +342,19 @@ public class BoardManager : MonoBehaviour
         if (boardVisualRenderer != null)
         {
             boardVisualRenderer.Rebuild(this);
+        }
+    }
+
+    private void RefreshObstacleVisuals()
+    {
+        if (obstacleVisualRenderer == null)
+        {
+            obstacleVisualRenderer = GetComponent<ObstacleVisualRenderer>();
+        }
+
+        if (obstacleVisualRenderer != null)
+        {
+            obstacleVisualRenderer.Rebuild(this);
         }
     }
 
@@ -594,7 +623,9 @@ public class BoardManager : MonoBehaviour
         matchedGemBuffer.Clear();
         routineBuffer.Clear();
         scoredCells.Clear();
+        obstacleWaveDamage.Clear();
         ClearWaveStarted?.Invoke();
+        ApplyObstacleWaveDamage();
         int specialBonus = 0;
 
         for (int i = 0; i < activations.Count; i++)
@@ -668,6 +699,40 @@ public class BoardManager : MonoBehaviour
 
         SyncModelFromGems();
         MatchesCleared?.Invoke(clearedCount);
+    }
+
+    private void ApplyObstacleWaveDamage()
+    {
+        System.Collections.Generic.List<ObstacleDamageResult> results =
+            ObstacleResolution.ApplyWaveDamage(obstacleBoard, clearCells, obstacleWaveDamage);
+
+        for (int i = 0; i < results.Count; i++)
+        {
+            ObstacleDamageResult result = results[i];
+            IceDamaged?.Invoke(Pack(result.X, result.Y), result.RemainingDurability);
+            if (obstacleVisualRenderer != null)
+            {
+                obstacleVisualRenderer.RefreshCell(result.X, result.Y);
+            }
+
+            if (visualEffects != null)
+            {
+                Vector3 icePosition = GetCellWorldPosition(result.X, result.Y);
+                if (result.Destroyed)
+                {
+                    visualEffects.PlayIceDestroyed(icePosition);
+                }
+                else
+                {
+                    visualEffects.PlayIceHit(icePosition);
+                }
+            }
+
+            if (result.Destroyed)
+            {
+                IceDestroyed?.Invoke(Pack(result.X, result.Y));
+            }
+        }
     }
 
     private IEnumerator ApplyGravity()

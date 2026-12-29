@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 361562288}
   - component: {fileID: 361562290}
   - component: {fileID: 361562291}
+  - component: {fileID: 361562292}
   m_Layer: 0
   m_Name: BoardManager
   m_TagString: Untagged
@@ -217,6 +218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gemora.Runtime::VisualEffectsController
   gemPopEffectPrefab: {fileID: 8889273715613111798, guid: 19c5a14a6a9064678974bbabfdc36848, type: 3}
+  iceShardSprite: {fileID: 21300000, guid: ad2d21ec4af414562ab22a72507c052e, type: 3}
   sortingOrder: 20
   sortingLayerName: Default
   startSize: 0.08
@@ -301,6 +303,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gemora.Runtime::BoardVisualRenderer
   library: {fileID: 11400000, guid: 4f0ae0321ad534b138beaea61eb18e84, type: 2}
+--- !u!114 &361562292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361562285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c9ab590a92854523b2c00593e7e296a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Gemora.Runtime::ObstacleVisualRenderer
+  library: {fileID: 11400000, guid: 091e22b79d22d45708849a4afc0e007a, type: 2}
 --- !u!1 &439568374
 GameObject:
   m_ObjectHideFlags: 0

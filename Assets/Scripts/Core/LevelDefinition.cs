@@ -11,6 +11,7 @@ public sealed class LevelDefinition
     public Gem.GemType[] availableColors = DefaultColors();
     public int startingMoves = 30;
     public ObjectiveDefinition[] objectives = Array.Empty<ObjectiveDefinition>();
+    public ObstaclePlacement[] obstacles = Array.Empty<ObstaclePlacement>();
     public int starScore1 = 500;
     public int starScore2 = 1000;
     public int starScore3 = 1500;
@@ -98,7 +99,32 @@ public sealed class LevelDefinition
             errors.Add("Star score thresholds must be positive and non-decreasing.");
         }
 
+        errors.AddRange(ObstacleBoard.ValidatePlacements(boardWidth, boardHeight, obstacles));
+        ValidateObstacleObjectives(errors);
         return errors;
+    }
+
+    private void ValidateObstacleObjectives(List<string> errors)
+    {
+        if (objectives == null)
+        {
+            return;
+        }
+
+        int iceCount = ObstacleBoard.CountPlacements(obstacles, ObstacleType.Ice);
+        for (int i = 0; i < objectives.Length; i++)
+        {
+            ObjectiveDefinition objective = objectives[i];
+            if (objective == null || objective.type != ObjectiveType.ClearIce)
+            {
+                continue;
+            }
+
+            if (objective.target > iceCount)
+            {
+                errors.Add("ClearIce target cannot exceed the configured ice cell count.");
+            }
+        }
     }
 
     public bool IsValid()

@@ -6,6 +6,7 @@ public sealed class ObjectiveProgress
     public ObjectiveDefinition Definition { get; }
     public int Current { get; private set; }
     public int Target => Definition != null ? Definition.target : 0;
+    public int Remaining => Math.Max(0, Target - Current);
     public bool IsComplete => Current >= Target;
 
     public ObjectiveProgress(ObjectiveDefinition definition)
@@ -35,6 +36,7 @@ public sealed class ObjectiveTracker
     private readonly List<ObjectiveProgress> objectives = new List<ObjectiveProgress>();
     private readonly HashSet<int> collectedCells = new HashSet<int>();
     private readonly HashSet<int> activatedSpecials = new HashSet<int>();
+    private readonly HashSet<int> destroyedIceCells = new HashSet<int>();
 
     public IReadOnlyList<ObjectiveProgress> Objectives => objectives;
 
@@ -45,6 +47,7 @@ public sealed class ObjectiveTracker
         objectives.Clear();
         collectedCells.Clear();
         activatedSpecials.Clear();
+        destroyedIceCells.Clear();
 
         if (definitions != null)
         {
@@ -128,6 +131,32 @@ public sealed class ObjectiveTracker
             ObjectiveProgress objective = objectives[i];
             if (objective.Definition.type == ObjectiveType.ActivateSpecialGem &&
                 objective.Definition.MatchesSpecial(special))
+            {
+                objective.Add(1);
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            ProgressChanged?.Invoke();
+        }
+
+        return true;
+    }
+
+    public bool RegisterClearedIce(int cellKey)
+    {
+        if (!destroyedIceCells.Add(cellKey))
+        {
+            return false;
+        }
+
+        bool changed = false;
+        for (int i = 0; i < objectives.Count; i++)
+        {
+            ObjectiveProgress objective = objectives[i];
+            if (objective.Definition.type == ObjectiveType.ClearIce)
             {
                 objective.Add(1);
                 changed = true;

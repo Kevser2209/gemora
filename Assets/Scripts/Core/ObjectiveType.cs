@@ -2,7 +2,8 @@ public enum ObjectiveType
 {
     ReachScore = 0,
     CollectColor = 1,
-    ActivateSpecialGem = 2
+    ActivateSpecialGem = 2,
+    ClearIce = 3
 }
 
 public enum SpecialObjectiveKind

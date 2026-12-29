@@ -39,6 +39,11 @@ public sealed class ObjectiveDefinition
         };
     }
 
+    public static ObjectiveDefinition ClearIce(int target)
+    {
+        return new ObjectiveDefinition(ObjectiveType.ClearIce, target);
+    }
+
     public bool MatchesSpecial(SpecialGemType special)
     {
         switch (specialKind)
@@ -64,6 +69,8 @@ public sealed class ObjectiveDefinition
                 return $"Collect {color} {target}";
             case ObjectiveType.ActivateSpecialGem:
                 return $"Activate {specialKind} {target}";
+            case ObjectiveType.ClearIce:
+                return $"Clear Ice {target}";
             default:
                 return type.ToString();
         }
