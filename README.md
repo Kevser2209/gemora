@@ -19,7 +19,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.1 — Gem görsel entegrasyonu | Tamamlandı | `f5e5023` |
 | Faz 5.2 — Mystic Crystal tahta | Tamamlandı | `93526c4` |
 | Faz 5.2A.1 — Frozen Tile engelleri | Tamamlandı | — |
-| Faz 5.2A.2 — Frozen Tile görselleri | Tamamlandı | — |
+| Faz 5.2A.2 — Frozen Tile görselleri | Tamamlandı | `d6736ba` |
+| Faz 5.3 — Enchanted Kingdom arka plan | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -65,6 +66,15 @@ Faz 5.2A.2 kullanıcı doğrulaması:
 - Geliştirme modu üretim kayıt verisini değiştirmedi
 - EditMode testleri: 109/109
 - Console: 0 hata, 0 uyarı
+
+Faz 5.3 kullanıcı doğrulaması:
+
+- Background setup başarıyla tamamlandı
+- Enchanted Kingdom arka planı doğru göründü
+- Tahta ve taşlar görünür kaldı
+- Oynanış doğru çalıştı
+- EditMode testleri: 115/115
+- Failed: 0, Skipped: 0
 
 ## Oynanış
 
@@ -167,7 +177,8 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 6. **Gemora > Phase 5.2 > Setup Board Visuals**
 7. **Gemora > Phase 5.2A.1 > Setup Frozen Tile Test**
 8. **Gemora > Phase 5.2A.2 > Setup Frozen Tile Visuals**
-9. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+9. **Gemora > Phase 5.3 > Setup Background**
+10. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
 Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir.
 
@@ -181,13 +192,15 @@ Phase 5.2A.1 frozen tile testi üretim katalogundan ayrıdır. Play Mode’da **
 
 Phase 5.2A.2 setup, buz PNG’lerini Single Sprite olarak içe aktarır, alfa sınırlarını PNG baytlarından ölçer, `ObstacleVisualLibrary` eşlemesini ve `Gameplay` sahnesindeki ice shard referansını günceller. Ölçüm sonrası dokular yeniden okunamaz kalır. Setup Play Mode sırasında çalışmaz.
 
+Phase 5.3 setup, `background_enchanted_kingdom.png` dosyasını Single Sprite olarak içe aktarır, `Gameplay` sahnesinde tek bir `EnchantedKingdomBackground` nesnesi oluşturur ve sprite’ı atar. Setup Play Mode sırasında çalışmaz. Kamera boyutu ve tahta konumu değişmez.
+
 ## Testler
 
 Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
 
 ## Faz 5.1 gem görselleri
 
@@ -222,6 +235,12 @@ Buz, taş örneğine değil tahta koordinatına aittir. Geçerli eşleşme veya 
 
 Kalan dayanıklılık sprite eşlemesi: 3 → `ice_layer_3`, 2 → `ice_layer_2`, 1 → `ice_layer_1`, 0 → görsel kaldırılır. Buz taşların üstünde, yarı saydam çizilir; taş renkleri ve şekilleri görünür kalır. Her geçerli vuruş sprite’ı hemen günceller ve `ice_shard` ile kısa bir kırılma efekti oynatır. Tam kırılma daha büyük ve daha uzun bir shard efekti kullanır. Buz görselleri collider taşımaz ve girdiyi kesmez.
 
+## Faz 5.3 Enchanted Kingdom arka plan
+
+- `Assets/Art/Backgrounds/background_enchanted_kingdom.png`
+
+Arka plan 1024x1536 pikseldir. `BackgroundRenderer` görüntüyü orthographic kameranın tüm görüş alanına cover ölçeklemesiyle yerleştirir; en-boy oranı korunur, gerekirse merkezden kırpılır. Sorting order `-100` değerindedir. Nesnede collider yoktur. 9:16, 9:19.5 ve 9:20 dikey oranlar desteklenir.
+
 ## Faz 5.2 tahta görselleri
 
 - `Assets/Art/Board/board_backplate.png`
@@ -237,11 +256,11 @@ Bu maddeler Faz 5.2 sonrasına aittir:
 
 - Profesyonel mobil UI
 - Geçici Debug HUD’un değiştirilmesi
-- Arka plan ve HUD görsellerinin entegrasyonu
+- HUD görsellerinin entegrasyonu
 
 ## Bilinen sınırlar
 
-- Final arayüz henüz yok; HUD ve arka plan görselleri sonraki Faz 5 işlerine aittir.
+- Final arayüz henüz yok; HUD görselleri Faz 5.4 işine aittir.
 - Debug HUD `OnGUI` kullanır.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
