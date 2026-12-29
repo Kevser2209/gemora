@@ -9,6 +9,7 @@ public static class LocKeys
     public const string ClearIce = "hud.clear_ice";
     public const string Combo = "hud.combo";
     public const string LevelComplete = "result.level_complete";
+    public const string LevelCompleteBanner = "result.level_complete_banner";
     public const string LevelFailed = "result.level_failed";
     public const string NoMovesLeft = "result.no_moves_left";
     public const string Restart = "result.restart";

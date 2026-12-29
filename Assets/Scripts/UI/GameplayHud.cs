@@ -12,6 +12,8 @@ public sealed class GameplayHud : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GemVisualLibrary gemLibrary;
     [SerializeField] private ObstacleVisualLibrary obstacleLibrary;
+    [SerializeField] private Sprite victoryPanelSprite;
+    [SerializeField] private Sprite defeatPanelSprite;
 
     private bool built;
     private bool subscribed;
@@ -32,15 +34,7 @@ public sealed class GameplayHud : MonoBehaviour
     private readonly Image[] starImages = new Image[3];
 
     private GameObject resultRoot;
-    private TextMeshProUGUI resultTitle;
-    private TextMeshProUGUI resultDetail;
-    private TextMeshProUGUI resultBestScore;
-    private Button restartButton;
-    private Button nextLevelButton;
-    private Button restoreButton;
-    private TextMeshProUGUI restartLabel;
-    private TextMeshProUGUI nextLevelLabel;
-    private TextMeshProUGUI restoreLabel;
+    private ResultScreenView resultScreen;
 
     public int DisplayedMoves { get; private set; }
     public int DisplayedScore { get; private set; }
@@ -66,6 +60,25 @@ public sealed class GameplayHud : MonoBehaviour
         }
     }
 
+    public bool IsResultVisible => resultScreen != null && resultScreen.IsVisible;
+    public bool IsVictoryResult => resultScreen != null && resultScreen.IsVictory;
+    public int DisplayedResultStars => resultScreen != null ? resultScreen.DisplayedStars : 0;
+    public int DisplayedResultScore => resultScreen != null ? resultScreen.DisplayedScore : 0;
+    public int DisplayedResultBestScore => resultScreen != null ? resultScreen.DisplayedBestScore : 0;
+    public string DisplayedResultTitle => resultScreen != null ? resultScreen.DisplayedTitle : string.Empty;
+    public string DisplayedResultDetail => resultScreen != null ? resultScreen.DisplayedDetail : string.Empty;
+    public string DisplayedResultObjectives => resultScreen != null ? resultScreen.DisplayedObjectives : string.Empty;
+    public string DisplayedResultScoreLabel => resultScreen != null ? resultScreen.DisplayedScoreLabel : string.Empty;
+    public string DisplayedResultBestScoreLabel => resultScreen != null ? resultScreen.DisplayedBestScoreLabel : string.Empty;
+    public string DisplayedRestartLabel => resultScreen != null ? resultScreen.DisplayedRestartLabel : string.Empty;
+    public string DisplayedNextLevelLabel => resultScreen != null ? resultScreen.DisplayedNextLevelLabel : string.Empty;
+    public bool IsNextLevelButtonVisible => resultScreen != null && resultScreen.IsNextLevelVisible;
+    public bool IsRestartButtonVisible => resultScreen != null && resultScreen.IsRestartVisible;
+    public bool ResultArtworkUsesSprite => resultScreen != null && resultScreen.HasArtwork;
+    public bool ResultArtworkPreservesAspect => resultScreen != null && resultScreen.PreservesArtworkAspect;
+    public int ResultCallbackCount => resultScreen != null ? resultScreen.BoundCallbackCount : 0;
+    public int ResultOverlayCount => CountNamedChildren("ResultOverlay");
+
     public void Bind(GameManager manager)
     {
         Unbind();
@@ -82,13 +95,30 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
-        if (built && titleText != null && StarIconsUseSprites)
+        if (built && titleText != null && StarIconsUseSprites && resultScreen != null)
         {
             return;
         }
 
         Build();
         built = true;
+    }
+
+    public void Rebuild()
+    {
+        built = false;
+        BuildIfNeeded();
+        Refresh();
+    }
+
+    public void InvokeResultRestart()
+    {
+        resultScreen?.InvokeRestart();
+    }
+
+    public void InvokeResultNextLevel()
+    {
+        resultScreen?.InvokeNextLevel();
     }
 
     public bool IsObjectiveComplete(int index)
@@ -320,42 +350,71 @@ public sealed class GameplayHud : MonoBehaviour
     private void RefreshResult()
     {
         bool show = gameManager != null && (gameManager.State == GameState.Won || gameManager.State == GameState.Lost);
-        if (resultRoot != null)
-        {
-            resultRoot.SetActive(show);
-        }
-
         if (!show)
         {
+            resultScreen?.Hide();
             return;
         }
 
+        EnsureResultScreen();
+        gameManager.Board?.SetSessionInputLocked(true);
+
         bool won = gameManager.State == GameState.Won;
-        SetText(resultTitle, GameLocalization.Get(won ? LocKeys.LevelComplete : LocKeys.LevelFailed));
         if (won)
         {
-            int stars = gameManager.Session != null ? gameManager.Session.AwardedStars : DisplayedStars;
-            SetText(resultDetail, $"{GameLocalization.Get(LocKeys.Stars)}  {stars}");
-            SetText(resultBestScore, $"{GameLocalization.Get(LocKeys.BestScore)}  {gameManager.BestScore}");
+            int stars = gameManager.Session != null ? gameManager.Session.AwardedStars : 0;
+            int score = gameManager.Board != null ? gameManager.Board.Score : DisplayedScore;
+            int bestScore = Mathf.Max(gameManager.BestScore, score);
+            resultScreen.ShowVictory(stars, score, bestScore, HasNextCampaignLevel(), gameManager.IsDevelopmentTestMode);
         }
         else
         {
-            SetText(resultDetail, GameLocalization.Get(LocKeys.NoMovesLeft));
-            SetText(resultBestScore, string.Empty);
+            resultScreen.ShowDefeat(BuildObjectiveProgressText(), gameManager.IsDevelopmentTestMode);
+        }
+    }
+
+    private string BuildObjectiveProgressText()
+    {
+        LevelSession session = gameManager != null ? gameManager.Session : null;
+        if (session == null || session.Objectives == null)
+        {
+            return string.Empty;
         }
 
-        SetText(restartLabel, GameLocalization.Get(LocKeys.Restart));
-        SetText(nextLevelLabel, GameLocalization.Get(LocKeys.NextLevel));
-        SetText(restoreLabel, GameLocalization.Get(LocKeys.RestoreGameplay));
-        if (nextLevelButton != null)
+        System.Text.StringBuilder builder = new System.Text.StringBuilder();
+        int count = session.Objectives.Objectives.Count;
+        for (int i = 0; i < count; i++)
         {
-            nextLevelButton.interactable = won && gameManager.GetNextLevelId() > 0;
+            ObjectiveProgress objective = session.Objectives.Objectives[i];
+            if (i > 0)
+            {
+                builder.Append('\n');
+            }
+
+            builder.Append(GameLocalization.DescribeObjective(objective.Definition));
+            builder.Append("  ");
+            builder.Append(objective.Current);
+            builder.Append('/');
+            builder.Append(objective.Target);
         }
 
-        if (restoreButton != null)
+        return builder.ToString();
+    }
+
+    private void EnsureResultScreen()
+    {
+        if (resultScreen != null)
         {
-            restoreButton.gameObject.SetActive(gameManager.IsDevelopmentTestMode);
+            resultScreen.EnsureBuilt(
+                ResolveVictorySprite(),
+                ResolveDefeatSprite(),
+                HandleRestart,
+                HandleNextLevel,
+                HandleRestore);
+            return;
         }
+
+        CreateResultPanel(GetComponent<RectTransform>());
     }
 
     private void Subscribe()
@@ -580,6 +639,7 @@ public sealed class GameplayHud : MonoBehaviour
 
         titleText = null;
         resultRoot = null;
+        resultScreen = null;
         for (int i = 0; i < starImages.Length; i++)
         {
             starImages[i] = null;
@@ -636,29 +696,67 @@ public sealed class GameplayHud : MonoBehaviour
 
     private void CreateResultPanel(RectTransform root)
     {
-        resultRoot = new GameObject("ResultOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        DestroyNamedChildren("ResultOverlay");
+        resultRoot = new GameObject("ResultOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup), typeof(ResultScreenView));
         RectTransform overlay = resultRoot.GetComponent<RectTransform>();
         overlay.SetParent(root, false);
         overlay.anchorMin = Vector2.zero;
         overlay.anchorMax = Vector2.one;
         overlay.offsetMin = Vector2.zero;
         overlay.offsetMax = Vector2.zero;
-        Image overlayImage = resultRoot.GetComponent<Image>();
-        overlayImage.color = HudLayout.Overlay;
-        overlayImage.raycastTarget = true;
-
-        RectTransform panel = CreatePanel(overlay, "ResultPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 620f));
-        resultTitle = CreateText(panel, "ResultTitle", 44f, FontStyles.Bold, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(680f, 60f));
-        resultDetail = CreateText(panel, "ResultDetail", 30f, FontStyles.Normal, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -120f), new Vector2(680f, 44f));
-        resultBestScore = CreateText(panel, "ResultBestScore", 26f, FontStyles.Normal, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(680f, 40f));
-
-        restartButton = CreateButton(panel, "RestartButton", new Vector2(0.5f, 0f), new Vector2(-160f, 150f), out restartLabel);
-        nextLevelButton = CreateButton(panel, "NextLevelButton", new Vector2(0.5f, 0f), new Vector2(160f, 150f), out nextLevelLabel);
-        restoreButton = CreateButton(panel, "RestoreButton", new Vector2(0.5f, 0f), new Vector2(0f, 70f), out restoreLabel);
-        restartButton.onClick.AddListener(HandleRestart);
-        nextLevelButton.onClick.AddListener(HandleNextLevel);
-        restoreButton.onClick.AddListener(HandleRestore);
+        resultScreen = resultRoot.GetComponent<ResultScreenView>();
+        resultScreen.EnsureBuilt(
+            ResolveVictorySprite(),
+            ResolveDefeatSprite(),
+            HandleRestart,
+            HandleNextLevel,
+            HandleRestore);
         resultRoot.SetActive(false);
+    }
+
+    private Sprite ResolveVictorySprite()
+    {
+        return victoryPanelSprite != null ? victoryPanelSprite : ResultPanelArt.LoadVictorySprite();
+    }
+
+    private Sprite ResolveDefeatSprite()
+    {
+        return defeatPanelSprite != null ? defeatPanelSprite : ResultPanelArt.LoadDefeatSprite();
+    }
+
+    private int CountNamedChildren(string objectName)
+    {
+        int count = 0;
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            if (transform.GetChild(i).name == objectName)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private void DestroyNamedChildren(string objectName)
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = transform.GetChild(i);
+            if (child.name != objectName)
+            {
+                continue;
+            }
+
+            if (Application.isPlaying)
+            {
+                Destroy(child.gameObject);
+            }
+            else
+            {
+                DestroyImmediate(child.gameObject);
+            }
+        }
     }
 
     private ObjectiveSlot CreateObjectiveSlot(RectTransform parent, int index)
@@ -846,8 +944,26 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
+        if (!HasNextCampaignLevel())
+        {
+            Refresh();
+            return;
+        }
+
         gameManager?.TryStartNextLevel();
         Refresh();
+    }
+
+    private bool HasNextCampaignLevel()
+    {
+        if (gameManager == null)
+        {
+            return false;
+        }
+
+        LevelDefinition level = gameManager.GetCurrentLevel();
+        int currentId = level != null ? level.levelId : gameManager.CurrentLevelId;
+        return currentId >= 1 && currentId < DefaultLevelLibrary.LevelCount;
     }
 
     private void HandleRestore()
