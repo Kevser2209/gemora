@@ -16,8 +16,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 2 — Mimari, mobil girdi, VFX, testler | Tamamlandı | `92537f3` |
 | Faz 3 — Özel taşlar, skor, ipucu, deadlock | Tamamlandı | `cb064d4` |
 | Faz 4 — Seviye, hedef, yıldız, ilerleme | Tamamlandı | `f6f0967` + seviye asset entegrasyonu |
-| Faz 5.1 — Gem görsel entegrasyonu | Tamamlandı | Bu commit |
-| Faz 5.2 — Görsel tasarım ve UI | Başlamadı | — |
+| Faz 5.1 — Gem görsel entegrasyonu | Tamamlandı | `f5e5023` |
+| Faz 5.2 — Mystic Crystal tahta | Tamamlandı | Bu commit |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -36,6 +36,14 @@ Faz 5.1 kullanıcı doğrulaması:
 - Skor, hamle ve object pooling doğrulandı
 - Collider düzeltmesinden sonra taşlar mouse/touch girdisine yanıt verdi
 - EditMode testleri: 73/73
+- Console: 0 hata, 0 uyarı
+
+Faz 5.2 kullanıcı doğrulaması:
+
+- Tahta görselleri doğru göründü
+- Çerçeve ve karolar hizalıydı
+- Taşlar girdi ve harekete doğru yanıt verdi
+- EditMode testleri: 81/81
 - Console: 0 hata, 0 uyarı
 
 ## Oynanış
@@ -136,7 +144,8 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 3. Gerekirse **Gemora > Phase 3 > Setup Scene**
 4. **Gemora > Phase 4 > Setup Scene**
 5. **Gemora > Phase 5.1 > Setup Gem Visuals**
-6. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+6. **Gemora > Phase 5.2 > Setup Board Visuals**
+7. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
 Geçici HUD seviye, hamle, skor, hedef ilerlemesi, Restart ve Next Level gösterir.
 
@@ -144,13 +153,15 @@ Phase 4 setup tamamlandı. `Assets/ScriptableObjects/Levels` altında `Level_01`
 
 Phase 5.1 setup tamamlandı. Sprite import ayarları Single, 100 PPU, Full Rect, Center pivot, max size 512 ve sıkıştırmasızdır. `Gem.prefab` `GemVisualLibrary` referansına ve `Visual` child’ına sahiptir.
 
+Phase 5.2 setup tamamlandı. Tahta sprite import ayarları Single, 100 PPU, Full Rect, Center pivot, max size 2048 ve sıkıştırmasızdır. `BoardVisualLibrary.asset` dört tahta sprite’ını referanslar. `Gameplay` sahnesindeki `BoardManager` üzerinde tek bir `BoardVisualRenderer` vardır. Backplate, dama düzenindeki karolar ve altın çerçeve gerçek tahta boyutuna göre kurulur. Hücre boyutu 0.6, taş konumları ve collider davranışı değişmez.
+
 ## Testler
 
 Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer.
 
 ## Faz 5.1 gem görselleri
 
@@ -172,17 +183,26 @@ Normal taşlar:
 
 Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. Sarı ve turuncu taşlar renk ve silüet ile ayrılır. SpriteRenderer tint uygulanmaz.
 
+## Faz 5.2 tahta görselleri
+
+- `Assets/Art/Board/board_backplate.png`
+- `Assets/Art/Board/board_frame.png`
+- `Assets/Art/Board/board_tile.png`
+- `Assets/Art/Board/board_tile_alt.png`
+
+Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. Çerçeve açıklığı oynanabilir hücrelerin dışında kalacak şekilde ölçeklenir. Dekoratif nesnelere collider eklenmez.
+
 ## Faz 5 kalan görsel tasarım gereksinimleri
 
-Bu maddeler Faz 5.1 sonrasına aittir:
+Bu maddeler Faz 5.2 sonrasına aittir:
 
 - Profesyonel mobil UI
 - Geçici Debug HUD’un değiştirilmesi
-- Arka plan, tahta ve HUD görsellerinin entegrasyonu
+- Arka plan ve HUD görsellerinin entegrasyonu
 
 ## Bilinen sınırlar
 
-- Final arayüz henüz yok; HUD, arka plan ve tahta görselleri sonraki Faz 5 işlerine aittir.
+- Final arayüz henüz yok; HUD ve arka plan görselleri sonraki Faz 5 işlerine aittir.
 - Debug HUD `OnGUI` kullanır.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.

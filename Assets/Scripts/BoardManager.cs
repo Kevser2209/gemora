@@ -66,6 +66,7 @@ public class BoardManager : MonoBehaviour
     private VisualEffectsController visualEffects;
     private BoardInput boardInput;
     private DebugHud debugHud;
+    private BoardVisualRenderer boardVisualRenderer;
     private ScoreModel scoreModel;
     private Gem.GemType[] availableColors = LevelDefinition.DefaultColors();
     private bool boardObjectsCreated;
@@ -270,6 +271,8 @@ public class BoardManager : MonoBehaviour
             debugHud = gameObject.AddComponent<DebugHud>();
         }
 
+        boardVisualRenderer = GetComponent<BoardVisualRenderer>();
+
         boardInput.Bind(this, Camera.main);
         visualEffects.Initialize(gemPopEffectPrefab);
         debugHud.Bind(this);
@@ -308,8 +311,22 @@ public class BoardManager : MonoBehaviour
 
         SyncModelFromGems();
         EnsurePlayableBoard();
+        RefreshBoardVisuals();
         boardReady = true;
         BoardSettled?.Invoke();
+    }
+
+    private void RefreshBoardVisuals()
+    {
+        if (boardVisualRenderer == null)
+        {
+            boardVisualRenderer = GetComponent<BoardVisualRenderer>();
+        }
+
+        if (boardVisualRenderer != null)
+        {
+            boardVisualRenderer.Rebuild(this);
+        }
     }
 
     private void EnsureBoardObjects()

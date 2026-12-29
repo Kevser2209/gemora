@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a4bed72eaa2a4268b6f330d712c940d, type: 3}
+  m_Name: BoardVisualLibrary
+  m_EditorClassIdentifier: Gemora.Runtime::BoardVisualLibrary
+  backplate: {fileID: 21300000, guid: 18dbec52d949840b8bfff64728a86c21, type: 3}
+  frame: {fileID: 21300000, guid: e3a59ff5784ca41a792de5d44a852ca4, type: 3}
+  tile: {fileID: 21300000, guid: 472be4db5126e460796d1ac27ee5f4c4, type: 3}
+  tileAlt: {fileID: 21300000, guid: 5202767ea1b5b4197b179f4295bf3cbb, type: 3}
+  backplateWidthFraction: 0.79954267
+  backplateHeightFraction: 0.8373645
+  frameWidthFraction: 0.8604282
+  frameHeightFraction: 0.85805935
+  frameOpeningWidthFraction: 0.80650276
+  frameOpeningHeightFraction: 0.80112267
+  tileWidthFraction: 0.6582078
+  tileHeightFraction: 0.6736167
+  tileAltWidthFraction: 0.7256917
+  tileAltHeightFraction: 0.6999195
+  tileFill: 0.9
+  backplatePadding: 0.1
+  frameClearance: 0.05

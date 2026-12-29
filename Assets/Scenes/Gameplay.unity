@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 361562289}
   - component: {fileID: 361562288}
   - component: {fileID: 361562290}
+  - component: {fileID: 361562291}
   m_Layer: 0
   m_Name: BoardManager
   m_TagString: Untagged
@@ -287,6 +288,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gemora.Runtime::DebugHud
   boardManager: {fileID: 0}
   gameManager: {fileID: 0}
+--- !u!114 &361562291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361562285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa393e602d9e422f8c1d373304cf4dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gemora.Runtime::BoardVisualRenderer
+  library: {fileID: 11400000, guid: 4f0ae0321ad534b138beaea61eb18e84, type: 2}
 --- !u!1 &439568374
 GameObject:
   m_ObjectHideFlags: 0

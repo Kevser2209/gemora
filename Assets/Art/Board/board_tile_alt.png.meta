@@ -1,0 +1,1147 @@
+fileFormatVersion: 2
+guid: 5202767ea1b5b4197b179f4295bf3cbb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 958192139268617286
+    second: board_tile_alt_0
+  - first:
+      213: 4579672105925916835
+    second: board_tile_alt_1
+  - first:
+      213: -4521504029560101688
+    second: board_tile_alt_2
+  - first:
+      213: -7907473547293719579
+    second: board_tile_alt_3
+  - first:
+      213: 4357639477875725730
+    second: board_tile_alt_4
+  - first:
+      213: 7769983038207136840
+    second: board_tile_alt_5
+  - first:
+      213: -5072509587767774174
+    second: board_tile_alt_6
+  - first:
+      213: -4548485353646439677
+    second: board_tile_alt_7
+  - first:
+      213: -5736990332320150383
+    second: board_tile_alt_8
+  - first:
+      213: 6888865981848195736
+    second: board_tile_alt_9
+  - first:
+      213: 7707481466365643354
+    second: board_tile_alt_10
+  - first:
+      213: 7777008948467609538
+    second: board_tile_alt_11
+  - first:
+      213: 3913794516958580967
+    second: board_tile_alt_12
+  - first:
+      213: 1550026265379687145
+    second: board_tile_alt_13
+  - first:
+      213: -1828610695476656152
+    second: board_tile_alt_14
+  - first:
+      213: 7828314761089697047
+    second: board_tile_alt_15
+  - first:
+      213: 4757412619506090871
+    second: board_tile_alt_16
+  - first:
+      213: 4364873010894562957
+    second: board_tile_alt_17
+  - first:
+      213: 4805547910946805094
+    second: board_tile_alt_18
+  - first:
+      213: 5154592534874391788
+    second: board_tile_alt_19
+  - first:
+      213: -1572823236981622676
+    second: board_tile_alt_20
+  - first:
+      213: -6690940317026829103
+    second: board_tile_alt_21
+  - first:
+      213: 1792595134931009702
+    second: board_tile_alt_22
+  - first:
+      213: -1237372984288676243
+    second: board_tile_alt_23
+  - first:
+      213: -2949139841155313556
+    second: board_tile_alt_24
+  - first:
+      213: -4733869626547990963
+    second: board_tile_alt_25
+  - first:
+      213: -3006670550352840874
+    second: board_tile_alt_26
+  - first:
+      213: -4101304688465674843
+    second: board_tile_alt_27
+  - first:
+      213: -6651806803270319613
+    second: board_tile_alt_28
+  - first:
+      213: 5370541954563082138
+    second: board_tile_alt_29
+  - first:
+      213: -4202703339267762931
+    second: board_tile_alt_30
+  - first:
+      213: 3469558202082846282
+    second: board_tile_alt_31
+  - first:
+      213: -6566274468401563856
+    second: board_tile_alt_32
+  - first:
+      213: 7537551526062887134
+    second: board_tile_alt_33
+  - first:
+      213: 7638426628085179313
+    second: board_tile_alt_34
+  - first:
+      213: -8232716133471227348
+    second: board_tile_alt_35
+  - first:
+      213: -5390240818751464170
+    second: board_tile_alt_36
+  - first:
+      213: -2788432199720928487
+    second: board_tile_alt_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: board_tile_alt_0
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 1161
+        width: 75
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6447da78cae2c4d00800000000000000
+      internalID: 958192139268617286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1185
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8ba7524834e8f30800000000000000
+      internalID: 4579672105925916835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_2
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1195
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4a2938a046041c0800000000000000
+      internalID: -4521504029560101688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_3
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1185
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e382ce44b2034290800000000000000
+      internalID: -7907473547293719579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_4
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1196
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a550027402797c30800000000000000
+      internalID: 4357639477875725730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_5
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1193
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8449527f76684db60800000000000000
+      internalID: 7769983038207136840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_6
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1195
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224b65db763da99b0800000000000000
+      internalID: -5072509587767774174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_7
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 1193
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30346d57ba880e0c0800000000000000
+      internalID: -4548485353646439677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_8
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1192
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c053a40bd1260b0800000000000000
+      internalID: -5736990332320150383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_9
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1137
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89295599c1b2a9f50800000000000000
+      internalID: 6888865981848195736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_10
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 1161
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a81a3ce8976fa60800000000000000
+      internalID: 7707481466365643354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_11
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1183
+        width: 38
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf227c2f6c7deb60800000000000000
+      internalID: 7777008948467609538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_12
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1193
+        width: 42
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e010338067905630800000000000000
+      internalID: 3913794516958580967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_13
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1149
+        width: 38
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea4b7c0dacc28510800000000000000
+      internalID: 1550026265379687145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_14
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 1153
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e742a7c2487f96e0800000000000000
+      internalID: -1828610695476656152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 1232
+        height: 1107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715c2bc8cc2c3ac60800000000000000
+      internalID: 7828314761089697047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_16
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1129
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7730f935299b50240800000000000000
+      internalID: 4757412619506090871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_17
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1130
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d866f0890e4239c30800000000000000
+      internalID: 4364873010894562957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_18
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 1113
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665da173d5cb0b240800000000000000
+      internalID: 4805547910946805094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_19
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 1113
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4811ba99ac88740800000000000000
+      internalID: 5154592534874391788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_20
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 1064
+        width: 60
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68fa3169953c2ae0800000000000000
+      internalID: -1572823236981622676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_21
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 1103
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcb6465b310523a0800000000000000
+      internalID: -6690940317026829103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_22
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 959
+        width: 89
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a008a317c390e810800000000000000
+      internalID: 1792595134931009702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_23
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 701
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66fec0a3d7f3dee0800000000000000
+      internalID: -1237372984288676243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_24
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 158
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c605cfe80fc8217d0800000000000000
+      internalID: -2949139841155313556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_25
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 128
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e8890e7aaed4eb0800000000000000
+      internalID: -4733869626547990963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_26
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 130
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657379180192646d0800000000000000
+      internalID: -3006670550352840874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_27
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 128
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adfb509d1d3517c0800000000000000
+      internalID: -4101304688465674843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_28
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 66
+        width: 43
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302cb8884f800b3a0800000000000000
+      internalID: -6651806803270319613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_29
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 70
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a97801d047ff78a40800000000000000
+      internalID: 5370541954563082138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_30
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 70
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d05d89e649ffca5c0800000000000000
+      internalID: -4202703339267762931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_31
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 76
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46e0b26dc8562030800000000000000
+      internalID: 3469558202082846282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_32
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 65
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037353d1928efd4a0800000000000000
+      internalID: -6566274468401563856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_33
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 82
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed09e236d23ca9860800000000000000
+      internalID: 7537551526062887134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_34
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 62
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3e6e15c84210a60800000000000000
+      internalID: 7638426628085179313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_35
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 72
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22f1df9b448fbd80800000000000000
+      internalID: -8232716133471227348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_36
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 49
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d1288b8840235b0800000000000000
+      internalID: -5390240818751464170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: board_tile_alt_37
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 47
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b7f5720bf7d49d0800000000000000
+      internalID: -2788432199720928487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      board_tile_alt_0: 958192139268617286
+      board_tile_alt_1: 4579672105925916835
+      board_tile_alt_10: 7707481466365643354
+      board_tile_alt_11: 7777008948467609538
+      board_tile_alt_12: 3913794516958580967
+      board_tile_alt_13: 1550026265379687145
+      board_tile_alt_14: -1828610695476656152
+      board_tile_alt_15: 7828314761089697047
+      board_tile_alt_16: 4757412619506090871
+      board_tile_alt_17: 4364873010894562957
+      board_tile_alt_18: 4805547910946805094
+      board_tile_alt_19: 5154592534874391788
+      board_tile_alt_2: -4521504029560101688
+      board_tile_alt_20: -1572823236981622676
+      board_tile_alt_21: -6690940317026829103
+      board_tile_alt_22: 1792595134931009702
+      board_tile_alt_23: -1237372984288676243
+      board_tile_alt_24: -2949139841155313556
+      board_tile_alt_25: -4733869626547990963
+      board_tile_alt_26: -3006670550352840874
+      board_tile_alt_27: -4101304688465674843
+      board_tile_alt_28: -6651806803270319613
+      board_tile_alt_29: 5370541954563082138
+      board_tile_alt_3: -7907473547293719579
+      board_tile_alt_30: -4202703339267762931
+      board_tile_alt_31: 3469558202082846282
+      board_tile_alt_32: -6566274468401563856
+      board_tile_alt_33: 7537551526062887134
+      board_tile_alt_34: 7638426628085179313
+      board_tile_alt_35: -8232716133471227348
+      board_tile_alt_36: -5390240818751464170
+      board_tile_alt_37: -2788432199720928487
+      board_tile_alt_4: 4357639477875725730
+      board_tile_alt_5: 7769983038207136840
+      board_tile_alt_6: -5072509587767774174
+      board_tile_alt_7: -4548485353646439677
+      board_tile_alt_8: -5736990332320150383
+      board_tile_alt_9: 6888865981848195736
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
