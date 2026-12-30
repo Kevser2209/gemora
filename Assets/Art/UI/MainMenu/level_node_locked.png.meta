@@ -1,0 +1,835 @@
+fileFormatVersion: 2
+guid: d5b21756c90b349cda788ac7da5d1839
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1448616414580504399
+    second: level_node_locked_0
+  - first:
+      213: -4518872413056062253
+    second: level_node_locked_1
+  - first:
+      213: 6410737881775208206
+    second: level_node_locked_2
+  - first:
+      213: 4817835280455455039
+    second: level_node_locked_3
+  - first:
+      213: 6384245136103400590
+    second: level_node_locked_4
+  - first:
+      213: -5813389329437964788
+    second: level_node_locked_5
+  - first:
+      213: -1411444103195813406
+    second: level_node_locked_6
+  - first:
+      213: 1469499281848529762
+    second: level_node_locked_7
+  - first:
+      213: -2501168700815946906
+    second: level_node_locked_8
+  - first:
+      213: -4249742250991961107
+    second: level_node_locked_9
+  - first:
+      213: -4409424911413733692
+    second: level_node_locked_10
+  - first:
+      213: 8140827970032858758
+    second: level_node_locked_11
+  - first:
+      213: 5923019345286869465
+    second: level_node_locked_12
+  - first:
+      213: 5446032459432150937
+    second: level_node_locked_13
+  - first:
+      213: -6319431482357731097
+    second: level_node_locked_14
+  - first:
+      213: 3812493217103888007
+    second: level_node_locked_15
+  - first:
+      213: 4480472643695129510
+    second: level_node_locked_16
+  - first:
+      213: -3638714708958104036
+    second: level_node_locked_17
+  - first:
+      213: -5907832157180000403
+    second: level_node_locked_18
+  - first:
+      213: -7560702110688380862
+    second: level_node_locked_19
+  - first:
+      213: -2615605979956208841
+    second: level_node_locked_20
+  - first:
+      213: 799059906417843551
+    second: level_node_locked_21
+  - first:
+      213: 5438173069598829788
+    second: level_node_locked_22
+  - first:
+      213: 3826279427849408906
+    second: level_node_locked_23
+  - first:
+      213: 7436133397325526547
+    second: level_node_locked_24
+  - first:
+      213: 890850921351699350
+    second: level_node_locked_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: level_node_locked_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1485
+        height: 1022
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47fed634f48a1410800000000000000
+      internalID: 1448616414580504399
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_1
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 1017
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc2b7a7b7db941c0800000000000000
+      internalID: -4518872413056062253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 417
+        width: 235
+        height: 575
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07f95f432487f850800000000000000
+      internalID: 6410737881775208206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_3
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 727
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3154ed59a36cd240800000000000000
+      internalID: 4817835280455455039
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_4
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 743
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8465784025699850800000000000000
+      internalID: 6384245136103400590
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_5
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 707
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06cdcd9431b25fa0800000000000000
+      internalID: -5813389329437964788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_6
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 685
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e991b8f01b896ce0800000000000000
+      internalID: -1411444103195813406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_7
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 633
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263f544afc5b46410800000000000000
+      internalID: 1469499281848529762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_8
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 764
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b4a8081501a4dd0800000000000000
+      internalID: -2501168700815946906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_9
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 749
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debb7a650f1e505c0800000000000000
+      internalID: -4249742250991961107
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_10
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 642
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c61d6bb7639ec2c0800000000000000
+      internalID: -4409424911413733692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_11
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 587
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6867f5328e70af070800000000000000
+      internalID: 8140827970032858758
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_12
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 523
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1379986bac23250800000000000000
+      internalID: 5923019345286869465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_13
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 564
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99743b3eaa1349b40800000000000000
+      internalID: 5446032459432150937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_14
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 603
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0b5af6c8edc48a0800000000000000
+      internalID: -6319431482357731097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_15
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 367
+        width: 195
+        height: 615
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e301aa162b8e430800000000000000
+      internalID: 3812493217103888007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_16
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 839
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3bd418126dd2e30800000000000000
+      internalID: 4480472643695129510
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_17
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 391
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16309d3040b08dc0800000000000000
+      internalID: -3638714708958104036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_18
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 290
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6708ae34f9230ea0800000000000000
+      internalID: -5907832157180000403
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_19
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 289
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2487fd71d7df21790800000000000000
+      internalID: -7560702110688380862
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_20
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 319
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b9254283083bbd0800000000000000
+      internalID: -2615605979956208841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_21
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 303
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5dda4450c4d61b00800000000000000
+      internalID: 799059906417843551
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_22
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 215
+        width: 22
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdca8881895487b40800000000000000
+      internalID: 5438173069598829788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_23
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 179
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81595cfddca91530800000000000000
+      internalID: 3826279427849408906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_24
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 136
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316b1023de3723760800000000000000
+      internalID: 7436133397325526547
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: level_node_locked_25
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 129
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b5ffa6130fc5c00800000000000000
+      internalID: 890850921351699350
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      level_node_locked_0: 1448616414580504399
+      level_node_locked_1: -4518872413056062253
+      level_node_locked_10: -4409424911413733692
+      level_node_locked_11: 8140827970032858758
+      level_node_locked_12: 5923019345286869465
+      level_node_locked_13: 5446032459432150937
+      level_node_locked_14: -6319431482357731097
+      level_node_locked_15: 3812493217103888007
+      level_node_locked_16: 4480472643695129510
+      level_node_locked_17: -3638714708958104036
+      level_node_locked_18: -5907832157180000403
+      level_node_locked_19: -7560702110688380862
+      level_node_locked_2: 6410737881775208206
+      level_node_locked_20: -2615605979956208841
+      level_node_locked_21: 799059906417843551
+      level_node_locked_22: 5438173069598829788
+      level_node_locked_23: 3826279427849408906
+      level_node_locked_24: 7436133397325526547
+      level_node_locked_25: 890850921351699350
+      level_node_locked_3: 4817835280455455039
+      level_node_locked_4: 6384245136103400590
+      level_node_locked_5: -5813389329437964788
+      level_node_locked_6: -1411444103195813406
+      level_node_locked_7: 1469499281848529762
+      level_node_locked_8: -2501168700815946906
+      level_node_locked_9: -4249742250991961107
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

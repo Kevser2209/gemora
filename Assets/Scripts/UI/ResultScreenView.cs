@@ -25,9 +25,12 @@ public sealed class ResultScreenView : MonoBehaviour
     private Button restartButton;
     private Button nextLevelButton;
     private Button restoreButton;
+    private Button mainMenuButton;
     private TextMeshProUGUI restartLabel;
     private TextMeshProUGUI nextLevelLabel;
     private TextMeshProUGUI restoreLabel;
+    private TextMeshProUGUI mainMenuLabel;
+    private UnityEngine.Events.UnityAction mainMenuAction;
     private Sprite victorySprite;
     private Sprite defeatSprite;
     private Coroutine popupRoutine;
@@ -72,6 +75,21 @@ public sealed class ResultScreenView : MonoBehaviour
 
         BindCallbacks(onRestart, onNext, onRestore);
         ApplyLayout();
+    }
+
+    public void BindMainMenu(UnityEngine.Events.UnityAction onMainMenu)
+    {
+        mainMenuAction = onMainMenu;
+        if (mainMenuButton == null)
+        {
+            return;
+        }
+
+        mainMenuButton.onClick.RemoveAllListeners();
+        if (onMainMenu != null)
+        {
+            mainMenuButton.onClick.AddListener(onMainMenu);
+        }
     }
 
     public void ShowVictory(int stars, int score, int bestScore, bool showNextLevel, bool showRestore)
@@ -247,6 +265,11 @@ public sealed class ResultScreenView : MonoBehaviour
         nextLevelButton = CreateButton(panelRect, "NextLevelButton", new Vector2(0.66f, 0.222f), Vector2.zero, out nextLevelLabel);
         restoreButton = CreateButton(panelRect, "RestoreButton", new Vector2(0.5f, 0.158f), Vector2.zero, out restoreLabel);
         restoreButton.gameObject.SetActive(false);
+        mainMenuButton = CreateButton(panelRect, "MainMenuButton", new Vector2(0.5f, 0.118f), Vector2.zero, out mainMenuLabel);
+        if (mainMenuAction != null)
+        {
+            BindMainMenu(mainMenuAction);
+        }
         gameObject.SetActive(false);
     }
 
@@ -305,6 +328,11 @@ public sealed class ResultScreenView : MonoBehaviour
         SetText(restartLabel, GameLocalization.Get(LocKeys.Restart));
         SetText(nextLevelLabel, GameLocalization.Get(LocKeys.NextLevel));
         SetText(restoreLabel, GameLocalization.Get(LocKeys.RestoreGameplay));
+        SetText(mainMenuLabel, GameLocalization.Get(LocKeys.MainMenu));
+        if (mainMenuButton != null)
+        {
+            mainMenuButton.gameObject.SetActive(true);
+        }
 
         if (restartButton != null)
         {
@@ -332,6 +360,7 @@ public sealed class ResultScreenView : MonoBehaviour
         StyleButton(nextLevelButton, nextLevelLabel, true);
         StyleButton(restartButton, restartLabel, !nextIsPrimary);
         StyleButton(restoreButton, restoreLabel, false);
+        StyleButton(mainMenuButton, mainMenuLabel, false);
     }
 
     private static void StyleButton(Button button, TextMeshProUGUI label, bool primary)
@@ -472,10 +501,17 @@ public sealed class ResultScreenView : MonoBehaviour
         ScaleFont(objectivesText, spriteRect.height * 0.024f, 16f, 28f);
 
         bool showNext = nextLevelButton != null && nextLevelButton.gameObject.activeSelf;
+        bool showRestore = restoreButton != null && restoreButton.gameObject.activeSelf;
         float buttonY = victory ? ResultScreenLayout.VictoryButtonY : ResultScreenLayout.DefeatButtonY;
         float restoreY = victory ? ResultScreenLayout.VictoryRestoreY : ResultScreenLayout.DefeatRestoreY;
-        Vector2 buttonSize = new Vector2(spriteRect.width * 0.30f, spriteRect.height * 0.078f);
-        Vector2 restoreSize = new Vector2(spriteRect.width * 0.34f, spriteRect.height * 0.052f);
+        float mainMenuY = showRestore
+            ? (victory ? ResultScreenLayout.VictoryMainMenuRestoreY : ResultScreenLayout.DefeatMainMenuRestoreY)
+            : (victory ? ResultScreenLayout.VictoryMainMenuY : ResultScreenLayout.DefeatMainMenuY);
+        Vector2 buttonSize = new Vector2(spriteRect.width * 0.30f, spriteRect.height * 0.072f);
+        Vector2 restoreSize = new Vector2(spriteRect.width * 0.34f, spriteRect.height * 0.048f);
+        Vector2 mainMenuSize = showRestore
+            ? new Vector2(spriteRect.width * 0.40f, spriteRect.height * 0.046f)
+            : new Vector2(spriteRect.width * 0.42f, spriteRect.height * 0.060f);
         if (showNext)
         {
             PlacePoint(restartButton, spriteRect, panel, 0.34f, buttonY, buttonSize);
@@ -488,12 +524,15 @@ public sealed class ResultScreenView : MonoBehaviour
         }
 
         PlacePoint(restoreButton, spriteRect, panel, 0.5f, restoreY, restoreSize);
+        PlacePoint(mainMenuButton, spriteRect, panel, 0.5f, mainMenuY, mainMenuSize);
         ScaleFont(restartLabel, spriteRect.height * 0.026f, 18f, 30f);
         ScaleFont(nextLevelLabel, spriteRect.height * 0.026f, 18f, 30f);
         ScaleFont(restoreLabel, spriteRect.height * 0.020f, 14f, 24f);
+        ScaleFont(mainMenuLabel, spriteRect.height * 0.024f, 16f, 28f);
         FitButtonLabel(restartLabel, buttonSize);
         FitButtonLabel(nextLevelLabel, buttonSize);
         FitButtonLabel(restoreLabel, restoreSize);
+        FitButtonLabel(mainMenuLabel, mainMenuSize);
     }
 
     private static void PlaceStretch(Component component, Rect spriteRect, Rect panelRect, Rect normalized)

@@ -18,6 +18,10 @@ public static class LocKeys
     public const string Continue = "result.continue";
     public const string MainMenu = "result.main_menu";
     public const string Stars = "result.stars";
+    public const string Play = "menu.play";
+    public const string Levels = "menu.levels";
+    public const string KingdomJourney = "menu.kingdom_journey";
+    public const string StarsOutOf = "menu.stars_out_of";
     public const string RestoreGameplay = "dev.restore_gameplay";
     public const string DevelopmentTest = "dev.frozen_tile_test";
     public const string CollectColor = "objective.collect_color";

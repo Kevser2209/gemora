@@ -19,13 +19,17 @@ public static class ResultScreenLayout
     public const float VictoryStarsY = 0.528f;
     public const float VictoryScoreLabelY = 0.458f;
     public const float VictoryScoreValueY = 0.404f;
-    public const float VictoryButtonY = 0.222f;
-    public const float VictoryRestoreY = 0.164f;
+    public const float VictoryButtonY = 0.250f;
+    public const float VictoryRestoreY = 0.198f;
+    public const float VictoryMainMenuY = 0.164f;
+    public const float VictoryMainMenuRestoreY = 0.154f;
 
     public const float DefeatDetailY = 0.538f;
     public const float DefeatObjectivesY = 0.448f;
-    public const float DefeatButtonY = 0.222f;
-    public const float DefeatRestoreY = 0.164f;
+    public const float DefeatButtonY = 0.246f;
+    public const float DefeatRestoreY = 0.196f;
+    public const float DefeatMainMenuY = 0.162f;
+    public const float DefeatMainMenuRestoreY = 0.154f;
 
     public static Rect GetSpriteRect(Rect panelRect, Sprite sprite)
     {

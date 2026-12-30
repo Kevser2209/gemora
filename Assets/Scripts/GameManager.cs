@@ -43,10 +43,10 @@ public class GameManager : MonoBehaviour
 
         Session = new LevelSession();
         Progress = new ProgressSaveService(new PlayerPrefsProgressStore());
-        CurrentLevelId = Mathf.Max(1, startingLevelId);
-        if (!Progress.Data.IsUnlocked(CurrentLevelId))
+        CurrentLevelId = GameSession.ResolveGameplayStartLevel(Progress.Data);
+        if (!ProductionProgress.IsProductionLevel(CurrentLevelId) || !Progress.Data.IsUnlocked(CurrentLevelId))
         {
-            CurrentLevelId = 1;
+            CurrentLevelId = ProductionProgress.GetContinueLevel(Progress.Data);
         }
     }
 
@@ -87,7 +87,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         ResetDevelopmentTestState();
-        StartLevel(CurrentLevelId);
+        GameSession.MarkScreen(MenuScreen.Gameplay);
+        StartLevel(GameSession.ResolveGameplayStartLevel(Progress.Data));
     }
 
     private void ResetDevelopmentTestState()
@@ -130,13 +131,19 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        LevelDefinition definition = ResolveLevel(levelId);
-        if (!Progress.Data.IsUnlocked(definition.levelId))
+        if (!ProductionProgress.IsProductionLevel(levelId))
         {
-            definition = ResolveLevel(1);
+            levelId = ProductionProgress.ResolveReplayLevel(levelId, GameSession.LastProductionLevelId, Progress.Data);
+        }
+
+        LevelDefinition definition = ResolveLevel(levelId);
+        if (!ProductionProgress.IsProductionLevel(definition.levelId) || !Progress.Data.IsUnlocked(definition.levelId))
+        {
+            definition = ResolveLevel(ProductionProgress.FirstLevelId);
         }
 
         CurrentLevelId = definition.levelId;
+        GameSession.RememberProductionLevel(CurrentLevelId);
         Session.Begin(definition);
         boardManager.ReplaceScoreModel(Session.Score);
         boardManager.SetSessionInputLocked(false);
@@ -146,13 +153,25 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        LevelDefinition current = Session != null ? Session.Level : null;
+        int currentId = current != null ? current.levelId : CurrentLevelId;
         if (IsDevelopmentTestMode)
         {
-            StartDevelopmentLevel(FrozenTileTestLibrary.Create());
-            return;
+            if (currentId == FrozenTileTestLibrary.DevelopmentLevelId)
+            {
+                StartDevelopmentLevel(FrozenTileTestLibrary.Create());
+                return;
+            }
+
+            if (current != null && current.IsValid())
+            {
+                StartDevelopmentLevel(current);
+                return;
+            }
         }
 
-        StartLevel(CurrentLevelId);
+        int replayId = ProductionProgress.ResolveReplayLevel(CurrentLevelId, GameSession.LastProductionLevelId, Progress != null ? Progress.Data : null);
+        StartLevel(replayId);
     }
 
     public void StartFrozenTileTest()
@@ -173,6 +192,12 @@ public class GameManager : MonoBehaviour
         }
 
         IsDevelopmentTestMode = true;
+        if (ProductionProgress.IsProductionLevel(definition.levelId))
+        {
+            CurrentLevelId = definition.levelId;
+            GameSession.RememberProductionLevel(definition.levelId);
+        }
+
         Session.Begin(definition);
         boardManager.ReplaceScoreModel(Session.Score);
         boardManager.SetSessionInputLocked(false);
@@ -183,7 +208,7 @@ public class GameManager : MonoBehaviour
     public void RestoreNormalGameplay()
     {
         IsDevelopmentTestMode = false;
-        StartLevel(Mathf.Max(1, levelIdBeforeDevelopment));
+        StartLevel(ProductionProgress.ResolveReplayLevel(levelIdBeforeDevelopment, GameSession.LastProductionLevelId, Progress != null ? Progress.Data : null));
     }
 
     public bool TryStartNextLevel()

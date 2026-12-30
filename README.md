@@ -24,7 +24,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.4 — Türkçe oynanış HUD | Tamamlandı | `414a2ba` |
 | Faz 5.5 — Sonuç ekranları | Tamamlandı | `6c7e01a` |
 | Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | `a710d28` |
-| Faz 5.7 — Ses ve müzik | Tamamlandı | — |
+| Faz 5.7 — Ses ve müzik | Tamamlandı | `d3a011f` |
+| Faz 6 — Ana menü ve krallık haritası | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -108,6 +109,12 @@ Faz 5.7 kullanıcı doğrulaması:
 - Arka plan müziği ve ses efektleri onaylandı
 - Metalik çınlama giderildi
 - Unity EditMode testleri: 158/158
+- Failed: 0, Skipped: 0
+
+Faz 6 kullanıcı doğrulaması:
+
+- Ana menü ve krallık haritası doğrulandı
+- Unity EditMode testleri: 171/171
 - Failed: 0, Skipped: 0
 
 ## Oynanış
@@ -215,7 +222,9 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 10. **Gemora > Phase 5.4 > Setup Gameplay HUD**
 11. **Gemora > Phase 5.5 > Setup Result Screens**
 12. **Gemora > Phase 5.6 > Setup Visual Effects**
-13. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+13. **Gemora > Phase 5.7 > Setup Audio**
+14. **Gemora > Phase 6 > Setup Main Menu and Level Map**
+15. `Assets/Scenes/MainMenu.unity` sahnesini açıp Play Mode’a girin.
 
 Oyun içi HUD Türkçedir. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
 
@@ -354,6 +363,40 @@ Kurulum menüsü: **Gemora > Phase 5.7 > Setup Audio**
 
 Müzik 32 saniyelik stereo döngüdür; uçlar çapraz geçişle birleştirilir. Efektler mono ve kısadır. Mobil içe aktarma: efektler Decompress On Load + ADPCM, müzik Compressed In Memory + Vorbis.
 
+## Faz 6 ana menü ve krallık haritası
+
+Üretim açılış sahnesi `MainMenu` olur. **OYNA** kayıtlı ilerlemedeki en son açılmış üretim seviyesini başlatır; yeni oyuncu seviye 1’e girer. **SEVİYELER** krallık haritasını açar. Harita 10 düğümü `level_map_background.png` üzerindeki yola normalize konumlarla yerleştirir. Kilitli seviyeler başlatılamaz; kilitli düğümlerde seviye numarası kilit simgesinin altında, taş kaidede okunur. Tamamlanan seviyeler yeniden oynanabilir. Yıldızlar `ProgressSaveService` kaydından okunur ve toplam `0 / 30` biçiminde, mevcut altın yıldız görseliyle gösterilir. Geliştirme seviyesi `9001` menüde ve haritada yer almaz. `LevelNodeView` kendi dosyasında durur; harita sahnesi bu betiğe GUID ile bağlanır.
+
+Ayarlar düğmesi Faz 7 için hazırdır. Tıklanınca mevcut UI sesi çalar ve `MenuSettingsHook` olayı yayınlanır. Sahte ayarlar paneli yoktur.
+
+Orijinal menü PNG’leri değiştirilmedi. Logo, düğme ve düğüm görsellerinde kroma saçakları bulunduğu için şeffaf UI kopyaları üretildi:
+
+- `Assets/Art/UI/MainMenu/gemora_logo_ui.png`
+- `Assets/Art/UI/MainMenu/menu_button_ui.png`
+- `Assets/Art/UI/MainMenu/level_node_ui.png`
+- `Assets/Art/UI/MainMenu/level_node_locked_ui.png`
+- `Assets/Art/UI/MainMenu/settings_button_ui.png`
+- `Assets/Art/UI/MainMenu/home_button_ui.png`
+
+Arka planlar cover ölçeklemesiyle en-boy oranını korur. Canvas Scaler referansı 1080x1920’dir. Güvenli alan `HudSafeArea` ile uygulanır.
+
+Kurulum menüsü: **Gemora > Phase 6 > Setup Main Menu and Level Map**
+
+Bu kurulum `MainMenu` ve `LevelMap` sahnelerini oluşturur, tekrar çalışınca kopya üretmez ve Build Settings sırasını `MainMenu`, `LevelMap`, `Gameplay` yapar. Eksik düğüm betiklerini onarır, logoyu Edit Mode’da görünür bırakır ve yerleşimi yeniden uygular. `Packages` değişmez. Gerekli tek ProjectSettings değişikliği sahne listesidir.
+
+### Özgün menü görselleri
+
+| Dosya | SHA256 |
+|---|---|
+| `Assets/Art/UI/MainMenu/main_menu_background.png` | `7ed942e3eda87f8ebaefffe23b6c916fa8b4dfd04429868ba4ed24da7b44d3a5` |
+| `Assets/Art/UI/MainMenu/gemora_logo.png` | `32e603863ebf13e6e6683beb0b35727e5bc9387512fa5e13cc2efe74558f8f7d` |
+| `Assets/Art/UI/MainMenu/level_map_background.png` | `647083d17f1b95f325ca195371aa5ede52456c9b2f12a94547f96d8d415a758a` |
+| `Assets/Art/UI/MainMenu/menu_button.png` | `ee80de0ab8c9ace911126e29571dc62a8cb8f20d14820000242bbefef84cbec9` |
+| `Assets/Art/UI/MainMenu/level_node.png` | `87cbfd23890d7ea07bf7748e1cf35c685d7ca8477252296bb3b59c3356a58181` |
+| `Assets/Art/UI/MainMenu/level_node_locked.png` | `66260dcf4eda4514690196bcf1b6fe23ea896fc20bd066073e0e0aa708d2ff1a` |
+| `Assets/Art/UI/MainMenu/settings_button.png` | `cf6b0017986160a496afd4e7c39147d30d43527c71596115d66a785427beff60` |
+| `Assets/Art/UI/MainMenu/home_button.png` | `853ed98b2213e42c2f7dc09c8383d1cf0209c305ad47094e2ace854d96ce076a` |
+
 ## Faz 5 kalan görsel tasarım gereksinimleri
 
 - İsteğe bağlı özel HUD çerçeve artwork’ü
@@ -361,7 +404,9 @@ Müzik 32 saniyelik stereo döngüdür; uçlar çapraz geçişle birleştirilir.
 ## Bilinen sınırlar
 
 - Geçici OnGUI HUD kapatılmıştır; buz testi editör menüsünden başlar.
-- Geliştirme modunda **Tekrar Oyna** mevcut Frozen Tile test seviyesi `9001` akışını yeniden başlatır. Üretim seviyelerinde aynı bölüm yeniden yüklenir. Bu davranış final inceleme maddesidir.
+- Ayarlar paneli Faz 7’ye bırakıldı. Ana menüdeki ayarlar düğmesi yalnızca entegrasyon kancasıdır.
+- Harita düğüm konumları artwork yoluna göre yerleştirildi; farklı cihaz oranlarında ek görsel kontrol gerekebilir.
+- Geliştirme buz testi editör menüsünden başlar. Üretim **Tekrar Oyna** gerçek mevcut üretim seviyesini yeniden yükler.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
 - İlk 10 seviyenin skor, hamle ve yıldız eşikleri geçici dengeleme değerleridir.

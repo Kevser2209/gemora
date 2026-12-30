@@ -35,8 +35,10 @@ public sealed class GameplayHud : MonoBehaviour
 
     private GameObject resultRoot;
     private ResultScreenView resultScreen;
+    private Button homeButton;
     private bool resultEffectsPlayed;
     private bool lastResultWasVictory;
+    private bool homeBound;
 
     public int DisplayedMoves { get; private set; }
     public int DisplayedScore { get; private set; }
@@ -97,7 +99,7 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
-        if (built && titleText != null && StarIconsUseSprites && resultScreen != null)
+        if (built && titleText != null && StarIconsUseSprites && resultScreen != null && homeButton != null)
         {
             return;
         }
@@ -447,6 +449,7 @@ public sealed class GameplayHud : MonoBehaviour
                 HandleRestart,
                 HandleNextLevel,
                 HandleRestore);
+            resultScreen.BindMainMenu(HandleHome);
             return;
         }
 
@@ -650,6 +653,7 @@ public sealed class GameplayHud : MonoBehaviour
         CreateTopBar(root);
         CreateObjectiveBar(root);
         CreateReservedSlots(root);
+        CreateHomeButton(root);
         CreateResultPanel(root);
     }
 
@@ -676,6 +680,8 @@ public sealed class GameplayHud : MonoBehaviour
         titleText = null;
         resultRoot = null;
         resultScreen = null;
+        homeButton = null;
+        homeBound = false;
         for (int i = 0; i < starImages.Length; i++)
         {
             starImages[i] = null;
@@ -730,6 +736,49 @@ public sealed class GameplayHud : MonoBehaviour
         settings.gameObject.SetActive(true);
     }
 
+    private void CreateHomeButton(RectTransform root)
+    {
+        GameObject buttonObject = new GameObject("GameplayHomeButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(MenuPressAnimator));
+        RectTransform rect = buttonObject.GetComponent<RectTransform>();
+        rect.SetParent(root, false);
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(78f, -78f);
+        rect.sizeDelta = new Vector2(96f, 96f);
+        Image image = buttonObject.GetComponent<Image>();
+        image.sprite = MenuArt.LoadHomeButton();
+        image.preserveAspect = true;
+        image.raycastTarget = true;
+        image.color = Color.white;
+        homeButton = buttonObject.GetComponent<Button>();
+        homeButton.transition = Selectable.Transition.None;
+        BindHomeButton();
+    }
+
+    private void BindHomeButton()
+    {
+        if (homeBound || homeButton == null)
+        {
+            return;
+        }
+
+        homeButton.onClick.RemoveListener(HandleHome);
+        homeButton.onClick.AddListener(HandleHome);
+        homeBound = true;
+    }
+
+    public void InvokeHome()
+    {
+        HandleHome();
+    }
+
+    private void HandleHome()
+    {
+        AudioManager.Instance?.PlaySfx(AudioSfxId.UiClick);
+        SceneNavigator.GoToMainMenu();
+    }
+
     private void CreateResultPanel(RectTransform root)
     {
         DestroyNamedChildren("ResultOverlay");
@@ -747,6 +796,7 @@ public sealed class GameplayHud : MonoBehaviour
             HandleRestart,
             HandleNextLevel,
             HandleRestore);
+        resultScreen.BindMainMenu(HandleHome);
         resultRoot.SetActive(false);
     }
 
