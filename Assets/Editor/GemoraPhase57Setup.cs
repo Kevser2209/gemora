@@ -21,36 +21,14 @@ public static class GemoraPhase57Setup
         ImportAudioAssets();
         AudioLibrary library = EnsureLibrary();
 
-        Scene scene = SceneManager.GetActiveScene();
-        if (scene.path != GameplayScenePath)
+        BindLibraryToScene("Assets/Scenes/MainMenu.unity", library, false);
+        BindLibraryToScene("Assets/Scenes/LevelMap.unity", library, false);
+        if (!BindLibraryToScene(GameplayScenePath, library, true))
         {
-            scene = EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
-        }
-
-        GameManager gameManager = Object.FindAnyObjectByType<GameManager>();
-        if (gameManager == null)
-        {
-            Debug.LogError("Gameplay scene is missing GameManager.");
             return;
         }
 
-        AudioManager manager = EnsureSceneManager();
-        manager.BindLibrary(library);
-        if (manager.GetComponent<AudioDirector>() == null)
-        {
-            manager.gameObject.AddComponent<AudioDirector>();
-        }
-
-        RemoveDuplicateManagers(manager);
-
-        SerializedObject serializedManager = new SerializedObject(manager);
-        serializedManager.FindProperty("library").objectReferenceValue = library;
-        serializedManager.ApplyModifiedPropertiesWithoutUndo();
-
-        EditorUtility.SetDirty(manager);
         EditorUtility.SetDirty(library);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
 
         int managerCount = AudioManager.CountManagers();
@@ -135,6 +113,34 @@ public static class GemoraPhase57Setup
     private static AudioClip LoadClip(string path)
     {
         return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+    }
+
+    private static bool BindLibraryToScene(string scenePath, AudioLibrary library, bool requireGameManager)
+    {
+        Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+        if (requireGameManager && Object.FindAnyObjectByType<GameManager>() == null)
+        {
+            Debug.LogError("Gameplay scene is missing GameManager.");
+            return false;
+        }
+
+        AudioManager manager = EnsureSceneManager();
+        manager.BindLibrary(library);
+        if (manager.GetComponent<AudioDirector>() == null)
+        {
+            manager.gameObject.AddComponent<AudioDirector>();
+        }
+
+        RemoveDuplicateManagers(manager);
+
+        SerializedObject serializedManager = new SerializedObject(manager);
+        serializedManager.FindProperty("library").objectReferenceValue = library;
+        serializedManager.ApplyModifiedPropertiesWithoutUndo();
+
+        EditorUtility.SetDirty(manager);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        return true;
     }
 
     private static AudioManager EnsureSceneManager()

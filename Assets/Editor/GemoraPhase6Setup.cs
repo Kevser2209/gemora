@@ -127,6 +127,7 @@ public static class GemoraPhase6Setup
         MenuUiFactory.EnsureCamera();
         MenuUiFactory.EnsureEventSystem();
         MenuUiFactory.EnsureAudio();
+        BindProductionAudioLibrary();
         CullDuplicateAudio();
 
         MainMenuController controller = Object.FindAnyObjectByType<MainMenuController>();
@@ -165,6 +166,7 @@ public static class GemoraPhase6Setup
         MenuUiFactory.EnsureCamera();
         MenuUiFactory.EnsureEventSystem();
         MenuUiFactory.EnsureAudio();
+        BindProductionAudioLibrary();
         CullDuplicateAudio();
 
         LevelMapController controller = Object.FindAnyObjectByType<LevelMapController>();
@@ -202,13 +204,45 @@ public static class GemoraPhase6Setup
         GameplayHud hud = Object.FindAnyObjectByType<GameplayHud>();
         if (hud != null)
         {
+            Sprite homeSprite = LoadSprite(MenuArt.HomeUiPath);
+            hud.AssignHomeButtonSprite(homeSprite);
+            SerializedObject serializedHud = new SerializedObject(hud);
+            SerializedProperty homeProperty = serializedHud.FindProperty("homeButtonSprite");
+            if (homeProperty != null)
+            {
+                homeProperty.objectReferenceValue = homeSprite;
+                serializedHud.ApplyModifiedPropertiesWithoutUndo();
+            }
+
             hud.Rebuild();
             EditorUtility.SetDirty(hud);
         }
 
+        BindProductionAudioLibrary();
         CullDuplicateAudio();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    private static void BindProductionAudioLibrary()
+    {
+        AudioLibrary library = AssetDatabase.LoadAssetAtPath<AudioLibrary>(AudioLayout.LibraryAssetPath);
+        AudioManager manager = AudioManager.Ensure();
+        if (library == null || manager == null)
+        {
+            return;
+        }
+
+        manager.BindLibrary(library);
+        SerializedObject serializedManager = new SerializedObject(manager);
+        SerializedProperty libraryProperty = serializedManager.FindProperty("library");
+        if (libraryProperty != null)
+        {
+            libraryProperty.objectReferenceValue = library;
+            serializedManager.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        EditorUtility.SetDirty(manager);
     }
 
     private static void CullDuplicateAudio()

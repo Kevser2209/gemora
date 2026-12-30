@@ -15,14 +15,14 @@ public class MainMenuAndLevelMapTests
     [SetUp]
     public void SetUp()
     {
-        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
-        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
+        hadLanguage = GamePrefs.Current.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = GamePrefs.Current.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
         GameSession.ResetForTests();
         MenuSettingsHook.ResetForTests();
-        originalProgress = PlayerPrefs.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
-        PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
-        PlayerPrefs.Save();
+        originalProgress = GamePrefs.Current.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
+        GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+        GamePrefs.Current.Save();
     }
 
     [TearDown]
@@ -79,8 +79,8 @@ public class MainMenuAndLevelMapTests
     [Test]
     public void LockedLevel_IsRejected()
     {
-        PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+        GamePrefs.Current.Save();
         ProgressData data = ProgressData.CreateDefault();
         Assert.IsFalse(ProductionProgress.CanStart(4, data));
         Assert.IsFalse(GameSession.SelectLevel(4, data));
@@ -114,7 +114,7 @@ public class MainMenuAndLevelMapTests
     [Test]
     public void LevelMap_ShowsRealStarsOutOfThirty()
     {
-        PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+        GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
         ProgressSaveService save = new ProgressSaveService(new PlayerPrefsProgressStore());
         save.RecordWin(1, 1400, 3, 2);
         save.RecordWin(2, 800, 2, 3);
@@ -193,8 +193,8 @@ public class MainMenuAndLevelMapTests
     public void RestartRouting_ReplaysActualCurrentLevelAndKeepsDevelopmentIsolated()
     {
         GameManager gameManager = CreateGameManagerWithBoard();
-        PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+        GamePrefs.Current.Save();
         gameManager.StartLevel(1);
         Assert.AreEqual(1, gameManager.CurrentLevelId);
         gameManager.RestartLevel();
@@ -330,8 +330,8 @@ public class MainMenuAndLevelMapTests
         Assert.IsNotNull(logoGroup);
         Assert.AreEqual(1f, logoGroup.alpha, 0.001f);
 
-        PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+        GamePrefs.Current.Save();
         GameObject mapHost = new GameObject("LevelMapController");
         ownedObjects.Add(mapHost);
         LevelMapController map = mapHost.AddComponent<LevelMapController>();
@@ -408,14 +408,14 @@ public class MainMenuAndLevelMapTests
     {
         if (hadLanguage)
         {
-            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+            GamePrefs.Current.SetInt(GameLocalization.LanguageKey, originalLanguage);
         }
         else
         {
-            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+            GamePrefs.Current.DeleteKey(GameLocalization.LanguageKey);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
         GameLocalization.LoadSavedLanguage();
     }
 
@@ -423,14 +423,14 @@ public class MainMenuAndLevelMapTests
     {
         if (string.IsNullOrEmpty(original))
         {
-            PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+            GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
         }
         else
         {
-            PlayerPrefs.SetString(PlayerPrefsProgressStore.DefaultKey, original);
+            GamePrefs.Current.SetString(PlayerPrefsProgressStore.DefaultKey, original);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
     }
 
     private static void DestroyNamed(string objectName)

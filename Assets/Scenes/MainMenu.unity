@@ -2227,7 +2227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f563981e8fa742238633eca1a789f509, type: 3}
   m_Name:
   m_EditorClassIdentifier: Gemora.Runtime::AudioManager
-  library: {fileID: 0}
+  library: {fileID: 11400000, guid: b09ee5fa33905423ba09e229fdce072f, type: 2}
 --- !u!4 &175123949
 Transform:
   m_ObjectHideFlags: 0

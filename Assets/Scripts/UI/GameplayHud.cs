@@ -14,6 +14,7 @@ public sealed class GameplayHud : MonoBehaviour
     [SerializeField] private ObstacleVisualLibrary obstacleLibrary;
     [SerializeField] private Sprite victoryPanelSprite;
     [SerializeField] private Sprite defeatPanelSprite;
+    [SerializeField] private Sprite homeButtonSprite;
 
     private bool built;
     private bool subscribed;
@@ -83,6 +84,13 @@ public sealed class GameplayHud : MonoBehaviour
     public bool ResultArtworkPreservesAspect => resultScreen != null && resultScreen.PreservesArtworkAspect;
     public int ResultCallbackCount => resultScreen != null ? resultScreen.BoundCallbackCount : 0;
     public int ResultOverlayCount => CountNamedChildren("ResultOverlay");
+    public bool HomeButtonUsesSprite => homeButton != null && homeButton.GetComponent<Image>() != null && homeButton.GetComponent<Image>().sprite != null;
+    public Sprite AssignedHomeButtonSprite => homeButtonSprite;
+
+    public void AssignHomeButtonSprite(Sprite sprite)
+    {
+        homeButtonSprite = sprite;
+    }
 
     public void Bind(GameManager manager)
     {
@@ -784,7 +792,7 @@ public sealed class GameplayHud : MonoBehaviour
         rect.anchoredPosition = new Vector2(78f, -78f);
         rect.sizeDelta = new Vector2(96f, 96f);
         Image image = buttonObject.GetComponent<Image>();
-        image.sprite = MenuArt.LoadHomeButton();
+        image.sprite = ResolveHomeButtonSprite();
         image.preserveAspect = true;
         image.raycastTarget = true;
         image.color = Color.white;
@@ -835,6 +843,11 @@ public sealed class GameplayHud : MonoBehaviour
             HandleRestore);
         resultScreen.BindMainMenu(HandleHome);
         resultRoot.SetActive(false);
+    }
+
+    private Sprite ResolveHomeButtonSprite()
+    {
+        return homeButtonSprite != null ? homeButtonSprite : MenuArt.LoadHomeButton();
     }
 
     private Sprite ResolveVictorySprite()

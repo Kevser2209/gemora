@@ -14,8 +14,8 @@ public class ResultScreenTests
     [SetUp]
     public void SetUp()
     {
-        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
-        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
+        hadLanguage = GamePrefs.Current.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = GamePrefs.Current.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
     }
 
@@ -207,11 +207,11 @@ public class ResultScreenTests
     public void VictoryScreen_NextLevelStartsUnlockedFollowingLevel()
     {
         string key = PlayerPrefsProgressStore.DefaultKey;
-        string original = PlayerPrefs.GetString(key, string.Empty);
+        string original = GamePrefs.Current.GetString(key, string.Empty);
         try
         {
-            PlayerPrefs.DeleteKey(key);
-            PlayerPrefs.Save();
+            GamePrefs.Current.DeleteKey(key);
+            GamePrefs.Current.Save();
 
             GameManager gameManager = CreateGameManagerWithBoard();
             gameManager.StartLevel(1);
@@ -438,14 +438,14 @@ public class ResultScreenTests
     {
         if (hadLanguage)
         {
-            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+            GamePrefs.Current.SetInt(GameLocalization.LanguageKey, originalLanguage);
         }
         else
         {
-            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+            GamePrefs.Current.DeleteKey(GameLocalization.LanguageKey);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
         GameLocalization.LoadSavedLanguage();
     }
 
@@ -453,14 +453,14 @@ public class ResultScreenTests
     {
         if (string.IsNullOrEmpty(original))
         {
-            PlayerPrefs.DeleteKey(key);
+            GamePrefs.Current.DeleteKey(key);
         }
         else
         {
-            PlayerPrefs.SetString(key, original);
+            GamePrefs.Current.SetString(key, original);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
     }
 
     private static bool HasHudSubscriber(object target, string eventName)

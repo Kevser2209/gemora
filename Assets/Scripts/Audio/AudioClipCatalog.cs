@@ -54,18 +54,4 @@ public static class AudioClipCatalog
             default: return string.Empty;
         }
     }
-
-    public static AudioClip LoadClip(string assetPath)
-    {
-        if (string.IsNullOrEmpty(assetPath))
-        {
-            return null;
-        }
-
-#if UNITY_EDITOR
-        return UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(assetPath);
-#else
-        return null;
-#endif
-    }
 }

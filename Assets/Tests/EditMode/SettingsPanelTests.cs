@@ -24,20 +24,20 @@ public class SettingsPanelTests
     [SetUp]
     public void SetUp()
     {
-        hadMusicVolume = PlayerPrefs.HasKey(AudioSettings.MusicVolumeKey);
-        hadSfxVolume = PlayerPrefs.HasKey(AudioSettings.SfxVolumeKey);
-        hadMusicMuted = PlayerPrefs.HasKey(AudioSettings.MusicMutedKey);
-        hadSfxMuted = PlayerPrefs.HasKey(AudioSettings.SfxMutedKey);
-        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
-        originalMusicVolume = PlayerPrefs.GetFloat(AudioSettings.MusicVolumeKey, AudioLayout.DefaultMusicVolume);
-        originalSfxVolume = PlayerPrefs.GetFloat(AudioSettings.SfxVolumeKey, AudioLayout.DefaultSfxVolume);
-        originalMusicMuted = PlayerPrefs.GetInt(AudioSettings.MusicMutedKey, 0);
-        originalSfxMuted = PlayerPrefs.GetInt(AudioSettings.SfxMutedKey, 0);
-        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
-        originalProgress = PlayerPrefs.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
+        hadMusicVolume = GamePrefs.Current.HasKey(AudioSettings.MusicVolumeKey);
+        hadSfxVolume = GamePrefs.Current.HasKey(AudioSettings.SfxVolumeKey);
+        hadMusicMuted = GamePrefs.Current.HasKey(AudioSettings.MusicMutedKey);
+        hadSfxMuted = GamePrefs.Current.HasKey(AudioSettings.SfxMutedKey);
+        hadLanguage = GamePrefs.Current.HasKey(GameLocalization.LanguageKey);
+        originalMusicVolume = GamePrefs.Current.GetFloat(AudioSettings.MusicVolumeKey, AudioLayout.DefaultMusicVolume);
+        originalSfxVolume = GamePrefs.Current.GetFloat(AudioSettings.SfxVolumeKey, AudioLayout.DefaultSfxVolume);
+        originalMusicMuted = GamePrefs.Current.GetInt(AudioSettings.MusicMutedKey, 0);
+        originalSfxMuted = GamePrefs.Current.GetInt(AudioSettings.SfxMutedKey, 0);
+        originalLanguage = GamePrefs.Current.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
+        originalProgress = GamePrefs.Current.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
         ClearAudioPrefs();
-        PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(GameLocalization.LanguageKey);
+        GamePrefs.Current.Save();
         GameLocalization.ResetForTests();
         GameLocalization.SetLanguage(GameLanguage.Turkish);
         GameSession.ResetForTests();
@@ -77,7 +77,7 @@ public class SettingsPanelTests
         GameLocalization.LoadSavedLanguage();
         GameSession.ResetForTests();
         MenuSettingsHook.ResetForTests();
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
     }
 
     [Test]
@@ -86,7 +86,7 @@ public class SettingsPanelTests
         SettingsPanelController panel = CreatePanel();
         panel.SetMusicSlider(0.27f);
         Assert.AreEqual(0.27f, AudioManager.Ensure().MusicVolume, 0.0001f);
-        Assert.AreEqual(0.27f, PlayerPrefs.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
+        Assert.AreEqual(0.27f, GamePrefs.Current.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
 
         AudioSettings loaded = new AudioSettings();
         loaded.Load();
@@ -100,7 +100,7 @@ public class SettingsPanelTests
         SettingsPanelController panel = CreatePanel();
         panel.SetSfxSlider(0.63f);
         Assert.AreEqual(0.63f, AudioManager.Ensure().SfxVolume, 0.0001f);
-        Assert.AreEqual(0.63f, PlayerPrefs.GetFloat(AudioSettings.SfxVolumeKey), 0.0001f);
+        Assert.AreEqual(0.63f, GamePrefs.Current.GetFloat(AudioSettings.SfxVolumeKey), 0.0001f);
 
         AudioSettings loaded = new AudioSettings();
         loaded.Load();
@@ -116,19 +116,20 @@ public class SettingsPanelTests
         panel.InvokeMusicMute();
         Assert.IsTrue(manager.MusicMuted);
         Assert.IsFalse(manager.SfxMuted);
-        Assert.AreEqual(1, PlayerPrefs.GetInt(AudioSettings.MusicMutedKey));
-        Assert.AreEqual(0, PlayerPrefs.GetInt(AudioSettings.SfxMutedKey));
+        Assert.AreEqual(1, GamePrefs.Current.GetInt(AudioSettings.MusicMutedKey));
+        Assert.AreEqual(0, GamePrefs.Current.GetInt(AudioSettings.SfxMutedKey));
 
         panel.InvokeSfxMute();
         Assert.IsTrue(manager.MusicMuted);
         Assert.IsTrue(manager.SfxMuted);
-        Assert.AreEqual(1, PlayerPrefs.GetInt(AudioSettings.SfxMutedKey));
+        Assert.AreEqual(1, GamePrefs.Current.GetInt(AudioSettings.SfxMutedKey));
     }
 
     [Test]
     public void Unmute_RestoresPreviousVolumeWithoutRestartingMusic()
     {
         AudioManager manager = AudioManager.Ensure();
+        BindTestLibrary(manager);
         manager.SetMusicVolume(0.55f);
         manager.SetSfxVolume(0.31f);
         manager.PlayMusic();
@@ -157,7 +158,7 @@ public class SettingsPanelTests
         SettingsPanelController panel = CreatePanel();
         panel.InvokeEnglish();
         Assert.AreEqual(GameLanguage.English, GameLocalization.CurrentLanguage);
-        Assert.AreEqual((int)GameLanguage.English, PlayerPrefs.GetInt(GameLocalization.LanguageKey));
+        Assert.AreEqual((int)GameLanguage.English, GamePrefs.Current.GetInt(GameLocalization.LanguageKey));
 
         GameLocalization.ResetForTests();
         GameLocalization.LoadSavedLanguage();
@@ -165,7 +166,7 @@ public class SettingsPanelTests
 
         panel.InvokeTurkish();
         Assert.AreEqual(GameLanguage.Turkish, GameLocalization.CurrentLanguage);
-        Assert.AreEqual((int)GameLanguage.Turkish, PlayerPrefs.GetInt(GameLocalization.LanguageKey));
+        Assert.AreEqual((int)GameLanguage.Turkish, GamePrefs.Current.GetInt(GameLocalization.LanguageKey));
     }
 
     [Test]
@@ -283,9 +284,9 @@ public class SettingsPanelTests
     [Test]
     public void SettingsChanges_DoNotAlterPlayerProgress()
     {
-        PlayerPrefs.SetString(PlayerPrefsProgressStore.DefaultKey, "{\"highestUnlockedLevelId\":4}");
-        PlayerPrefs.Save();
-        string before = PlayerPrefs.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
+        GamePrefs.Current.SetString(PlayerPrefsProgressStore.DefaultKey, "{\"highestUnlockedLevelId\":4}");
+        GamePrefs.Current.Save();
+        string before = GamePrefs.Current.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty);
 
         SettingsPanelController panel = CreatePanel();
         panel.SetMusicSlider(0.18f);
@@ -296,8 +297,8 @@ public class SettingsPanelTests
         panel.Open();
         panel.InvokeDone();
 
-        Assert.AreEqual(before, PlayerPrefs.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty));
-        Assert.AreEqual(0.18f, PlayerPrefs.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
+        Assert.AreEqual(before, GamePrefs.Current.GetString(PlayerPrefsProgressStore.DefaultKey, string.Empty));
+        Assert.AreEqual(0.18f, GamePrefs.Current.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
         Assert.AreEqual(GameLanguage.English, GameLocalization.CurrentLanguage);
     }
 
@@ -530,6 +531,37 @@ public class SettingsPanelTests
         }
     }
 
+    private void BindTestLibrary(AudioManager manager)
+    {
+        AudioLibrary library = ScriptableObject.CreateInstance<AudioLibrary>();
+        ownedObjects.Add(library);
+        AudioClip music = AudioClip.Create("SettingsTestMusic", 44100, 1, 44100, false);
+        ownedObjects.Add(music);
+        AudioClip[] clips = new AudioClip[13];
+        for (int i = 0; i < clips.Length; i++)
+        {
+            clips[i] = AudioClip.Create("SettingsTestSfx" + i, 22050, 1, 22050, false);
+            ownedObjects.Add(clips[i]);
+        }
+
+        library.Assign(
+            music,
+            clips[0],
+            clips[1],
+            clips[2],
+            clips[3],
+            clips[4],
+            clips[5],
+            clips[6],
+            clips[7],
+            clips[8],
+            clips[9],
+            clips[10],
+            clips[11],
+            clips[12]);
+        manager.BindLibrary(library);
+    }
+
     private SettingsPanelController CreatePanel()
     {
         MainMenuController menu = Object.FindAnyObjectByType<MainMenuController>();
@@ -590,11 +622,11 @@ public class SettingsPanelTests
 
     private static void ClearAudioPrefs()
     {
-        PlayerPrefs.DeleteKey(AudioSettings.MusicVolumeKey);
-        PlayerPrefs.DeleteKey(AudioSettings.SfxVolumeKey);
-        PlayerPrefs.DeleteKey(AudioSettings.MusicMutedKey);
-        PlayerPrefs.DeleteKey(AudioSettings.SfxMutedKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(AudioSettings.MusicVolumeKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.SfxVolumeKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.MusicMutedKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.SfxMutedKey);
+        GamePrefs.Current.Save();
     }
 
     private static void DestroyAudioManagers()
@@ -613,11 +645,11 @@ public class SettingsPanelTests
     {
         if (hadKey)
         {
-            PlayerPrefs.SetFloat(key, value);
+            GamePrefs.Current.SetFloat(key, value);
         }
         else
         {
-            PlayerPrefs.DeleteKey(key);
+            GamePrefs.Current.DeleteKey(key);
         }
     }
 
@@ -625,11 +657,11 @@ public class SettingsPanelTests
     {
         if (hadKey)
         {
-            PlayerPrefs.SetInt(key, value);
+            GamePrefs.Current.SetInt(key, value);
         }
         else
         {
-            PlayerPrefs.DeleteKey(key);
+            GamePrefs.Current.DeleteKey(key);
         }
     }
 
@@ -637,11 +669,11 @@ public class SettingsPanelTests
     {
         if (string.IsNullOrEmpty(original))
         {
-            PlayerPrefs.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
+            GamePrefs.Current.DeleteKey(PlayerPrefsProgressStore.DefaultKey);
         }
         else
         {
-            PlayerPrefs.SetString(PlayerPrefsProgressStore.DefaultKey, original);
+            GamePrefs.Current.SetString(PlayerPrefsProgressStore.DefaultKey, original);
         }
     }
 

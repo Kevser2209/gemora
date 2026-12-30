@@ -20,15 +20,15 @@ public class AudioTests
     [SetUp]
     public void SetUp()
     {
-        hadMusicVolume = PlayerPrefs.HasKey(AudioSettings.MusicVolumeKey);
-        hadSfxVolume = PlayerPrefs.HasKey(AudioSettings.SfxVolumeKey);
-        hadMusicMuted = PlayerPrefs.HasKey(AudioSettings.MusicMutedKey);
-        hadSfxMuted = PlayerPrefs.HasKey(AudioSettings.SfxMutedKey);
-        originalMusicVolume = PlayerPrefs.GetFloat(AudioSettings.MusicVolumeKey, AudioLayout.DefaultMusicVolume);
-        originalSfxVolume = PlayerPrefs.GetFloat(AudioSettings.SfxVolumeKey, AudioLayout.DefaultSfxVolume);
-        originalMusicMuted = PlayerPrefs.GetInt(AudioSettings.MusicMutedKey, 0);
-        originalSfxMuted = PlayerPrefs.GetInt(AudioSettings.SfxMutedKey, 0);
-        originalProgress = PlayerPrefs.GetString("Gemora.Progress", string.Empty);
+        hadMusicVolume = GamePrefs.Current.HasKey(AudioSettings.MusicVolumeKey);
+        hadSfxVolume = GamePrefs.Current.HasKey(AudioSettings.SfxVolumeKey);
+        hadMusicMuted = GamePrefs.Current.HasKey(AudioSettings.MusicMutedKey);
+        hadSfxMuted = GamePrefs.Current.HasKey(AudioSettings.SfxMutedKey);
+        originalMusicVolume = GamePrefs.Current.GetFloat(AudioSettings.MusicVolumeKey, AudioLayout.DefaultMusicVolume);
+        originalSfxVolume = GamePrefs.Current.GetFloat(AudioSettings.SfxVolumeKey, AudioLayout.DefaultSfxVolume);
+        originalMusicMuted = GamePrefs.Current.GetInt(AudioSettings.MusicMutedKey, 0);
+        originalSfxMuted = GamePrefs.Current.GetInt(AudioSettings.SfxMutedKey, 0);
+        originalProgress = GamePrefs.Current.GetString("Gemora.Progress", string.Empty);
         ClearAudioPrefs();
         DestroyAudioManagers();
     }
@@ -52,14 +52,14 @@ public class AudioTests
         RestoreIntPref(AudioSettings.SfxMutedKey, hadSfxMuted, originalSfxMuted);
         if (string.IsNullOrEmpty(originalProgress))
         {
-            PlayerPrefs.DeleteKey("Gemora.Progress");
+            GamePrefs.Current.DeleteKey("Gemora.Progress");
         }
         else
         {
-            PlayerPrefs.SetString("Gemora.Progress", originalProgress);
+            GamePrefs.Current.SetString("Gemora.Progress", originalProgress);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
     }
 
     [Test]
@@ -84,8 +84,8 @@ public class AudioTests
         loaded.Load();
         Assert.AreEqual(0.33f, loaded.MusicVolume, 0.0001f);
         Assert.AreEqual(0.81f, loaded.SfxVolume, 0.0001f);
-        Assert.AreEqual(0.33f, PlayerPrefs.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
-        Assert.AreEqual(0.81f, PlayerPrefs.GetFloat(AudioSettings.SfxVolumeKey), 0.0001f);
+        Assert.AreEqual(0.33f, GamePrefs.Current.GetFloat(AudioSettings.MusicVolumeKey), 0.0001f);
+        Assert.AreEqual(0.81f, GamePrefs.Current.GetFloat(AudioSettings.SfxVolumeKey), 0.0001f);
     }
 
     [Test]
@@ -106,8 +106,8 @@ public class AudioTests
         loaded.Load();
         Assert.IsFalse(loaded.MusicMuted);
         Assert.IsTrue(loaded.SfxMuted);
-        Assert.AreEqual(0, PlayerPrefs.GetInt(AudioSettings.MusicMutedKey));
-        Assert.AreEqual(1, PlayerPrefs.GetInt(AudioSettings.SfxMutedKey));
+        Assert.AreEqual(0, GamePrefs.Current.GetInt(AudioSettings.MusicMutedKey));
+        Assert.AreEqual(1, GamePrefs.Current.GetInt(AudioSettings.SfxMutedKey));
         Assert.IsFalse(manager.PlaySfx(AudioSfxId.UiClick));
     }
 
@@ -164,7 +164,7 @@ public class AudioTests
         int score = gameManager.Board.Score;
         int moves = gameManager.Board.RemainingMoves;
         int combo = gameManager.Board.Combo;
-        string progressBefore = PlayerPrefs.GetString("Gemora.Progress", string.Empty);
+        string progressBefore = GamePrefs.Current.GetString("Gemora.Progress", string.Empty);
 
         AudioManager manager = CreateManager();
         manager.SetMusicVolume(0.2f);
@@ -179,7 +179,7 @@ public class AudioTests
         Assert.AreEqual(moves, gameManager.Board.RemainingMoves);
         Assert.AreEqual(combo, gameManager.Board.Combo);
         Assert.AreEqual(GameState.Playing, gameManager.State);
-        Assert.AreEqual(progressBefore, PlayerPrefs.GetString("Gemora.Progress", string.Empty));
+        Assert.AreEqual(progressBefore, GamePrefs.Current.GetString("Gemora.Progress", string.Empty));
         Assert.IsTrue(gameManager.Board.CanAcceptInput);
     }
 
@@ -291,6 +291,11 @@ public class AudioTests
     {
         AudioManager manager = AudioManager.Ensure();
         ownedObjects.Add(manager.gameObject);
+        if (manager.Library == null)
+        {
+            BindTestLibrary(manager);
+        }
+
         return manager;
     }
 
@@ -379,33 +384,33 @@ public class AudioTests
 
     private static void ClearAudioPrefs()
     {
-        PlayerPrefs.DeleteKey(AudioSettings.MusicVolumeKey);
-        PlayerPrefs.DeleteKey(AudioSettings.SfxVolumeKey);
-        PlayerPrefs.DeleteKey(AudioSettings.MusicMutedKey);
-        PlayerPrefs.DeleteKey(AudioSettings.SfxMutedKey);
-        PlayerPrefs.Save();
+        GamePrefs.Current.DeleteKey(AudioSettings.MusicVolumeKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.SfxVolumeKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.MusicMutedKey);
+        GamePrefs.Current.DeleteKey(AudioSettings.SfxMutedKey);
+        GamePrefs.Current.Save();
     }
 
     private static void RestoreFloatPref(string key, bool hadKey, float value)
     {
         if (!hadKey)
         {
-            PlayerPrefs.DeleteKey(key);
+            GamePrefs.Current.DeleteKey(key);
             return;
         }
 
-        PlayerPrefs.SetFloat(key, value);
+        GamePrefs.Current.SetFloat(key, value);
     }
 
     private static void RestoreIntPref(string key, bool hadKey, int value)
     {
         if (!hadKey)
         {
-            PlayerPrefs.DeleteKey(key);
+            GamePrefs.Current.DeleteKey(key);
             return;
         }
 
-        PlayerPrefs.SetInt(key, value);
+        GamePrefs.Current.SetInt(key, value);
     }
 
     private static void DestroyAudioManagers()

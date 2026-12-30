@@ -48,6 +48,12 @@ public static class GemoraPhase55Setup
             AssetDatabase.LoadAssetAtPath<Sprite>(ResultPanelArt.VictoryPath);
         serializedHud.FindProperty("defeatPanelSprite").objectReferenceValue =
             AssetDatabase.LoadAssetAtPath<Sprite>(ResultPanelArt.DefeatUiPath);
+        SerializedProperty homeProperty = serializedHud.FindProperty("homeButtonSprite");
+        if (homeProperty != null)
+        {
+            homeProperty.objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(MenuArt.HomeUiPath);
+        }
+
         serializedHud.ApplyModifiedPropertiesWithoutUndo();
 
         hud.Rebuild();

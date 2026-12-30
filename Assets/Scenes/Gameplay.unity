@@ -3632,6 +3632,7 @@ MonoBehaviour:
   obstacleLibrary: {fileID: 11400000, guid: 091e22b79d22d45708849a4afc0e007a, type: 2}
   victoryPanelSprite: {fileID: 21300000, guid: 7c92b1c92de9e4229a535a501810fcaa, type: 3}
   defeatPanelSprite: {fileID: 21300000, guid: 311be2cd4072b4b4891e17311bf5f116, type: 3}
+  homeButtonSprite: {fileID: 21300000, guid: 4b8d48e36f6e64bc6ac6f0836ec2adce, type: 3}
 --- !u!1 &930170682
 GameObject:
   m_ObjectHideFlags: 0

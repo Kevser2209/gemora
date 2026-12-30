@@ -487,16 +487,16 @@ public class FrozenTileObstacleTests
     public void DevelopmentTestMode_DoesNotAlterProductionSave()
     {
         string key = PlayerPrefsProgressStore.DefaultKey;
-        string original = PlayerPrefs.GetString(key, string.Empty);
+        string original = GamePrefs.Current.GetString(key, string.Empty);
 
         try
         {
-            PlayerPrefs.DeleteKey(key);
-            PlayerPrefs.Save();
+            GamePrefs.Current.DeleteKey(key);
+            GamePrefs.Current.Save();
 
             ProgressSaveService production = new ProgressSaveService(new PlayerPrefsProgressStore());
             production.RecordWin(1, 640, 2, 2);
-            string saved = PlayerPrefs.GetString(key, string.Empty);
+            string saved = GamePrefs.Current.GetString(key, string.Empty);
             Assert.AreEqual(640, production.Data.GetOrCreate(1).bestScore);
 
             GameManager gameManager = CreateGameManagerWithBoard();
@@ -513,25 +513,25 @@ public class FrozenTileObstacleTests
             }
 
             InvokePrivate(gameManager, "HandleResolutionCompleted");
-            Assert.AreEqual(saved, PlayerPrefs.GetString(key, string.Empty));
+            Assert.AreEqual(saved, GamePrefs.Current.GetString(key, string.Empty));
             Assert.AreEqual(640, production.Data.GetOrCreate(1).bestScore);
 
             gameManager.RestoreNormalGameplay();
             Assert.IsFalse(gameManager.IsDevelopmentTestMode);
-            Assert.AreEqual(saved, PlayerPrefs.GetString(key, string.Empty));
+            Assert.AreEqual(saved, GamePrefs.Current.GetString(key, string.Empty));
         }
         finally
         {
             if (string.IsNullOrEmpty(original))
             {
-                PlayerPrefs.DeleteKey(key);
+                GamePrefs.Current.DeleteKey(key);
             }
             else
             {
-                PlayerPrefs.SetString(key, original);
+                GamePrefs.Current.SetString(key, original);
             }
 
-            PlayerPrefs.Save();
+            GamePrefs.Current.Save();
         }
     }
 

@@ -141,9 +141,9 @@ public static partial class GameLocalization
     public static void LoadSavedLanguage()
     {
         GameLanguage language = GameLanguage.Turkish;
-        if (PlayerPrefs.HasKey(LanguageKey))
+        if (GamePrefs.Current.HasKey(LanguageKey))
         {
-            int stored = PlayerPrefs.GetInt(LanguageKey, (int)GameLanguage.Turkish);
+            int stored = GamePrefs.Current.GetInt(LanguageKey, (int)GameLanguage.Turkish);
             language = stored == (int)GameLanguage.English ? GameLanguage.English : GameLanguage.Turkish;
         }
 
@@ -168,8 +168,8 @@ public static partial class GameLocalization
         CurrentLanguage = resolved;
         if (persist)
         {
-            PlayerPrefs.SetInt(LanguageKey, (int)resolved);
-            PlayerPrefs.Save();
+            GamePrefs.Current.SetInt(LanguageKey, (int)resolved);
+            GamePrefs.Current.Save();
         }
 
         if (changed)

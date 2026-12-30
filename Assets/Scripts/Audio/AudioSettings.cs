@@ -27,23 +27,23 @@ public sealed class AudioSettings
 
     public void Load()
     {
-        MusicVolume = PlayerPrefs.HasKey(MusicVolumeKey)
-            ? ClampVolume(PlayerPrefs.GetFloat(MusicVolumeKey, AudioLayout.DefaultMusicVolume))
+        MusicVolume = GamePrefs.Current.HasKey(MusicVolumeKey)
+            ? ClampVolume(GamePrefs.Current.GetFloat(MusicVolumeKey, AudioLayout.DefaultMusicVolume))
             : AudioLayout.DefaultMusicVolume;
-        SfxVolume = PlayerPrefs.HasKey(SfxVolumeKey)
-            ? ClampVolume(PlayerPrefs.GetFloat(SfxVolumeKey, AudioLayout.DefaultSfxVolume))
+        SfxVolume = GamePrefs.Current.HasKey(SfxVolumeKey)
+            ? ClampVolume(GamePrefs.Current.GetFloat(SfxVolumeKey, AudioLayout.DefaultSfxVolume))
             : AudioLayout.DefaultSfxVolume;
-        MusicMuted = PlayerPrefs.GetInt(MusicMutedKey, 0) == 1;
-        SfxMuted = PlayerPrefs.GetInt(SfxMutedKey, 0) == 1;
+        MusicMuted = GamePrefs.Current.GetInt(MusicMutedKey, 0) == 1;
+        SfxMuted = GamePrefs.Current.GetInt(SfxMutedKey, 0) == 1;
     }
 
     public void Save()
     {
-        PlayerPrefs.SetFloat(MusicVolumeKey, MusicVolume);
-        PlayerPrefs.SetFloat(SfxVolumeKey, SfxVolume);
-        PlayerPrefs.SetInt(MusicMutedKey, MusicMuted ? 1 : 0);
-        PlayerPrefs.SetInt(SfxMutedKey, SfxMuted ? 1 : 0);
-        PlayerPrefs.Save();
+        GamePrefs.Current.SetFloat(MusicVolumeKey, MusicVolume);
+        GamePrefs.Current.SetFloat(SfxVolumeKey, SfxVolume);
+        GamePrefs.Current.SetInt(MusicMutedKey, MusicMuted ? 1 : 0);
+        GamePrefs.Current.SetInt(SfxMutedKey, SfxMuted ? 1 : 0);
+        GamePrefs.Current.Save();
     }
 
     public void SetMusicVolume(float volume)

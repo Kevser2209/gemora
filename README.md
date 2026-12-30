@@ -26,8 +26,9 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | `a710d28` |
 | Faz 5.7 — Ses ve müzik | Tamamlandı | `d3a011f` |
 | Faz 6 — Ana menü ve krallık haritası | Tamamlandı | `1108e87` |
-| Faz 7 — Ayarlar paneli ve kalıcı tercihler | Tamamlandı | — |
-| Faz 7.1 — Ayarlar görsel cilası | Tamamlandı | — |
+| Faz 7 — Ayarlar paneli ve kalıcı tercihler | Tamamlandı | `b56e2d7` |
+| Faz 7.1 — Ayarlar görsel cilası | Tamamlandı | `b56e2d7` |
+| Faz 8.1 — Sürüm engeli düzeltmeleri | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -133,6 +134,15 @@ Faz 7.1 kullanıcı doğrulaması:
 - Failed: 0, Skipped: 0
 - Console: 0 hata, 0 uyarı
 
+Faz 8.1 kullanıcı doğrulaması:
+
+- Unity EditMode testleri: 193/193
+- Failed: 0, Skipped: 0
+- Ana menü müziği, sahne geçişinde müzik sürekliliği ve oynanış sesleri doğrulandı
+- Oynanış ana menü düğmesi doğrulandı
+- Kayıtlı ilerleme ve tercihler korundu
+- Console: 0 hata, 0 uyarı
+
 ## Oynanış
 
 Geçerli takas eşleşme üretir. Geçersiz takas geri alınır. Eşleşmeler temizlenir, taşlar düşer, boşluklar dolar ve kaskad devam eder.
@@ -167,29 +177,36 @@ Hedef türleri:
 - ReachScore
 - CollectColor
 - ActivateSpecialGem
+- ClearIce
+
+Üretimdeki 10 seviye buz hedefi kullanmaz. `ClearIce` buz geliştirme testi ve kural katmanı içindir.
 
 Bir seviyede birden fazla hedef olabilir. Sonuç, animasyonlar, özel taş zincirleri ve kaskadlar bittikten sonra verilir. Son hamlede hedefler tamamlanırsa kazanma önceliklidir. Won veya Lost durumunda girdi kilitlenir.
 
 Yıldızlar yalnızca kazanılan seviyede, skor eşiklerine göre 1, 2 veya 3 olarak hesaplanır. İlerleme yerel ve sürümlü kaydedilir. Tekrar oynanınca en iyi skor ve yıldız düşmez.
 
-### İlk 10 seviye
+### Üretim seviyeleri
 
-Bu değerler geçici dengelemedir. Hamle, hedef ve yıldız eşikleri Faz 5 ve sonraki dengeleme turlarında değişebilir.
+Üretim kataloğu 10 seviyedir. Kimlikler `1`–`10` arasındadır. Bu seviyelerde buz engeli yoktur.
 
-| Seviye | Hamle | Hedef | Geçici yıldız eşikleri |
-|---|---|---|---|
-| 1 | 30 | 500 puan | 500 / 900 / 1400 |
-| 2 | 28 | 20 kırmızı | 400 / 800 / 1200 |
-| 3 | 28 | 20 mavi + 15 yeşil | 500 / 900 / 1400 |
-| 4 | 26 | 1500 puan | 1500 / 2200 / 3000 |
-| 5 | 25 | 30 mor + 20 sarı | 600 / 1100 / 1700 |
-| 6 | 25 | 2500 puan | 2500 / 3400 / 4500 |
-| 7 | 24 | 3 Magic Rocket aktivasyonu | 700 / 1200 / 1800 |
-| 8 | 24 | 3 Arcane Bomb aktivasyonu | 800 / 1400 / 2100 |
-| 9 | 22 | 2 Royal Orb aktivasyonu | 900 / 1500 / 2300 |
-| 10 | 25 | 4000 puan + 35 kırmızı | 4000 / 5200 / 6800 |
+| Seviye | Kimlik | Hamle | Hedef | Yıldız eşikleri |
+|---|---|---|---|---|
+| 1 | 1 | 30 | 500 puan | 500 / 900 / 1400 |
+| 2 | 2 | 28 | 20 kırmızı | 400 / 800 / 1200 |
+| 3 | 3 | 28 | 20 mavi + 15 yeşil | 500 / 900 / 1400 |
+| 4 | 4 | 26 | 1500 puan | 1500 / 2200 / 3000 |
+| 5 | 5 | 25 | 30 mor + 20 sarı | 600 / 1100 / 1700 |
+| 6 | 6 | 25 | 2500 puan | 2500 / 3400 / 4500 |
+| 7 | 7 | 24 | 3 Magic Rocket aktivasyonu | 700 / 1200 / 1800 |
+| 8 | 8 | 24 | 3 Arcane Bomb aktivasyonu | 800 / 1400 / 2100 |
+| 9 | 9 | 22 | 2 Royal Orb aktivasyonu | 900 / 1500 / 2300 |
+| 10 | 10 | 25 | 4000 puan + 35 kırmızı | 4000 / 5200 / 6800 |
 
-Tüm seviyeler mevcut 6 taş rengiyle uyumludur. Seviye 5 mor ve sarı kullanır; bu renkler palette vardır.
+Tüm üretim seviyeleri mevcut 6 taş rengiyle uyumludur. Seviye 5 mor ve sarı kullanır; bu renkler palette vardır.
+
+### Geliştirme seviyesi 9001
+
+`FrozenTileTestLibrary` kimliği `9001` olan buz test seviyesini üretir. Bu seviye `LevelCatalog` içinde yoktur, ana menüde ve krallık haritasında görünmez, Continue/Play yolundan başlamaz. Editörde **Gemora > Phase 5.2A.1 > Start Frozen Tile Test** ile açılır. Geliştirme oturumu `Gemora.Progress` kaydını yazmaz.
 
 ## Skor ve hamle
 
@@ -243,7 +260,7 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 15. **Gemora > Phase 7 > Setup Settings Panel**
 16. `Assets/Scenes/MainMenu.unity` sahnesini açıp Play Mode’a girin.
 
-Oyun içi HUD Türkçedir. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
+Oyun içi HUD Türkçe ve İngilizce destekler. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
 
 Phase 4 setup tamamlandı. `Assets/ScriptableObjects/Levels` altında `Level_01`–`Level_10` ve `LevelCatalog.asset` vardır. `Gameplay` sahnesindeki `GameManager` bu kataloga bağlıdır.
 
@@ -269,7 +286,11 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. Faz 5.4 sonrası kullanıcı tarafından doğrulanan sonuç: 130/130. Faz 5.5 sonrası kullanıcı tarafından doğrulanan sonuç: 141/141. Faz 5.6 sonrası kullanıcı tarafından doğrulanan sonuç: 149/149. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
+Son kullanıcı tarafından doğrulanan EditMode sonucu Faz 8.1 kapanışında **193/193** idi. Failed: 0, Skipped: 0.
+
+EditMode testleri `GamePrefs` bellek deposunu kullanır. `Gemora.Progress`, `Gemora.Language` ve `Gemora.Audio.*` üretim PlayerPrefs anahtarları test sırasında yazılmaz. Üretim çalışma zamanı aynı anahtarlarla PlayerPrefs kullanmaya devam eder.
+
+`Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` üretim kaydını değiştirmez.
 
 ## Faz 5.1 gem görselleri
 
@@ -310,11 +331,11 @@ Kalan dayanıklılık sprite eşlemesi: 3 → `ice_layer_3`, 2 → `ice_layer_2`
 
 Arka plan 1024x1536 pikseldir. `BackgroundRenderer` görüntüyü orthographic kameranın tüm görüş alanına cover ölçeklemesiyle yerleştirir; en-boy oranı korunur, gerekirse merkezden kırpılır. Sorting order `-100` değerindedir. Nesnede collider yoktur. 9:16, 9:19.5 ve 9:20 dikey oranlar desteklenir.
 
-## Faz 5.4 Türkçe oynanış HUD
+## Faz 5.4 oynanış HUD ve dil
 
-HUD `Canvas` + TextMeshPro kullanır. Referans çözünürlük 1080x1920’dir. Üst panel Gemora, bölüm, kalan hamle, skor, en yüksek skor ve yıldız eşiğini gösterir. Alt panel hedefleri mevcut taş, buz ve özel taş sprite’ları ile gösterir. Tamamlanan hedef onay işareti alır. Can ve ayar için yer ayrılmıştır; sahte can veya çalışmayan ayar düğmesi yoktur. Kazanma ve kaybetme ekranları Faz 5.5 sonuç panellerini kullanır.
+HUD `Canvas` + TextMeshPro kullanır. Referans çözünürlük 1080x1920’dir. Üst panel Gemora, bölüm, kalan hamle, skor, en yüksek skor ve yıldız eşiğini gösterir. Alt panel hedefleri mevcut taş, buz ve özel taş sprite’ları ile gösterir. Tamamlanan hedef onay işareti alır. Can ve ayar için yer ayrılmıştır; sahte can veya çalışmayan ayar düğmesi yoktur. Kazanma ve kaybetme ekranları Faz 5.5 sonuç panellerini kullanır. Oynanıştaki ana menü düğmesi `home_button_ui.png` sprite’ını `GameplayHud` üzerinde serileştirilmiş olarak kullanır.
 
-Seviye asset adları ve kimlikleri değişmez. Görünen adlar `GameLocalization` üzerinden Türkçeleştirilir.
+Seviye asset adları ve kimlikleri değişmez. Arayüz `GameLocalization` üzerinden Türkçe ve İngilizce destekler. Varsayılan dil Türkçedir. Seçim `Gemora.Language` anahtarında saklanır.
 
 ## Faz 5.2 tahta görselleri
 
@@ -349,7 +370,7 @@ Kaskad geri bildirimi Türkçe etiketler kullanır: 2. dalga **Harika!**, 3. dal
 
 ## Faz 5.7 ses ve müzik
 
-Tüm sesler özgündür. Harici örnek, kayıt veya telifli melodi kullanılmamıştır. Üretim betiği `Tools/generate_audio.py` osilatör, zarf ve filtrelenmiş gürültü ile WAV üretir. Yeniden üretmek için:
+Ses dosyaları `Tools/generate_audio.py` betiğiyle üretilir. Betik başlığı osilatör, zarf ve filtrelenmiş gürültü kullanıldığını, harici örnek, kayıt veya telifli melodi kullanılmadığını yazar. WAV dosyaları `Assets/Audio` altındadır. `AudioLibrary.asset` klipleri referanslar. `MainMenu`, `LevelMap` ve `Gameplay` sahnelerindeki `GemoraAudioManager` bu kütüphaneye bağlıdır. Kalıcı `AudioManager` sahne geçişinde kütüphaneyi korur. Çalışma zamanı klipleri `AssetDatabase` ile yüklemez. Yeniden üretmek için:
 
 ```bash
 python3 Tools/generate_audio.py
@@ -428,17 +449,52 @@ Ayarlar paneli `Assets/Art/UI/Settings/settings_panel.png` özgün görselini ku
 
 Kurulum menüsü yine **Gemora > Phase 7 > Setup Settings Panel** olur. Kurulum ayar görsellerini içe aktarır ve paneli yeni yerleşimle yeniden kurar.
 
-## Faz 5 kalan görsel tasarım gereksinimleri
+## Faz 8.1 sürüm engeli düzeltmeleri
 
-- İsteğe bağlı özel HUD çerçeve artwork’ü
+- `AudioLibrary` üç üretim sahnesine bağlandı.
+- Kalıcı ses yöneticisi kütüphanesi olmayan kopyadan kütüphaneyi devralır.
+- Oynanış ana menü düğmesi sprite’ı sahneye serileştirildi.
+- EditMode testleri bellek deposu kullanır.
+- Kullanılmayan Unity 2D şablon varlıkları kaldırıldı: `Assets/TutorialInfo`, `Assets/Readme.asset`, `Assets/Settings/Lit2DSceneTemplate.scenetemplate`, `Assets/Settings/Scenes/URP2DSceneTemplate.unity`.
+- Paketler ve `ProjectSettings` değiştirilmedi.
+
+## Görsel ve ses kaynağı
+
+Depodaki oynanış, menü, sonuç ve ayar PNG’leri `Assets/Art` altındadır. Özgün dosyalar korunur. Şeffaf UI kopyaları `_ui` veya `_transparent` sonekiyle ayrı dosyalardır. Bu görsellerin üretim yöntemi ve üçüncü taraf lisansları depoda ayrıca belgelenmemiştir. Bu README bir sahiplik veya lisans iddiası eklemez.
+
+Ses üretimi `Tools/generate_audio.py` ile yapılır. Betik kendi başlığında prosedürel sentez kullandığını yazar.
+
+## Üçüncü taraf bildirimleri
+
+- **Liberation Sans.** `Assets/TextMesh Pro/Fonts/LiberationSans.ttf` ve türevi TMP varlıkları. Lisans metni `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` dosyasındadır. Dosya, yazı tipinin SIL Open Font License 1.1 ile dağıtıldığını ve Google Corporation ile Red Hat, Inc. telif bildirimlerini içerir. OFL, yazılımla birlikte dağıtımda telif bildirimi ve lisans metninin bulunmasını ister.
+- **TextMesh Pro / Unity paketleri.** `Packages/manifest.json` içindeki Unity paketleri Unity’nin kendi lisans koşullarına tabidir. Bu README o paket lisanslarını yeniden yazmaz.
+- Proje için ayrı bir `LICENSE` dosyası yoktur.
+
+## Mobil doku denetimi
+
+İçe aktarma ayarları bu fazda değiştirilmedi. Android ve iOS geçersiz kılmalarında `textureCompression: 0` duruyor. Tahmini bellek, içe aktarılan boyutta sıkıştırmasız RGBA32 içindir.
+
+En büyük dokular yaklaşık 6 MiB:
+
+- `gemora_logo.png` / `gemora_logo_ui.png` 1774x887
+- `level_map_background.png` ve `main_menu_background.png` 941x1672
+- `level_node*.png`, sonuç panelleri, ayar panelleri, buz katmanları, tahta karoları yaklaşık 6 MiB
+- `menu_button.png` / `menu_button_ui.png` 2172x724, max 2048 sonrası yaklaşık 5.34 MiB
+- taş ve özel taşlar max 512 ile yaklaşık 0.67–1.00 MiB
+
+38 PNG’nin tamamı aynı anda yüklenirse kaba toplam yaklaşık 176.25 MiB olur. Özgün + UI kopyası çiftleri bu toplamı yükseltir; sahneler UI kopyalarını kullanır.
+
+Öneri, henüz uygulanmadı: Android için UI ve arka planlarda ASTC 6x6 veya 4x4, taşlarda ASTC 4x4; iOS için ASTC. Görsel kalite cihaz üzerinde doğrulanmadan sıkıştırma açılmamalıdır.
 
 ## Bilinen sınırlar
 
-- Geçici OnGUI HUD kapatılmıştır; buz testi editör menüsünden başlar.
-- Faz 7 EditMode testleri: 189/189.
+- Son doğrulanmış EditMode sonucu 193/193’tür. Failed: 0, Skipped: 0.
+- Android ve iOS derleme modülleri bu makinede kurulu değildir. Mobil derleme doğrulanmadı.
+- `ProjectSettings` hâlâ şablon kimliği taşır: `DefaultCompany`, Android `com.DefaultCompany.urp_2d`, boş uygulama ikonu, boş iOS paket kimliği. Bu alanlar onay olmadan değiştirilmedi.
+- `ProjectSettings` içinde `cloudProjectId` ve `organizationId` duruyor. Unity Connect kapalıdır. Herkese açık depo öncesi bu kimliklerin temizlenmesi onay ister.
 - Ayarlar paneli ana menüden açılır. Oynanış HUD’unda ayrı bir ayarlar düğmesi yoktur.
 - Harita düğüm konumları artwork yoluna göre yerleştirildi; farklı cihaz oranlarında ek görsel kontrol gerekebilir.
 - Geliştirme buz testi editör menüsünden başlar. Üretim **Tekrar Oyna** gerçek mevcut üretim seviyesini yeniden yükler.
 - Karıştırma animasyonsuzdur.
 - Manuel deadlock senaryosu Faz 3 kapanışında ayrıca doğrulanmadı; otomatik shuffle testleri geçti.
-- İlk 10 seviyenin skor, hamle ve yıldız eşikleri geçici dengeleme değerleridir.
+- Doku sıkıştırması henüz açılmadı.

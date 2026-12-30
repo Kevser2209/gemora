@@ -35,13 +35,13 @@ public sealed class PlayerPrefsProgressStore : IProgressStore
 
     public string Load()
     {
-        return PlayerPrefs.GetString(key, string.Empty);
+        return GamePrefs.Current.GetString(key, string.Empty);
     }
 
     public void Save(string payload)
     {
-        PlayerPrefs.SetString(key, payload ?? string.Empty);
-        PlayerPrefs.Save();
+        GamePrefs.Current.SetString(key, payload ?? string.Empty);
+        GamePrefs.Current.Save();
     }
 }
 

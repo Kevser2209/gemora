@@ -13,8 +13,8 @@ public class VfxPolishTests
     [SetUp]
     public void SetUp()
     {
-        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
-        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
+        hadLanguage = GamePrefs.Current.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = GamePrefs.Current.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
     }
 
@@ -284,14 +284,14 @@ public class VfxPolishTests
     {
         if (hadLanguage)
         {
-            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+            GamePrefs.Current.SetInt(GameLocalization.LanguageKey, originalLanguage);
         }
         else
         {
-            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+            GamePrefs.Current.DeleteKey(GameLocalization.LanguageKey);
         }
 
-        PlayerPrefs.Save();
+        GamePrefs.Current.Save();
         GameLocalization.LoadSavedLanguage();
     }
 

@@ -26,6 +26,7 @@ public sealed partial class AudioManager : MonoBehaviour
     public static AudioManager Instance => instance;
     public AudioSettings Settings => settings;
     public AudioLibrary Library => library;
+    public bool HasAssignedLibrary => library != null && library.Music != null && library.AssignedSfxCount == 13;
     public int SfxPlayCount => sfxPlayCount;
     public int MusicStartCount => musicStartCount;
     public AudioSfxId LastSfxId => lastSfxId;
@@ -58,6 +59,7 @@ public sealed partial class AudioManager : MonoBehaviour
     public static AudioManager Ensure()
     {
         AudioManager keeper = ResolveKeeper();
+        AdoptLibraryFromSceneManagers(keeper);
         CullDuplicates(keeper);
         keeper.Initialize();
         instance = keeper;
@@ -73,11 +75,13 @@ public sealed partial class AudioManager : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
+            instance.AdoptLibrary(library);
             DestroyDuplicate(this);
             return;
         }
 
         instance = this;
+        AdoptLibraryFromSceneManagers(this);
         CullDuplicates(this);
         Initialize();
     }
@@ -92,9 +96,25 @@ public sealed partial class AudioManager : MonoBehaviour
 
     public void BindLibrary(AudioLibrary audioLibrary)
     {
+        if (audioLibrary == null)
+        {
+            return;
+        }
+
         library = audioLibrary;
         ResolveClips();
         ApplyMusicVolume();
+        ApplySfxVolumes();
+    }
+
+    public void AdoptLibrary(AudioLibrary audioLibrary)
+    {
+        if (library != null || audioLibrary == null)
+        {
+            return;
+        }
+
+        BindLibrary(audioLibrary);
     }
 
     public void SetMusicVolume(float volume)
@@ -298,16 +318,30 @@ public sealed partial class AudioManager : MonoBehaviour
     private void ResolveClips()
     {
         musicClip = library != null ? library.Music : null;
-        if (musicClip == null)
-        {
-            musicClip = AudioClipCatalog.LoadClip(AudioClipCatalog.MusicPath);
-        }
     }
 
     private AudioClip ResolveSfx(AudioSfxId id)
     {
-        AudioClip clip = library != null ? library.GetSfx(id) : null;
-        return clip != null ? clip : AudioClipCatalog.LoadClip(AudioClipCatalog.PathFor(id));
+        return library != null ? library.GetSfx(id) : null;
+    }
+
+    private static void AdoptLibraryFromSceneManagers(AudioManager keeper)
+    {
+        if (keeper == null || keeper.library != null)
+        {
+            return;
+        }
+
+        AudioManager[] existing = FindObjectsByType<AudioManager>(FindObjectsInactive.Include);
+        for (int i = 0; i < existing.Length; i++)
+        {
+            AudioManager candidate = existing[i];
+            if (candidate != null && candidate != keeper && candidate.library != null)
+            {
+                keeper.BindLibrary(candidate.library);
+                return;
+            }
+        }
     }
 
     private void ApplyMusicVolume()
@@ -435,6 +469,7 @@ public sealed partial class AudioManager : MonoBehaviour
             AudioManager candidate = existing[i];
             if (candidate != null && candidate != keeper)
             {
+                keeper.AdoptLibrary(candidate.library);
                 DestroyDuplicate(candidate);
             }
         }
