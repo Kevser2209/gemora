@@ -28,7 +28,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 6 — Ana menü ve krallık haritası | Tamamlandı | `1108e87` |
 | Faz 7 — Ayarlar paneli ve kalıcı tercihler | Tamamlandı | `b56e2d7` |
 | Faz 7.1 — Ayarlar görsel cilası | Tamamlandı | `b56e2d7` |
-| Faz 8.1 — Sürüm engeli düzeltmeleri | Tamamlandı | — |
+| Faz 8.1 — Sürüm engeli düzeltmeleri | Tamamlandı | `0500fc3` |
+| Faz 8.2 — Uygulama kimliği ve ikon | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -142,6 +143,44 @@ Faz 8.1 kullanıcı doğrulaması:
 - Oynanış ana menü düğmesi doğrulandı
 - Kayıtlı ilerleme ve tercihler korundu
 - Console: 0 hata, 0 uyarı
+
+Faz 8.2 kullanıcı doğrulaması:
+
+- Unity EditMode testleri: 198/198
+- Failed: 0, Skipped: 0
+- Uygulama kimliği ve 8 Standalone ikon yuvası doğrulandı
+- Özgün ikon SHA256 korundu
+- Kayıtlı ilerleme ve tercihler korundu
+- Console: 0 hata, 0 uyarı
+
+## Faz 8.2 uygulama kimliği ve ikon
+
+Onaylanan kimlik:
+
+- Product Name: `Gemora`
+- Company Name: `Kevser Unaldi`
+- Android / iOS / Standalone ID: `com.kevserunaldi.gemora`
+- Version: `1.0.0`
+- Android Version Code: `1`
+- iOS Build Number: `1`
+- Orientation: Portrait
+- Minimum Android SDK: `26`
+
+Özgün ikon `Assets/Art/AppIcon/app_icon.png` değiştirilmedi. SHA256: `56ea0c1781bef64f1f286443fa37c349b622eb1493dd53f53d04977d8ca034c4`. Kaynak 1254x1254 RGB, alfa yok, köşeler siyah.
+
+Üretilen kopyalar `Assets/Art/AppIcon/Generated` altındadır:
+
+- `app_icon_ios_1024.png` — 1024x1024 opak, siyah köşeler doldurulmuş
+- `app_icon_default_1024.png` — varsayılan ikon
+- `app_icon_android_legacy_512.png` — şeffaf köşeli legacy ikon
+- `app_icon_android_adaptive_bg_432.png` — opak adaptive arka plan
+- `app_icon_android_adaptive_fg_432.png` — güvenli bölgede adaptive ön plan
+
+Kurulum menüsü: **Gemora > Phase 8.2 > Apply Identity And Icons**
+
+Varsayılan ikon yuvası ve Unity’nin bildirdiği tüm Standalone yuvaları `app_icon_default_1024.png` kopyasına bağlanır. Standalone için yuva sayısı ve boyutlar `PlayerSettings.GetIconSizes` ile okunur. Android ve iOS derleme modülleri kurulu değildir. `m_BuildTargetPlatformIcons` boş bırakıldı. Platform ikon yuvalarının Unity tarafından doldurulması modül kurulumundan sonra doğrulanmalıdır. Mobil derleme yapılmadı.
+
+Şirket adı değişince Editor PlayerPrefs yolu `unity.DefaultCompany.Gemora` yerine `unity.Kevser Unaldi.Gemora` olur. Mevcut kayıt silinmedi. Eski plist korundu ve yeni yola kopyalandı.
 
 ## Oynanış
 
@@ -286,7 +325,7 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Son kullanıcı tarafından doğrulanan EditMode sonucu Faz 8.1 kapanışında **193/193** idi. Failed: 0, Skipped: 0.
+Son kullanıcı tarafından doğrulanan EditMode sonucu Faz 8.2 kapanışında **198/198** idi. Failed: 0, Skipped: 0.
 
 EditMode testleri `GamePrefs` bellek deposunu kullanır. `Gemora.Progress`, `Gemora.Language` ve `Gemora.Audio.*` üretim PlayerPrefs anahtarları test sırasında yazılmaz. Üretim çalışma zamanı aynı anahtarlarla PlayerPrefs kullanmaya devam eder.
 
@@ -488,9 +527,9 @@ En büyük dokular yaklaşık 6 MiB:
 
 ## Bilinen sınırlar
 
-- Son doğrulanmış EditMode sonucu 193/193’tür. Failed: 0, Skipped: 0.
+- Son doğrulanmış EditMode sonucu 198/198’dir. Failed: 0, Skipped: 0.
 - Android ve iOS derleme modülleri bu makinede kurulu değildir. Mobil derleme doğrulanmadı.
-- `ProjectSettings` hâlâ şablon kimliği taşır: `DefaultCompany`, Android `com.DefaultCompany.urp_2d`, boş uygulama ikonu, boş iOS paket kimliği. Bu alanlar onay olmadan değiştirilmedi.
+- Varsayılan ve 8 Standalone ikon yuvası bağlandı. Android/iOS platform ikon yuvaları ilgili Build Support olmadan tamamlanmış sayılmaz.
 - `ProjectSettings` içinde `cloudProjectId` ve `organizationId` duruyor. Unity Connect kapalıdır. Herkese açık depo öncesi bu kimliklerin temizlenmesi onay ister.
 - Ayarlar paneli ana menüden açılır. Oynanış HUD’unda ayrı bir ayarlar düğmesi yoktur.
 - Harita düğüm konumları artwork yoluna göre yerleştirildi; farklı cihaz oranlarında ek görsel kontrol gerekebilir.
