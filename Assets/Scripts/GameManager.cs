@@ -68,6 +68,20 @@ public class GameManager : MonoBehaviour
         boardManager.MovesChanged += HandleMovesChanged;
         boardManager.MatchesCleared += HandleMatchesCleared;
         boardManager.BoardSettled += HandleBoardSettled;
+        BindAudio();
+    }
+
+    private void BindAudio()
+    {
+        AudioManager audio = AudioManager.Ensure();
+        AudioDirector director = audio.GetComponent<AudioDirector>();
+        if (director == null)
+        {
+            director = audio.gameObject.AddComponent<AudioDirector>();
+        }
+
+        director.Bind(this);
+        audio.PlayMusic();
     }
 
     private void Start()
@@ -84,6 +98,13 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
+        AudioManager audio = AudioManager.Instance;
+        if (audio != null)
+        {
+            AudioDirector director = audio.GetComponent<AudioDirector>();
+            director?.Unbind();
+        }
+
         if (boardManager == null)
         {
             return;

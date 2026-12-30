@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a0ba7026e74708a5545701d0216965, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Gemora.Runtime::AudioLibrary
+  music: {fileID: 8300000, guid: 1401eebd873e46bf9112b98fbdb49c61, type: 3}
+  gemSelect: {fileID: 8300000, guid: c1d63e41cd9a4567b4e2e7e1f37911cd, type: 3}
+  gemSwap: {fileID: 8300000, guid: e7cdf68563f54ef7be667e84f4aa8a76, type: 3}
+  invalidSwap: {fileID: 8300000, guid: 78b73cc0e00d473eacf3de9de339c944, type: 3}
+  gemMatch: {fileID: 8300000, guid: eca20a40fc144c21a834332ac72ea111, type: 3}
+  magicRocket: {fileID: 8300000, guid: a1544dc53f4a48289fb400bbc5bb7e03, type: 3}
+  arcaneBomb: {fileID: 8300000, guid: 437e65c949b64e1eb44c06aef5145a48, type: 3}
+  royalOrb: {fileID: 8300000, guid: dc29a1810c7b49f8a4048e22722e72db, type: 3}
+  specialCombo: {fileID: 8300000, guid: e7ca3de45f0647f7800a80f684394d51, type: 3}
+  cascade: {fileID: 8300000, guid: 907e50c33f724579a36d1b4d09367ea1, type: 3}
+  frozenTile: {fileID: 8300000, guid: 5cf9069e914f4e919b456e9226e076ae, type: 3}
+  victory: {fileID: 8300000, guid: bca58a3ef7fd449a88d76d58bf802ce2, type: 3}
+  defeat: {fileID: 8300000, guid: 7d99c81bf4c44dd4af0a22f6e2b0b99b, type: 3}
+  uiClick: {fileID: 8300000, guid: 665a88b023f842219c91b7ec94528307, type: 3}

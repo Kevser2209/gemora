@@ -23,7 +23,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.3 — Enchanted Kingdom arka plan | Tamamlandı | `413af1b` |
 | Faz 5.4 — Türkçe oynanış HUD | Tamamlandı | `414a2ba` |
 | Faz 5.5 — Sonuç ekranları | Tamamlandı | `6c7e01a` |
-| Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | — |
+| Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | `a710d28` |
+| Faz 5.7 — Ses ve müzik | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -100,6 +101,13 @@ Faz 5.6 kullanıcı doğrulaması:
 - Phase 5.6 setup başarıyla tamamlandı
 - VFX, animasyon ve oynanış geri bildirimi doğrulandı
 - Unity EditMode testleri: 149/149
+- Failed: 0, Skipped: 0
+
+Faz 5.7 kullanıcı doğrulaması:
+
+- Arka plan müziği ve ses efektleri onaylandı
+- Metalik çınlama giderildi
+- Unity EditMode testleri: 158/158
 - Failed: 0, Skipped: 0
 
 ## Oynanış
@@ -312,6 +320,39 @@ Mevcut `VisualEffectsController`, `PooledParticleEffect`, `ObjectPool` ve buz sh
 - Frozen Tile buz vuruş ve kırılma efektleri aynı kalır
 
 Kaskad geri bildirimi Türkçe etiketler kullanır: 2. dalga **Harika!**, 3. dalga **Muhteşem!**, 4+ dalga **İnanılmaz!** Zaferde altın konfeti ve kazanılan yıldızlarda kıvılcım oynar. Yenilgi geçişi kısa ve düşük yoğunlukludur. Efekt nesneleri collider taşımaz, havuzdan yeniden kullanılır ve Restart veya bölüm geçişinde temizlenir. Oynanış girdisi efektlerin bitmesini beklemez.
+
+## Faz 5.7 ses ve müzik
+
+Tüm sesler özgündür. Harici örnek, kayıt veya telifli melodi kullanılmamıştır. Üretim betiği `Tools/generate_audio.py` osilatör, zarf ve filtrelenmiş gürültü ile WAV üretir. Yeniden üretmek için:
+
+```bash
+python3 Tools/generate_audio.py
+```
+
+Müzik ve efekt kanalları ayrıdır. `AudioManager` tek örnektir, `AudioSource` havuzunu yeniden kullanır ve sahne geçişinde yaşar. Varsayılan müzik seviyesi `0.42`, efekt seviyesi `0.72` değerindedir. Ses tercihleri `Gemora.Audio.*` PlayerPrefs anahtarlarında saklanır; `Gemora.Progress` kaydı değişmez. HUD yeniden tasarlanmamıştır. Ayar API’leri `SetMusicVolume`, `SetSfxVolume`, `SetMusicMuted` ve `SetSfxMuted` metodlarıdır.
+
+Kurulum menüsü: **Gemora > Phase 5.7 > Setup Audio**
+
+### Üretilen varlıklar
+
+| Dosya | Kaynak | SHA256 |
+|---|---|---|
+| `Assets/Audio/Music/enchanted_kingdom_loop.wav` | Özgün prosedürel döngü | `642d6d65fa44ab0b7b1f365cc8d6573e735df9b1d3de09896c22095ed8a68346` |
+| `Assets/Audio/SFX/gem_select.wav` | Özgün prosedürel SFX | `b42cabb568b6e31bfe8fb15919fd7c7bf67f31a6d974e655881b5a841ef4c895` |
+| `Assets/Audio/SFX/gem_swap.wav` | Özgün prosedürel SFX | `1d4b99fd435c29e130465545fd8b2db54a2e6ad36781655c45f3d419c8f3270a` |
+| `Assets/Audio/SFX/invalid_swap.wav` | Özgün prosedürel SFX | `cec0c8ade9bd3c2b40c886f058c6ec9ba62fb485b619ff8d939cf1561a2cbb39` |
+| `Assets/Audio/SFX/gem_match.wav` | Özgün prosedürel SFX | `3b534873d82b1525e23adbd8cf8d37ffb0113d0e9bda5e37263fe746261532d0` |
+| `Assets/Audio/SFX/magic_rocket.wav` | Özgün prosedürel SFX | `544212a76c6023aa27f1d3a49be6a914db46d60b3f69a13c0219d172fe80b95e` |
+| `Assets/Audio/SFX/arcane_bomb.wav` | Özgün prosedürel SFX | `b12f6c818e18196cc2f2cffb071c5a0ec2b2174793fefd892f286409fcc0a8fc` |
+| `Assets/Audio/SFX/royal_orb.wav` | Özgün prosedürel SFX | `23fcc910e2abe5b2758b40e828d249d8b7954b156f33d1ed11be10fa4c061f12` |
+| `Assets/Audio/SFX/special_combo.wav` | Özgün prosedürel SFX | `d4e8ac00f144895acd5c687036bffa73fdb7c66af28250049d54fd592ad4ca55` |
+| `Assets/Audio/SFX/cascade.wav` | Özgün prosedürel SFX | `e9ec7b12161aca9971cb7163456975d5eb0aa9df49132d454e32ca879e172343` |
+| `Assets/Audio/SFX/frozen_tile.wav` | Özgün prosedürel SFX | `5364bb203698b8043093907757d35bdc4049d170f0161fbcdcdb052bd1f36ea3` |
+| `Assets/Audio/SFX/victory.wav` | Özgün prosedürel SFX | `e621528854e2811a6ebd1861fb4e45aaee020ac68648f6223a04b07ddca3326d` |
+| `Assets/Audio/SFX/defeat.wav` | Özgün prosedürel SFX | `dc6ee01cb2f396b2f4c12b021a955063498d4067ab03d00f4fca8229065114c2` |
+| `Assets/Audio/SFX/ui_click.wav` | Özgün prosedürel SFX | `9dea96f85b0421570fb4c71f760a06d4177863af6bb670c6ddbe9d58c90bc698` |
+
+Müzik 32 saniyelik stereo döngüdür; uçlar çapraz geçişle birleştirilir. Efektler mono ve kısadır. Mobil içe aktarma: efektler Decompress On Load + ADPCM, müzik Compressed In Memory + Vorbis.
 
 ## Faz 5 kalan görsel tasarım gereksinimleri
 

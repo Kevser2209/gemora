@@ -969,6 +969,7 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
+        AudioManager.Instance?.PlaySfx(AudioSfxId.UiClick);
         gameManager?.RestartLevel();
         Refresh();
     }
@@ -986,6 +987,7 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
+        AudioManager.Instance?.PlaySfx(AudioSfxId.UiClick);
         gameManager?.TryStartNextLevel();
         Refresh();
     }
@@ -1009,6 +1011,7 @@ public sealed class GameplayHud : MonoBehaviour
             return;
         }
 
+        AudioManager.Instance?.PlaySfx(AudioSfxId.UiClick);
         gameManager?.RestoreNormalGameplay();
         Refresh();
     }

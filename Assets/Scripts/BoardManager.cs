@@ -54,6 +54,11 @@ public class BoardManager : MonoBehaviour
     public event Action ResolutionCompleted;
     public event Action<int, int> IceDamaged;
     public event Action<int> IceDestroyed;
+    public event Action GemSelected;
+    public event Action SwapStarted;
+    public event Action InvalidSwap;
+    public event Action SpecialCombinationActivated;
+    public event Action LevelStarted;
 
     private Gem[,] gems;
     private Gem.GemType?[,] typeGrid;
@@ -192,6 +197,7 @@ public class BoardManager : MonoBehaviour
         }
 
         RebuildBoard();
+        LevelStarted?.Invoke();
     }
 
     public void SelectGem(Gem gem)
@@ -207,6 +213,7 @@ public class BoardManager : MonoBehaviour
         {
             selectedGem = gem;
             selectedGem.SetSelected(true);
+            GemSelected?.Invoke();
             return;
         }
 
@@ -227,6 +234,7 @@ public class BoardManager : MonoBehaviour
         selectedGem.SetSelected(false);
         selectedGem = gem;
         selectedGem.SetSelected(true);
+        GemSelected?.Invoke();
     }
 
     public void TrySwipeSwap(Gem gem, Vector2Int direction)
@@ -450,6 +458,7 @@ public class BoardManager : MonoBehaviour
 
         isBusy = true;
         bool successfulAction = false;
+        SwapStarted?.Invoke();
 
         try
         {
@@ -473,6 +482,7 @@ public class BoardManager : MonoBehaviour
                 SyncModelFromGems();
                 first.PlayInvalidFeedback();
                 second.PlayInvalidFeedback();
+                InvalidSwap?.Invoke();
             }
             else
             {
@@ -482,12 +492,16 @@ public class BoardManager : MonoBehaviour
                 int cascadeStart = 1;
                 if (specialSwap)
                 {
-                    if (combinationSwap && visualEffects != null)
+                    if (combinationSwap)
                     {
-                        visualEffects.PlayCombination(
-                            GetCellWorldPosition(secondX, secondY),
-                            firstSpecial,
-                            secondSpecial);
+                        SpecialCombinationActivated?.Invoke();
+                        if (visualEffects != null)
+                        {
+                            visualEffects.PlayCombination(
+                                GetCellWorldPosition(secondX, secondY),
+                                firstSpecial,
+                                secondSpecial);
+                        }
                     }
 
                     yield return ResolveSpecialSwap(firstX, firstY, secondX, secondY);
