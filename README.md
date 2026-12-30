@@ -22,7 +22,8 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.2A.2 — Frozen Tile görselleri | Tamamlandı | `d6736ba` |
 | Faz 5.3 — Enchanted Kingdom arka plan | Tamamlandı | `413af1b` |
 | Faz 5.4 — Türkçe oynanış HUD | Tamamlandı | `414a2ba` |
-| Faz 5.5 — Sonuç ekranları | Tamamlandı | — |
+| Faz 5.5 — Sonuç ekranları | Tamamlandı | `6c7e01a` |
+| Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -92,6 +93,13 @@ Faz 5.5 kullanıcı doğrulaması:
 - Hedef ilerlemesi doğru değerleri gösterdi
 - Sonraki bölüm geçişi ve manuel oynanış çalıştı
 - Unity EditMode testleri: 141/141
+- Failed: 0, Skipped: 0
+
+Faz 5.6 kullanıcı doğrulaması:
+
+- Phase 5.6 setup başarıyla tamamlandı
+- VFX, animasyon ve oynanış geri bildirimi doğrulandı
+- Unity EditMode testleri: 149/149
 - Failed: 0, Skipped: 0
 
 ## Oynanış
@@ -198,7 +206,8 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 9. **Gemora > Phase 5.3 > Setup Background**
 10. **Gemora > Phase 5.4 > Setup Gameplay HUD**
 11. **Gemora > Phase 5.5 > Setup Result Screens**
-12. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
+12. **Gemora > Phase 5.6 > Setup Visual Effects**
+13. `Assets/Scenes/Gameplay.unity` sahnesinde Play Mode’a girin.
 
 Oyun içi HUD Türkçedir. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
 
@@ -218,13 +227,15 @@ Phase 5.4 setup, Screen Space Overlay Canvas, güvenli alan, `GameplayHud` ve Ev
 
 Phase 5.5 setup, sonuç paneli PNG’lerini UI sprite olarak içe aktarır, zafer ve yenilgi ekranlarını `GameplayHud` üzerine bağlar ve sahneyi kaydeder. Setup Play Mode sırasında çalışmaz. Aynı menü tekrar çalışınca kopya sonuç paneli oluşmaz. Orijinal `victory_panel.png` ve `defeat_panel.png` dosyaları değiştirilmez.
 
+Phase 5.6 setup, `Gameplay` sahnesindeki `VisualEffectsController` referanslarını, buz shard sprite’ını ve isteğe bağlı `GemoraVfxOverlay` nesnesini bağlar. Setup Play Mode sırasında çalışmaz. Aynı menü tekrar çalışınca kopya efekt denetleyicisi oluşmaz. Kamera boyutu ve tahta konumu değişmez.
+
 ## Testler
 
 Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. Faz 5.4 sonrası kullanıcı tarafından doğrulanan sonuç: 130/130. Faz 5.5 sonrası kullanıcı tarafından doğrulanan sonuç: 141/141. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
+Faz 4 kapanışında doğrulanan sonuç: 67/67. Faz 5.1 sonrası doğrulanan sonuç: 73/73. Faz 5.2 sonrası doğrulanan sonuç: 81/81. Faz 5.2A.1 sonrası kullanıcı tarafından doğrulanan sonuç: 105/105. Faz 5.2A.2 sonrası kullanıcı tarafından doğrulanan sonuç: 109/109. Faz 5.3 sonrası kullanıcı tarafından doğrulanan sonuç: 115/115. Faz 5.4 sonrası kullanıcı tarafından doğrulanan sonuç: 130/130. Faz 5.5 sonrası kullanıcı tarafından doğrulanan sonuç: 141/141. Faz 5.6 sonrası kullanıcı tarafından doğrulanan sonuç: 149/149. `Library_UniformScaleFitsContentAndPreservesAspect` sprite tuval oranı ile görünür içerik oranını ayırarak geçer. `DevelopmentTestMode_DoesNotAlterProductionSave` mevcut üretim kaydından bağımsız çalışır ve test sonunda PlayerPrefs yedeğini geri yükler.
 
 ## Faz 5.1 gem görselleri
 
@@ -287,6 +298,20 @@ Görünür boyut, PNG tuvali yerine alfa içerik sınırına göre hesaplanır. 
 - `Assets/Art/UI/Results/defeat_panel_transparent.png`
 
 Zafer ekranı `victory_panel.png` kullanır; kazanılan yıldızları, skoru ve en yüksek skoru gösterir. Yenilgi ekranı şeffaf UI kopyasını kullanır; gerçek hedef ilerlemesini gösterir. Metinler artwork üzerindeki şerit, ayırıcı ve iç çerçeveye göre normalize yerleşir. **Sonraki Bölüm** birincil altın düğmedir. Orijinal yenilgi PNG’si RGB ve dama zeminlidir; şeffaf kopya yalnızca UI için üretilmiştir. Sonuç açıkken tahta girdisi kilitlenir. Son seviyede **Sonraki Bölüm** gizlenir. Sahte can, ödül veya satın alma yoktur.
+
+## Faz 5.6 VFX ve animasyon cilası
+
+Mevcut `VisualEffectsController`, `PooledParticleEffect`, `ObjectPool` ve buz shard efektleri korunur. Normal taş yok oluşları taş rengine göre parçacık üretir. Seçili taş hafif bir parıltı alır. Takas yumuşak kalır; düşüş hızlanır ve inişte kısa bir sekme oynar. Geçersiz takas taşları yerinde sallar, hamle düşürmez.
+
+Özel taş efektleri:
+
+- Magic Rocket: yönlü ışık izi
+- Arcane Bomb: mor patlama ve şok dalgası
+- Royal Orb: renkli enerji ışınları
+- Özel taş kombinasyonları birleşik patlama kullanır
+- Frozen Tile buz vuruş ve kırılma efektleri aynı kalır
+
+Kaskad geri bildirimi Türkçe etiketler kullanır: 2. dalga **Harika!**, 3. dalga **Muhteşem!**, 4+ dalga **İnanılmaz!** Zaferde altın konfeti ve kazanılan yıldızlarda kıvılcım oynar. Yenilgi geçişi kısa ve düşük yoğunlukludur. Efekt nesneleri collider taşımaz, havuzdan yeniden kullanılır ve Restart veya bölüm geçişinde temizlenir. Oynanış girdisi efektlerin bitmesini beklemez.
 
 ## Faz 5 kalan görsel tasarım gereksinimleri
 

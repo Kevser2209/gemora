@@ -46,7 +46,10 @@ public static partial class GameLocalization
         { LocKeys.ColorOrange, "Turuncu" },
         { LocKeys.SpecialRocket, "Roket" },
         { LocKeys.SpecialBomb, "Bomba" },
-        { LocKeys.SpecialOrb, "Küre" }
+        { LocKeys.SpecialOrb, "Küre" },
+        { LocKeys.FeedbackGreat, "Harika!" },
+        { LocKeys.FeedbackAmazing, "Muhteşem!" },
+        { LocKeys.FeedbackIncredible, "İnanılmaz!" }
     };
 
     [NoAutoStaticsCleanup]
@@ -83,7 +86,10 @@ public static partial class GameLocalization
         { LocKeys.ColorOrange, "Orange" },
         { LocKeys.SpecialRocket, "Rocket" },
         { LocKeys.SpecialBomb, "Bomb" },
-        { LocKeys.SpecialOrb, "Orb" }
+        { LocKeys.SpecialOrb, "Orb" },
+        { LocKeys.FeedbackGreat, "Great!" },
+        { LocKeys.FeedbackAmazing, "Amazing!" },
+        { LocKeys.FeedbackIncredible, "Incredible!" }
     };
 
     public static void SetLanguage(GameLanguage language)

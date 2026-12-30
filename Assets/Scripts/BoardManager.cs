@@ -284,6 +284,7 @@ public class BoardManager : MonoBehaviour
 
         boardInput.Bind(this, Camera.main);
         visualEffects.Initialize(gemPopEffectPrefab);
+        visualEffects.BindBoardMetrics(width, height, cellSize);
         if (obstacleVisualRenderer != null && obstacleVisualRenderer.Library != null)
         {
             visualEffects.BindIceShardSprite(obstacleVisualRenderer.Library.IceShard);
@@ -309,6 +310,8 @@ public class BoardManager : MonoBehaviour
         }
 
         boardReady = false;
+        visualEffects?.ClearActiveEffects();
+        visualEffects?.BindBoardMetrics(width, height, cellSize);
         EnsureBoardObjects();
         RecycleActiveGems();
 
@@ -459,12 +462,17 @@ public class BoardManager : MonoBehaviour
             SyncModelFromGems();
 
             bool specialSwap = SpecialEffectResolver.IsSpecialSwap(first.Special, second.Special);
+            bool combinationSwap = first.IsSpecial && second.IsSpecial;
+            SpecialGemType firstSpecial = first.Special;
+            SpecialGemType secondSpecial = second.Special;
             RefreshMatchData();
 
             if (!specialSwap && MatchDetector.CountMatchedCells(matchMask) == 0)
             {
                 yield return SwapGems(first, second);
                 SyncModelFromGems();
+                first.PlayInvalidFeedback();
+                second.PlayInvalidFeedback();
             }
             else
             {
@@ -474,6 +482,14 @@ public class BoardManager : MonoBehaviour
                 int cascadeStart = 1;
                 if (specialSwap)
                 {
+                    if (combinationSwap && visualEffects != null)
+                    {
+                        visualEffects.PlayCombination(
+                            GetCellWorldPosition(secondX, secondY),
+                            firstSpecial,
+                            secondSpecial);
+                    }
+
                     yield return ResolveSpecialSwap(firstX, firstY, secondX, secondY);
                     cascadeStart = 2;
                 }
@@ -563,6 +579,10 @@ public class BoardManager : MonoBehaviour
                 specialCreations);
 
             yield return DestroyMatchesAndCreateSpecials(cascadeIndex);
+            if (visualEffects != null)
+            {
+                visualEffects.PlayCascadeFeedback(GetBoardCenter(), cascadeIndex);
+            }
             yield return new WaitForSeconds(postClearDelay);
             yield return ApplyGravity();
             yield return RefillBoard();
@@ -646,6 +666,11 @@ public class BoardManager : MonoBehaviour
                     specialGem.transform.position,
                     activation.Special,
                     GemPalette.GetColor(specialGem.Type));
+                if (activation.Special == SpecialGemType.RoyalOrb)
+                {
+                    CollectOrbBeamTargets(specialGem.transform.position);
+                    visualEffects.PlayRoyalOrbBeams(specialGem.transform.position, visualEffects.BeamTargetBuffer);
+                }
             }
         }
 
@@ -758,7 +783,7 @@ public class BoardManager : MonoBehaviour
                     gem.SetPosition(x, emptyY);
 
                     Vector3 targetPosition = GetCellWorldPosition(x, emptyY, gem.transform.position.z);
-                    routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, fallDuration)));
+                    routineBuffer.Add(StartCoroutine(gem.FallTo(targetPosition, fallDuration)));
                 }
 
                 emptyY++;
@@ -797,7 +822,7 @@ public class BoardManager : MonoBehaviour
                 Gem.GemType type = BoardGenerator.NextRandomType(random, availableColors);
                 Gem gem = SpawnGem(x, y, type, SpecialGemType.None, spawnPosition);
                 gems[x, y] = gem;
-                routineBuffer.Add(StartCoroutine(gem.MoveTo(targetPosition, refillDuration)));
+                routineBuffer.Add(StartCoroutine(gem.FallTo(targetPosition, refillDuration)));
                 spawnY++;
             }
         }
@@ -975,5 +1000,36 @@ public class BoardManager : MonoBehaviour
     private int Pack(int x, int y)
     {
         return y * width + x;
+    }
+
+    private Vector3 GetBoardCenter()
+    {
+        return new Vector3(0f, 0.15f, 0f);
+    }
+
+    private void CollectOrbBeamTargets(Vector3 origin)
+    {
+        if (visualEffects == null)
+        {
+            return;
+        }
+
+        List<Vector3> targets = visualEffects.BeamTargetBuffer;
+        targets.Clear();
+        foreach (Vector2Int cell in clearCells)
+        {
+            if (targets.Count >= VfxLayout.MaxOrbBeams)
+            {
+                break;
+            }
+
+            Vector3 position = GetCellWorldPosition(cell.x, cell.y);
+            if ((position - origin).sqrMagnitude < 0.0001f)
+            {
+                continue;
+            }
+
+            targets.Add(position);
+        }
     }
 }

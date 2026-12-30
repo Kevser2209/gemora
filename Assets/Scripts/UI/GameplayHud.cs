@@ -35,6 +35,8 @@ public sealed class GameplayHud : MonoBehaviour
 
     private GameObject resultRoot;
     private ResultScreenView resultScreen;
+    private bool resultEffectsPlayed;
+    private bool lastResultWasVictory;
 
     public int DisplayedMoves { get; private set; }
     public int DisplayedScore { get; private set; }
@@ -353,6 +355,7 @@ public sealed class GameplayHud : MonoBehaviour
         if (!show)
         {
             resultScreen?.Hide();
+            resultEffectsPlayed = false;
             return;
         }
 
@@ -360,6 +363,7 @@ public sealed class GameplayHud : MonoBehaviour
         gameManager.Board?.SetSessionInputLocked(true);
 
         bool won = gameManager.State == GameState.Won;
+        bool playEffects = !resultEffectsPlayed || lastResultWasVictory != won;
         if (won)
         {
             int stars = gameManager.Session != null ? gameManager.Session.AwardedStars : 0;
@@ -370,6 +374,38 @@ public sealed class GameplayHud : MonoBehaviour
         else
         {
             resultScreen.ShowDefeat(BuildObjectiveProgressText(), gameManager.IsDevelopmentTestMode);
+        }
+
+        if (playEffects)
+        {
+            PlayResultEffects(won);
+            resultEffectsPlayed = true;
+            lastResultWasVictory = won;
+        }
+    }
+
+    private void PlayResultEffects(bool victory)
+    {
+        VisualEffectsController effects = gameManager != null && gameManager.Board != null
+            ? gameManager.Board.GetComponent<VisualEffectsController>()
+            : null;
+        if (effects == null)
+        {
+            return;
+        }
+
+        if (victory)
+        {
+            effects.PlayVictoryCelebration();
+            int stars = resultScreen != null ? resultScreen.DisplayedStars : 0;
+            for (int i = 0; i < stars; i++)
+            {
+                effects.PlayStarSparkle(new Vector3((i - 1) * 0.45f, 1.1f, 0f));
+            }
+        }
+        else
+        {
+            effects.PlayDefeatTransition();
         }
     }
 

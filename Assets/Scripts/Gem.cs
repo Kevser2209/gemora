@@ -16,12 +16,20 @@ public class Gem : MonoBehaviour
     public const float RestScale = 0.45f;
     public const float SelectedScale = 0.52f;
     public const string VisualChildName = "Visual";
+    public const string SelectionGlowChildName = VfxLayout.SelectionGlowChildName;
 
     public GemType Type { get; private set; }
     public SpecialGemType Special { get; private set; }
     public int X { get; private set; }
     public int Y { get; private set; }
     public bool IsSelected => isSelected;
+    public bool HasSelectionGlow
+    {
+        get
+        {
+            return selectionGlow != null && selectionGlow.enabled && selectionGlow.gameObject.activeSelf;
+        }
+    }
     public bool IsSpecial => SpecialGemRules.IsSpecial(Special);
     public Color DisplayColor => spriteRenderer != null ? spriteRenderer.color : GemPalette.GetColor(Type);
     public Sprite DisplaySprite => spriteRenderer != null ? spriteRenderer.sprite : null;
@@ -43,12 +51,15 @@ public class Gem : MonoBehaviour
     [SerializeField] private GemVisualLibrary visualLibrary;
 
     private SpriteRenderer spriteRenderer;
+    private SpriteRenderer selectionGlow;
     private Collider2D gemCollider;
     private Transform visualTransform;
     private Sprite fallbackSprite;
     private bool isSelected;
     private bool hintActive;
     private int animationVersion;
+    private Coroutine landingRoutine;
+    private Coroutine invalidRoutine;
 
     private void Awake()
     {
@@ -71,6 +82,7 @@ public class Gem : MonoBehaviour
         Special = special;
         isSelected = false;
         hintActive = false;
+        ResetMotionVisuals();
 
         transform.localRotation = Quaternion.identity;
 
@@ -80,6 +92,7 @@ public class Gem : MonoBehaviour
         }
 
         ApplyVisualState();
+        ApplySelectionGlow();
         gameObject.name = $"Gem_{x}_{y}";
     }
 
@@ -93,12 +106,14 @@ public class Gem : MonoBehaviour
     {
         isSelected = selected;
         ApplyScale();
+        ApplySelectionGlow();
     }
 
     public void SetHint(bool active)
     {
         hintActive = active;
         ApplyScale();
+        ApplySelectionGlow();
     }
 
     public void SetPosition(int x, int y)
@@ -115,7 +130,9 @@ public class Gem : MonoBehaviour
         hintActive = false;
         Special = SpecialGemType.None;
         transform.localRotation = Quaternion.identity;
+        ResetMotionVisuals();
         ApplyVisualState();
+        ApplySelectionGlow();
 
         if (gemCollider != null)
         {
@@ -125,9 +142,50 @@ public class Gem : MonoBehaviour
 
     public IEnumerator MoveTo(Vector3 targetPosition, float duration)
     {
+        return MoveTo(targetPosition, duration, false);
+    }
+
+    public IEnumerator FallTo(Vector3 targetPosition, float duration)
+    {
+        return MoveTo(targetPosition, duration, true);
+    }
+
+    public void PlayLandingBounce()
+    {
+        if (!isActiveAndEnabled)
+        {
+            return;
+        }
+
+        if (landingRoutine != null)
+        {
+            StopCoroutine(landingRoutine);
+        }
+
+        landingRoutine = StartCoroutine(LandingBounceRoutine(animationVersion));
+    }
+
+    public void PlayInvalidFeedback()
+    {
+        if (!isActiveAndEnabled)
+        {
+            return;
+        }
+
+        if (invalidRoutine != null)
+        {
+            StopCoroutine(invalidRoutine);
+        }
+
+        invalidRoutine = StartCoroutine(InvalidShakeRoutine(animationVersion));
+    }
+
+    private IEnumerator MoveTo(Vector3 targetPosition, float duration, bool falling)
+    {
         int version = animationVersion;
         Vector3 startPosition = transform.position;
         float elapsedTime = 0f;
+        ResetMotionVisuals();
 
         while (elapsedTime < duration)
         {
@@ -138,7 +196,7 @@ public class Gem : MonoBehaviour
 
             elapsedTime += Time.deltaTime;
             float t = Mathf.Clamp01(elapsedTime / duration);
-            t = Mathf.SmoothStep(0f, 1f, t);
+            t = falling ? t * t : Mathf.SmoothStep(0f, 1f, t);
             transform.position = Vector3.Lerp(startPosition, targetPosition, t);
             yield return null;
         }
@@ -146,7 +204,81 @@ public class Gem : MonoBehaviour
         if (version == animationVersion)
         {
             transform.position = targetPosition;
+            if (falling && duration > 0f)
+            {
+                PlayLandingBounce();
+            }
         }
+    }
+
+    private IEnumerator LandingBounceRoutine(int version)
+    {
+        Transform bounceTarget = visualTransform;
+        Vector3 restScale = transform.localScale;
+        float elapsed = 0f;
+        while (elapsed < VfxLayout.LandingBounceDuration)
+        {
+            if (version != animationVersion)
+            {
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / VfxLayout.LandingBounceDuration);
+            float hop = Mathf.Sin(t * Mathf.PI);
+            if (bounceTarget != null)
+            {
+                bounceTarget.localPosition = new Vector3(0f, hop * VfxLayout.LandingBounceHeight, 0f);
+            }
+            else
+            {
+                float squash = 1f - hop * 0.06f;
+                transform.localScale = new Vector3(restScale.x * (2f - squash), restScale.y * squash, restScale.z);
+            }
+
+            yield return null;
+        }
+
+        if (version == animationVersion)
+        {
+            if (bounceTarget != null)
+            {
+                bounceTarget.localPosition = Vector3.zero;
+            }
+            else
+            {
+                transform.localScale = restScale;
+            }
+        }
+
+        landingRoutine = null;
+    }
+
+    private IEnumerator InvalidShakeRoutine(int version)
+    {
+        Vector3 rest = transform.position;
+        float elapsed = 0f;
+        while (elapsed < VfxLayout.InvalidShakeDuration)
+        {
+            if (version != animationVersion)
+            {
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / VfxLayout.InvalidShakeDuration);
+            float damper = 1f - t;
+            float offset = Mathf.Sin(t * Mathf.PI * 6f) * VfxLayout.InvalidShakeAmplitude * damper;
+            transform.position = rest + new Vector3(offset, 0f, 0f);
+            yield return null;
+        }
+
+        if (version == animationVersion)
+        {
+            transform.position = rest;
+        }
+
+        invalidRoutine = null;
     }
 
     public IEnumerator PopAnimation()
@@ -242,6 +374,71 @@ public class Gem : MonoBehaviour
         {
             fallbackSprite = spriteRenderer.sprite;
         }
+
+        EnsureSelectionGlow();
+    }
+
+    private void EnsureSelectionGlow()
+    {
+        if (selectionGlow != null)
+        {
+            return;
+        }
+
+        Transform existing = transform.Find(SelectionGlowChildName);
+        GameObject glowObject = existing != null ? existing.gameObject : new GameObject(SelectionGlowChildName);
+        if (existing == null)
+        {
+            glowObject.transform.SetParent(transform, false);
+        }
+
+        glowObject.transform.localPosition = Vector3.zero;
+        glowObject.transform.localRotation = Quaternion.identity;
+        glowObject.transform.localScale = new Vector3(VfxLayout.SelectionGlowScale, VfxLayout.SelectionGlowScale, 1f);
+
+        selectionGlow = glowObject.GetComponent<SpriteRenderer>();
+        if (selectionGlow == null)
+        {
+            selectionGlow = glowObject.AddComponent<SpriteRenderer>();
+        }
+
+        selectionGlow.sprite = VfxSpriteFactory.GetGlowSprite();
+        selectionGlow.sortingOrder = VfxLayout.SelectionGlowSortingOrder;
+        selectionGlow.color = VfxLayout.SelectionGlowTint;
+        selectionGlow.enabled = false;
+    }
+
+    private void ApplySelectionGlow()
+    {
+        EnsureSelectionGlow();
+        if (selectionGlow == null)
+        {
+            return;
+        }
+
+        bool visible = isSelected || hintActive;
+        selectionGlow.enabled = visible;
+        if (!visible)
+        {
+            return;
+        }
+
+        Color glow = isSelected ? VfxLayout.SelectionGlowTint : new Color(0.72f, 0.9f, 1f, 0.34f);
+        if (!UsesArtworkSprites)
+        {
+            Color gemColor = GemPalette.GetColor(Type);
+            glow = new Color(gemColor.r, gemColor.g, gemColor.b, isSelected ? 0.46f : 0.32f);
+        }
+
+        selectionGlow.color = glow;
+    }
+
+    private void ResetMotionVisuals()
+    {
+        if (visualTransform != null)
+        {
+            visualTransform.localPosition = Vector3.zero;
+        }
     }
 
     private void EnsureArtworkVisual()
@@ -306,6 +503,7 @@ public class Gem : MonoBehaviour
         ApplyScale();
         ApplyRestColor();
         ApplySpecialMarker();
+        ApplySelectionGlow();
     }
 
     private void ApplySprite()
@@ -429,6 +627,9 @@ public class Gem : MonoBehaviour
     private void StopActiveAnimation()
     {
         animationVersion++;
+        landingRoutine = null;
+        invalidRoutine = null;
         StopAllCoroutines();
+        ResetMotionVisuals();
     }
 }

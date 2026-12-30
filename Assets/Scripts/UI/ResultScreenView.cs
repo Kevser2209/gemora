@@ -21,6 +21,7 @@ public sealed class ResultScreenView : MonoBehaviour
     private TextMeshProUGUI detailText;
     private TextMeshProUGUI objectivesText;
     private readonly Image[] starImages = new Image[3];
+    private readonly Image[] starSparkles = new Image[3];
     private Button restartButton;
     private Button nextLevelButton;
     private Button restoreButton;
@@ -575,15 +576,17 @@ public sealed class ResultScreenView : MonoBehaviour
             return;
         }
 
-        popupRoutine = StartCoroutine(AnimatePopup());
+        popupRoutine = StartCoroutine(AnimatePopup(animateStars));
         if (animateStars)
         {
             starRoutine = StartCoroutine(AnimateStars());
         }
     }
 
-    private IEnumerator AnimatePopup()
+    private IEnumerator AnimatePopup(bool victory)
     {
+        float duration = victory ? PopupDuration : VfxLayout.DefeatPulseDuration;
+        float startScale = victory ? 0.86f : 0.94f;
         if (canvasGroup != null)
         {
             canvasGroup.alpha = 0f;
@@ -591,14 +594,14 @@ public sealed class ResultScreenView : MonoBehaviour
 
         if (panelRect != null)
         {
-            panelRect.localScale = new Vector3(0.86f, 0.86f, 1f);
+            panelRect.localScale = new Vector3(startScale, startScale, 1f);
         }
 
         float elapsed = 0f;
-        while (elapsed < PopupDuration)
+        while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(elapsed / PopupDuration);
+            float t = Mathf.Clamp01(elapsed / duration);
             float eased = 1f - Mathf.Pow(1f - t, 3f);
             if (canvasGroup != null)
             {
@@ -607,7 +610,7 @@ public sealed class ResultScreenView : MonoBehaviour
 
             if (panelRect != null)
             {
-                float scale = Mathf.Lerp(0.86f, 1f, eased);
+                float scale = Mathf.Lerp(startScale, 1f, eased);
                 panelRect.localScale = new Vector3(scale, scale, 1f);
             }
 
@@ -656,9 +659,22 @@ public sealed class ResultScreenView : MonoBehaviour
             }
 
             star.rectTransform.localScale = Vector3.one;
+            FlashStarSparkle(i);
         }
 
         starRoutine = null;
+    }
+
+    private void FlashStarSparkle(int index)
+    {
+        if (index < 0 || index >= starSparkles.Length || starSparkles[index] == null)
+        {
+            return;
+        }
+
+        starSparkles[index].enabled = true;
+        starSparkles[index].color = new Color(1f, 0.94f, 0.55f, 0.9f);
+        starSparkles[index].rectTransform.localScale = Vector3.one * 1.25f;
     }
 
     private void RefreshStarVisuals(int stars, bool resetScale)
@@ -678,6 +694,13 @@ public sealed class ResultScreenView : MonoBehaviour
             {
                 starImages[i].rectTransform.localScale = Vector3.one;
             }
+
+            if (starSparkles[i] != null)
+            {
+                bool sparkle = i < stars && resetScale;
+                starSparkles[i].enabled = sparkle;
+                starSparkles[i].color = new Color(1f, 0.94f, 0.55f, sparkle ? 0.55f : 0f);
+            }
         }
     }
 
@@ -688,6 +711,11 @@ public sealed class ResultScreenView : MonoBehaviour
             if (starImages[i] != null)
             {
                 starImages[i].gameObject.SetActive(visible);
+            }
+
+            if (starSparkles[i] != null && !visible)
+            {
+                starSparkles[i].enabled = false;
             }
         }
     }
@@ -722,6 +750,22 @@ public sealed class ResultScreenView : MonoBehaviour
         image.preserveAspect = true;
         image.raycastTarget = false;
         image.color = HudLayout.Gold;
+
+        GameObject sparkleObject = new GameObject("ResultStarSparkle" + index, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        RectTransform sparkleRect = sparkleObject.GetComponent<RectTransform>();
+        sparkleRect.SetParent(rect, false);
+        sparkleRect.anchorMin = new Vector2(0.5f, 0.5f);
+        sparkleRect.anchorMax = new Vector2(0.5f, 0.5f);
+        sparkleRect.pivot = new Vector2(0.5f, 0.5f);
+        sparkleRect.anchoredPosition = Vector2.zero;
+        sparkleRect.sizeDelta = new Vector2(108f, 108f);
+        Image sparkle = sparkleObject.GetComponent<Image>();
+        sparkle.sprite = VfxSpriteFactory.GetSparkleSprite();
+        sparkle.preserveAspect = true;
+        sparkle.raycastTarget = false;
+        sparkle.color = new Color(1f, 0.94f, 0.55f, 0f);
+        sparkle.enabled = false;
+        starSparkles[index] = sparkle;
         return image;
     }
 

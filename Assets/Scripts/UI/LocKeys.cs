@@ -32,4 +32,7 @@ public static class LocKeys
     public const string SpecialRocket = "special.rocket";
     public const string SpecialBomb = "special.bomb";
     public const string SpecialOrb = "special.orb";
+    public const string FeedbackGreat = "feedback.great";
+    public const string FeedbackAmazing = "feedback.amazing";
+    public const string FeedbackIncredible = "feedback.incredible";
 }
