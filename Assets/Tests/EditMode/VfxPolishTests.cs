@@ -7,17 +7,21 @@ using Object = UnityEngine.Object;
 public class VfxPolishTests
 {
     private readonly List<Object> ownedObjects = new List<Object>();
+    private bool hadLanguage;
+    private int originalLanguage;
 
     [SetUp]
     public void SetUp()
     {
+        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
     }
 
     [TearDown]
     public void TearDown()
     {
-        GameLocalization.SetLanguage(GameLanguage.Turkish);
+        RestoreLanguage();
         for (int i = ownedObjects.Count - 1; i >= 0; i--)
         {
             if (ownedObjects[i] != null)
@@ -274,6 +278,21 @@ public class VfxPolishTests
         sprite.name = name;
         ownedObjects.Add(sprite);
         return sprite;
+    }
+
+    private void RestoreLanguage()
+    {
+        if (hadLanguage)
+        {
+            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+        }
+        else
+        {
+            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+        }
+
+        PlayerPrefs.Save();
+        GameLocalization.LoadSavedLanguage();
     }
 
     private static void SetPrivate(object target, string fieldName, object value)

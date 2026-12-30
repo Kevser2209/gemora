@@ -22,6 +22,15 @@ public static class LocKeys
     public const string Levels = "menu.levels";
     public const string KingdomJourney = "menu.kingdom_journey";
     public const string StarsOutOf = "menu.stars_out_of";
+    public const string SettingsTitle = "settings.title";
+    public const string Music = "settings.music";
+    public const string SoundEffects = "settings.sfx";
+    public const string Language = "settings.language";
+    public const string LanguageTurkish = "settings.language_tr";
+    public const string LanguageEnglish = "settings.language_en";
+    public const string Done = "settings.done";
+    public const string Close = "settings.close";
+    public const string Version = "settings.version";
     public const string RestoreGameplay = "dev.restore_gameplay";
     public const string DevelopmentTest = "dev.frozen_tile_test";
     public const string CollectColor = "objective.collect_color";

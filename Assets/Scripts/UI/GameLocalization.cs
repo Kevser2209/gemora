@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 public enum GameLanguage
 {
@@ -9,8 +11,13 @@ public enum GameLanguage
 
 public static partial class GameLocalization
 {
+    public const string LanguageKey = "Gemora.Language";
+
     [AutoStaticsCleanup]
     public static GameLanguage CurrentLanguage { get; private set; } = GameLanguage.Turkish;
+
+    [AutoStaticsCleanup]
+    public static event Action LanguageChanged;
 
     [NoAutoStaticsCleanup]
     private static readonly Dictionary<string, string> Turkish = new Dictionary<string, string>
@@ -37,6 +44,15 @@ public static partial class GameLocalization
         { LocKeys.Levels, "SEVİYELER" },
         { LocKeys.KingdomJourney, "KRALLIK YOLCULUĞU" },
         { LocKeys.StarsOutOf, "{0} / {1}" },
+        { LocKeys.SettingsTitle, "AYARLAR" },
+        { LocKeys.Music, "Müzik" },
+        { LocKeys.SoundEffects, "Ses Efektleri" },
+        { LocKeys.Language, "Oyun Dili" },
+        { LocKeys.LanguageTurkish, "Türkçe" },
+        { LocKeys.LanguageEnglish, "English" },
+        { LocKeys.Done, "TAMAM" },
+        { LocKeys.Close, "Kapat" },
+        { LocKeys.Version, "Sürüm {0}" },
         { LocKeys.RestoreGameplay, "Normal Oyuna Dön" },
         { LocKeys.DevelopmentTest, "Geliştirme: Buz Testi" },
         { LocKeys.CollectColor, "{0} Topla" },
@@ -81,6 +97,15 @@ public static partial class GameLocalization
         { LocKeys.Levels, "LEVELS" },
         { LocKeys.KingdomJourney, "KINGDOM JOURNEY" },
         { LocKeys.StarsOutOf, "{0} / {1}" },
+        { LocKeys.SettingsTitle, "SETTINGS" },
+        { LocKeys.Music, "Music" },
+        { LocKeys.SoundEffects, "Sound Effects" },
+        { LocKeys.Language, "Language" },
+        { LocKeys.LanguageTurkish, "Türkçe" },
+        { LocKeys.LanguageEnglish, "English" },
+        { LocKeys.Done, "DONE" },
+        { LocKeys.Close, "Close" },
+        { LocKeys.Version, "Version {0}" },
         { LocKeys.RestoreGameplay, "Restore Normal Gameplay" },
         { LocKeys.DevelopmentTest, "DEV: Frozen Tile Test" },
         { LocKeys.CollectColor, "Collect {0}" },
@@ -100,9 +125,57 @@ public static partial class GameLocalization
         { LocKeys.FeedbackIncredible, "Incredible!" }
     };
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        LanguageChanged = null;
+        CurrentLanguage = GameLanguage.Turkish;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+    private static void LoadOnStartup()
+    {
+        LoadSavedLanguage();
+    }
+
+    public static void LoadSavedLanguage()
+    {
+        GameLanguage language = GameLanguage.Turkish;
+        if (PlayerPrefs.HasKey(LanguageKey))
+        {
+            int stored = PlayerPrefs.GetInt(LanguageKey, (int)GameLanguage.Turkish);
+            language = stored == (int)GameLanguage.English ? GameLanguage.English : GameLanguage.Turkish;
+        }
+
+        ApplyLanguage(language, false);
+    }
+
     public static void SetLanguage(GameLanguage language)
     {
-        CurrentLanguage = language;
+        ApplyLanguage(language, true);
+    }
+
+    public static void ResetForTests()
+    {
+        LanguageChanged = null;
+        CurrentLanguage = GameLanguage.Turkish;
+    }
+
+    private static void ApplyLanguage(GameLanguage language, bool persist)
+    {
+        GameLanguage resolved = language == GameLanguage.English ? GameLanguage.English : GameLanguage.Turkish;
+        bool changed = CurrentLanguage != resolved;
+        CurrentLanguage = resolved;
+        if (persist)
+        {
+            PlayerPrefs.SetInt(LanguageKey, (int)resolved);
+            PlayerPrefs.Save();
+        }
+
+        if (changed)
+        {
+            LanguageChanged?.Invoke();
+        }
     }
 
     public static string Get(string key)

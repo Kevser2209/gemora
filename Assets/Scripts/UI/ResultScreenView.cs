@@ -40,6 +40,10 @@ public sealed class ResultScreenView : MonoBehaviour
     private bool showing;
     private bool showingVictory;
     private bool applyingLayout;
+    private bool languageBound;
+    private bool lastShowNextLevel;
+    private bool lastShowRestore;
+    private string lastObjectiveProgress;
 
     public bool IsVisible => showing && gameObject.activeSelf;
     public bool IsVictory => showing && showingVictory;
@@ -74,6 +78,7 @@ public sealed class ResultScreenView : MonoBehaviour
         }
 
         BindCallbacks(onRestart, onNext, onRestore);
+        BindLanguage();
         ApplyLayout();
     }
 
@@ -101,6 +106,9 @@ public sealed class ResultScreenView : MonoBehaviour
         DisplayedStars = Mathf.Clamp(stars, 0, 3);
         DisplayedScore = score;
         DisplayedBestScore = bestScore;
+        lastShowNextLevel = showNextLevel;
+        lastShowRestore = showRestore;
+        lastObjectiveProgress = string.Empty;
         gameObject.SetActive(true);
         ApplyPanelSprite(true);
         ApplyLayout();
@@ -138,6 +146,9 @@ public sealed class ResultScreenView : MonoBehaviour
         showing = true;
         showingVictory = false;
         DisplayedStars = 0;
+        lastShowNextLevel = false;
+        lastShowRestore = showRestore;
+        lastObjectiveProgress = objectiveProgress ?? string.Empty;
         gameObject.SetActive(true);
         ApplyPanelSprite(false);
         ApplyLayout();
@@ -184,15 +195,67 @@ public sealed class ResultScreenView : MonoBehaviour
         nextLevelButton?.onClick.Invoke();
     }
 
+    public void RefreshLocalization()
+    {
+        if (!showing)
+        {
+            return;
+        }
+
+        if (showingVictory)
+        {
+            SetText(titleText, GameLocalization.Get(LocKeys.LevelCompleteBanner));
+            SetText(scoreLabel, GameLocalization.Get(LocKeys.Score));
+            SetText(bestScoreLabel, GameLocalization.Get(LocKeys.BestScore));
+            ConfigureButtons(true, lastShowNextLevel, lastShowRestore);
+        }
+        else
+        {
+            SetText(titleText, GameLocalization.Get(LocKeys.LevelFailed));
+            SetText(detailText, GameLocalization.Get(LocKeys.NoMovesLeft));
+            SetText(objectivesText, lastObjectiveProgress ?? string.Empty);
+            ConfigureButtons(false, false, lastShowRestore);
+        }
+    }
+
+    private void OnEnable()
+    {
+        BindLanguage();
+    }
+
     private void OnDisable()
     {
         StopAnimations();
+        UnbindLanguage();
     }
 
     private void OnDestroy()
     {
         StopAnimations();
         UnbindCallbacks();
+        UnbindLanguage();
+    }
+
+    private void BindLanguage()
+    {
+        if (languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged += RefreshLocalization;
+        languageBound = true;
+    }
+
+    private void UnbindLanguage()
+    {
+        if (!languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged -= RefreshLocalization;
+        languageBound = false;
     }
 
     private void EnsureReady()

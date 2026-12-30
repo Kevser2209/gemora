@@ -8,17 +8,21 @@ using Object = UnityEngine.Object;
 public class ResultScreenTests
 {
     private readonly List<Object> ownedObjects = new List<Object>();
+    private bool hadLanguage;
+    private int originalLanguage;
 
     [SetUp]
     public void SetUp()
     {
+        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
     }
 
     [TearDown]
     public void TearDown()
     {
-        GameLocalization.SetLanguage(GameLanguage.Turkish);
+        RestoreLanguage();
         for (int i = ownedObjects.Count - 1; i >= 0; i--)
         {
             if (ownedObjects[i] != null)
@@ -428,6 +432,21 @@ public class ResultScreenTests
             Assert.AreEqual(255, corner.a, path);
             Assert.AreEqual(0, transparent, path);
         }
+    }
+
+    private void RestoreLanguage()
+    {
+        if (hadLanguage)
+        {
+            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+        }
+        else
+        {
+            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+        }
+
+        PlayerPrefs.Save();
+        GameLocalization.LoadSavedLanguage();
     }
 
     private static void RestoreProgress(string key, string original)

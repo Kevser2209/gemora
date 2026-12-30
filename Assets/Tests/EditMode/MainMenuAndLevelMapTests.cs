@@ -9,10 +9,14 @@ public class MainMenuAndLevelMapTests
 {
     private readonly List<Object> ownedObjects = new List<Object>();
     private string originalProgress;
+    private bool hadLanguage;
+    private int originalLanguage;
 
     [SetUp]
     public void SetUp()
     {
+        hadLanguage = PlayerPrefs.HasKey(GameLocalization.LanguageKey);
+        originalLanguage = PlayerPrefs.GetInt(GameLocalization.LanguageKey, (int)GameLanguage.Turkish);
         GameLocalization.SetLanguage(GameLanguage.Turkish);
         GameSession.ResetForTests();
         MenuSettingsHook.ResetForTests();
@@ -24,7 +28,7 @@ public class MainMenuAndLevelMapTests
     [TearDown]
     public void TearDown()
     {
-        GameLocalization.SetLanguage(GameLanguage.Turkish);
+        RestoreLanguage();
         GameSession.ResetForTests();
         MenuSettingsHook.ResetForTests();
         RestoreProgress(originalProgress);
@@ -45,6 +49,8 @@ public class MainMenuAndLevelMapTests
         DestroyNamed("MainMenuController");
         DestroyNamed("LevelMapController");
         DestroyNamed("MenuCamera");
+        DestroyNamed(SettingsLayout.PanelName);
+        DestroyNamed(AudioLayout.ManagerObjectName);
     }
 
     [Test]
@@ -396,6 +402,21 @@ public class MainMenuAndLevelMapTests
         host.SetActive(true);
         InvokePrivate(board, "Awake");
         return board;
+    }
+
+    private void RestoreLanguage()
+    {
+        if (hadLanguage)
+        {
+            PlayerPrefs.SetInt(GameLocalization.LanguageKey, originalLanguage);
+        }
+        else
+        {
+            PlayerPrefs.DeleteKey(GameLocalization.LanguageKey);
+        }
+
+        PlayerPrefs.Save();
+        GameLocalization.LoadSavedLanguage();
     }
 
     private static void RestoreProgress(string original)

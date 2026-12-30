@@ -18,6 +18,7 @@ public sealed class MainMenuController : MonoBehaviour
     private Button settingsButton;
     private bool built;
     private bool callbacksBound;
+    private bool languageBound;
 
     public bool IsBuilt => built;
     public string DisplayedPlayLabel => playLabel != null ? playLabel.text : string.Empty;
@@ -36,6 +37,7 @@ public sealed class MainMenuController : MonoBehaviour
     {
         BuildIfNeeded();
         BindCallbacks();
+        BindLanguage();
         RefreshLabels();
         SettleLogo();
         MenuUiFactory.EnsureAudio();
@@ -44,20 +46,25 @@ public sealed class MainMenuController : MonoBehaviour
     private void OnDisable()
     {
         UnbindCallbacks();
+        UnbindLanguage();
     }
 
     public void BuildIfNeeded()
     {
         if (built && playButton != null && levelsButton != null && settingsButton != null)
         {
+            BindLanguage();
             RefreshLabels();
+            SettingsPanelController.Ensure();
             return;
         }
 
         Build();
         built = true;
         BindCallbacks();
+        BindLanguage();
         RefreshLabels();
+        SettingsPanelController.Ensure();
     }
 
     public void Rebuild()
@@ -191,6 +198,28 @@ public sealed class MainMenuController : MonoBehaviour
         callbacksBound = true;
     }
 
+    private void BindLanguage()
+    {
+        if (languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged += RefreshLabels;
+        languageBound = true;
+    }
+
+    private void UnbindLanguage()
+    {
+        if (!languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged -= RefreshLabels;
+        languageBound = false;
+    }
+
     private void UnbindCallbacks()
     {
         playButton?.onClick.RemoveListener(HandlePlay);
@@ -245,6 +274,7 @@ public sealed class MainMenuController : MonoBehaviour
     {
         AudioManager.Instance?.PlaySfx(AudioSfxId.UiClick);
         SettingsRequestCount++;
+        SettingsPanelController.Ensure();
         MenuSettingsHook.Raise();
     }
 }

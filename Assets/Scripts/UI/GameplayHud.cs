@@ -39,6 +39,7 @@ public sealed class GameplayHud : MonoBehaviour
     private bool resultEffectsPlayed;
     private bool lastResultWasVictory;
     private bool homeBound;
+    private bool languageBound;
 
     public int DisplayedMoves { get; private set; }
     public int DisplayedScore { get; private set; }
@@ -89,6 +90,7 @@ public sealed class GameplayHud : MonoBehaviour
         gameManager = manager;
         BuildIfNeeded();
         Subscribe();
+        BindLanguage();
         Refresh();
     }
 
@@ -204,6 +206,7 @@ public sealed class GameplayHud : MonoBehaviour
         }
 
         Subscribe();
+        BindLanguage();
         Refresh();
     }
 
@@ -221,11 +224,40 @@ public sealed class GameplayHud : MonoBehaviour
     private void OnDisable()
     {
         UnbindSubscriptions();
+        UnbindLanguage();
     }
 
     private void OnDestroy()
     {
         UnbindSubscriptions();
+        UnbindLanguage();
+    }
+
+    private void BindLanguage()
+    {
+        if (languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged += HandleLanguageChanged;
+        languageBound = true;
+    }
+
+    private void UnbindLanguage()
+    {
+        if (!languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged -= HandleLanguageChanged;
+        languageBound = false;
+    }
+
+    private void HandleLanguageChanged()
+    {
+        Refresh();
     }
 
     public void Refresh()
@@ -239,6 +271,11 @@ public sealed class GameplayHud : MonoBehaviour
         Subscribe();
         if (gameManager == null)
         {
+            SetText(titleText, GameLocalization.Get(LocKeys.Title));
+            SetText(movesLabel, GameLocalization.Get(LocKeys.Moves));
+            SetText(scoreLabel, GameLocalization.Get(LocKeys.Score));
+            SetText(objectivesTitle, GameLocalization.Get(LocKeys.Objectives));
+            resultScreen?.RefreshLocalization();
             return;
         }
 

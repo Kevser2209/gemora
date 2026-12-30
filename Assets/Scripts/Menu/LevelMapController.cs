@@ -18,6 +18,7 @@ public sealed class LevelMapController : MonoBehaviour
     private Button homeButton;
     private bool built;
     private bool homeBound;
+    private bool languageBound;
 
     public bool IsBuilt => built;
     public int VisibleNodeCount { get; private set; }
@@ -36,20 +37,28 @@ public sealed class LevelMapController : MonoBehaviour
     private void OnEnable()
     {
         BuildIfNeeded();
+        BindLanguage();
         Refresh();
         MenuUiFactory.EnsureAudio();
+    }
+
+    private void OnDisable()
+    {
+        UnbindLanguage();
     }
 
     public void BuildIfNeeded()
     {
         if (built && titleText != null && starsIcon != null && homeButton != null && nodes[0] != null)
         {
+            BindLanguage();
             return;
         }
 
         Build();
         built = true;
         BindHome();
+        BindLanguage();
         Refresh();
     }
 
@@ -191,6 +200,28 @@ public sealed class LevelMapController : MonoBehaviour
     private Sprite ResolveUnlockedNode() => unlockedNodeSprite != null ? unlockedNodeSprite : MenuArt.LoadLevelNode();
     private Sprite ResolveLockedNode() => lockedNodeSprite != null ? lockedNodeSprite : MenuArt.LoadLevelNodeLocked();
     private Sprite ResolveHome() => homeSprite != null ? homeSprite : MenuArt.LoadHomeButton();
+
+    private void BindLanguage()
+    {
+        if (languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged += Refresh;
+        languageBound = true;
+    }
+
+    private void UnbindLanguage()
+    {
+        if (!languageBound)
+        {
+            return;
+        }
+
+        GameLocalization.LanguageChanged -= Refresh;
+        languageBound = false;
+    }
 
     private void BindHome()
     {

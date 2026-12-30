@@ -25,7 +25,9 @@ Enchanted Kingdom temalı, mobil dikey Match-3 prototipi.
 | Faz 5.5 — Sonuç ekranları | Tamamlandı | `6c7e01a` |
 | Faz 5.6 — VFX ve animasyon cilası | Tamamlandı | `a710d28` |
 | Faz 5.7 — Ses ve müzik | Tamamlandı | `d3a011f` |
-| Faz 6 — Ana menü ve krallık haritası | Tamamlandı | — |
+| Faz 6 — Ana menü ve krallık haritası | Tamamlandı | `1108e87` |
+| Faz 7 — Ayarlar paneli ve kalıcı tercihler | Tamamlandı | — |
+| Faz 7.1 — Ayarlar görsel cilası | Tamamlandı | — |
 
 Faz 4 kullanıcı doğrulaması:
 
@@ -116,6 +118,20 @@ Faz 6 kullanıcı doğrulaması:
 - Ana menü ve krallık haritası doğrulandı
 - Unity EditMode testleri: 171/171
 - Failed: 0, Skipped: 0
+
+Faz 7 kullanıcı doğrulaması:
+
+- EditMode testleri: 185/185
+- Ayarlar paneli, ses, dil, kayıt ve yaşam döngüsü doğrulandı
+- Console: 0 hata, 0 uyarı
+
+Faz 7.1 kullanıcı doğrulaması:
+
+- Ayarlar paneli görseli onaylandı
+- Tüm düğmeler ve ayar işlevleri doğrulandı
+- Unity EditMode testleri: 189/189
+- Failed: 0, Skipped: 0
+- Console: 0 hata, 0 uyarı
 
 ## Oynanış
 
@@ -224,7 +240,8 @@ Faz 5.1 görselleri `Assets/ScriptableObjects/Visuals/GemVisualLibrary.asset` ü
 12. **Gemora > Phase 5.6 > Setup Visual Effects**
 13. **Gemora > Phase 5.7 > Setup Audio**
 14. **Gemora > Phase 6 > Setup Main Menu and Level Map**
-15. `Assets/Scenes/MainMenu.unity` sahnesini açıp Play Mode’a girin.
+15. **Gemora > Phase 7 > Setup Settings Panel**
+16. `Assets/Scenes/MainMenu.unity` sahnesini açıp Play Mode’a girin.
 
 Oyun içi HUD Türkçedir. Seviye, hamle, skor, hedef, yıldız, Tekrar Oyna ve Sonraki Bölüm Canvas üzerinde gösterilir.
 
@@ -367,7 +384,7 @@ Müzik 32 saniyelik stereo döngüdür; uçlar çapraz geçişle birleştirilir.
 
 Üretim açılış sahnesi `MainMenu` olur. **OYNA** kayıtlı ilerlemedeki en son açılmış üretim seviyesini başlatır; yeni oyuncu seviye 1’e girer. **SEVİYELER** krallık haritasını açar. Harita 10 düğümü `level_map_background.png` üzerindeki yola normalize konumlarla yerleştirir. Kilitli seviyeler başlatılamaz; kilitli düğümlerde seviye numarası kilit simgesinin altında, taş kaidede okunur. Tamamlanan seviyeler yeniden oynanabilir. Yıldızlar `ProgressSaveService` kaydından okunur ve toplam `0 / 30` biçiminde, mevcut altın yıldız görseliyle gösterilir. Geliştirme seviyesi `9001` menüde ve haritada yer almaz. `LevelNodeView` kendi dosyasında durur; harita sahnesi bu betiğe GUID ile bağlanır.
 
-Ayarlar düğmesi Faz 7 için hazırdır. Tıklanınca mevcut UI sesi çalar ve `MenuSettingsHook` olayı yayınlanır. Sahte ayarlar paneli yoktur.
+Ayarlar düğmesi `MenuSettingsHook` olayını yayınlar. Faz 7 paneli bu olayı dinleyerek açılır.
 
 Orijinal menü PNG’leri değiştirilmedi. Logo, düğme ve düğüm görsellerinde kroma saçakları bulunduğu için şeffaf UI kopyaları üretildi:
 
@@ -397,6 +414,20 @@ Bu kurulum `MainMenu` ve `LevelMap` sahnelerini oluşturur, tekrar çalışınca
 | `Assets/Art/UI/MainMenu/settings_button.png` | `cf6b0017986160a496afd4e7c39147d30d43527c71596115d66a785427beff60` |
 | `Assets/Art/UI/MainMenu/home_button.png` | `853ed98b2213e42c2f7dc09c8383d1cf0209c305ad47094e2ace854d96ce076a` |
 
+## Faz 7 ayarlar paneli ve kalıcı tercihler
+
+Ana menüdeki ayarlar düğmesi mevcut `MenuSettingsHook` üzerinden modal ayarlar panelini açar. Panel müzik ve ses efektlerini bağımsız yönetir; varsayılanlar müzik `%42`, efekt `%72` kalır. Sessize alma önceki seviyeyi korur ve müziği yeniden başlatmaz. Tercihler mevcut `Gemora.Audio.*` anahtarlarına yazılır. Dil `GameLocalization` üzerinden Türkçe varsayılanıyla `Gemora.Language` anahtarında saklanır. Dil değişince ana menü, harita, HUD, sonuç ekranı ve ayarlar paneli yeniden başlatmadan güncellenir. Sürüm etiketi `Application.version` değerini kullanır. İlerleme kaydı `Gemora.Progress` değişmez.
+
+Kurulum menüsü: **Gemora > Phase 7 > Setup Settings Panel**
+
+Bu kurulum `MainMenu` sahnesine tek bir ayarlar paneli ekler ve tekrar çalışınca kopya üretmez. `Packages` ve ilgisiz ProjectSettings değişmez.
+
+## Faz 7.1 ayarlar görsel cilası
+
+Ayarlar paneli `Assets/Art/UI/Settings/settings_panel.png` özgün görselini kullanır. Özgün PNG korunur. Dış zemin temizlenmiş şeffaf UI kopyası `Assets/Art/UI/Settings/settings_panel_ui.png` dosyasındadır. Başlık üst plakette, kapatma düğmesi görseldeki X üzerinde, TAMAM alt plakette, sürüm etiketi onun altındadır. Müzik ve efekt kaydırıcıları mor iz, altın dolgu, mücevher tutamaç, yüzde etiketi ve ayrı sessize alma düğmesi kullanır. Seçili dil altın ile vurgulanır. Panel en-boy oranını ve güvenli alanı korur.
+
+Kurulum menüsü yine **Gemora > Phase 7 > Setup Settings Panel** olur. Kurulum ayar görsellerini içe aktarır ve paneli yeni yerleşimle yeniden kurar.
+
 ## Faz 5 kalan görsel tasarım gereksinimleri
 
 - İsteğe bağlı özel HUD çerçeve artwork’ü
@@ -404,7 +435,8 @@ Bu kurulum `MainMenu` ve `LevelMap` sahnelerini oluşturur, tekrar çalışınca
 ## Bilinen sınırlar
 
 - Geçici OnGUI HUD kapatılmıştır; buz testi editör menüsünden başlar.
-- Ayarlar paneli Faz 7’ye bırakıldı. Ana menüdeki ayarlar düğmesi yalnızca entegrasyon kancasıdır.
+- Faz 7 EditMode testleri: 189/189.
+- Ayarlar paneli ana menüden açılır. Oynanış HUD’unda ayrı bir ayarlar düğmesi yoktur.
 - Harita düğüm konumları artwork yoluna göre yerleştirildi; farklı cihaz oranlarında ek görsel kontrol gerekebilir.
 - Geliştirme buz testi editör menüsünden başlar. Üretim **Tekrar Oyna** gerçek mevcut üretim seviyesini yeniden yükler.
 - Karıştırma animasyonsuzdur.
