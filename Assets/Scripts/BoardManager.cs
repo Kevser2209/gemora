@@ -290,6 +290,18 @@ public class BoardManager : MonoBehaviour
         boardVisualRenderer = GetComponent<BoardVisualRenderer>();
         obstacleVisualRenderer = GetComponent<ObstacleVisualRenderer>();
 
+        BoardCameraFitter cameraFitter = GetComponent<BoardCameraFitter>();
+        if (cameraFitter == null)
+        {
+            cameraFitter = gameObject.AddComponent<BoardCameraFitter>();
+        }
+
+        cameraFitter.Bind(this, Camera.main);
+        if (Application.isPlaying)
+        {
+            cameraFitter.Apply();
+        }
+
         boardInput.Bind(this, Camera.main);
         visualEffects.Initialize(gemPopEffectPrefab);
         visualEffects.BindBoardMetrics(width, height, cellSize);

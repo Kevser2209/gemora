@@ -740,7 +740,7 @@ public sealed class GameplayHud : MonoBehaviour
 
     private void CreateTopBar(RectTransform root)
     {
-        RectTransform panel = CreatePanel(root, "TopBar", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, HudLayout.TopBarHeight));
+        RectTransform panel = CreatePanel(root, "TopBar", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(-HudLayout.BarHorizontalMargin * 2f, HudLayout.TopBarHeight));
         titleText = CreateText(panel, "Title", 42f, FontStyles.Bold, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -18f), new Vector2(640f, 52f));
         levelText = CreateText(panel, "Level", 28f, FontStyles.Normal, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -68f), new Vector2(900f, 40f));
         developmentText = CreateText(panel, "Development", 22f, FontStyles.Italic, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -104f), new Vector2(900f, 30f));
@@ -764,7 +764,7 @@ public sealed class GameplayHud : MonoBehaviour
 
     private void CreateObjectiveBar(RectTransform root)
     {
-        RectTransform panel = CreatePanel(root, "ObjectiveBar", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 0f), new Vector2(0f, HudLayout.BottomBarHeight));
+        RectTransform panel = CreatePanel(root, "ObjectiveBar", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 0f), new Vector2(-HudLayout.BarHorizontalMargin * 2f, HudLayout.BottomBarHeight));
         objectivesTitle = CreateText(panel, "ObjectivesTitle", 28f, FontStyles.Bold, TextAlignmentOptions.Center, new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(600f, 36f));
 
         for (int i = 0; i < MaxObjectiveSlots; i++)

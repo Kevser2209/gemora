@@ -325,7 +325,7 @@ Unity Test Runner:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Son kullanıcı tarafından doğrulanan EditMode sonucu Faz 8.2 kapanışında **198/198** idi. Failed: 0, Skipped: 0.
+Son kullanıcı tarafından doğrulanan EditMode sonucu responsive yerleşim kapanışında **207/207** idi. Failed: 0, Skipped: 0.
 
 EditMode testleri `GamePrefs` bellek deposunu kullanır. `Gemora.Progress`, `Gemora.Language` ve `Gemora.Audio.*` üretim PlayerPrefs anahtarları test sırasında yazılmaz. Üretim çalışma zamanı aynı anahtarlarla PlayerPrefs kullanmaya devam eder.
 
@@ -370,9 +370,21 @@ Kalan dayanıklılık sprite eşlemesi: 3 → `ice_layer_3`, 2 → `ice_layer_2`
 
 Arka plan 1024x1536 pikseldir. `BackgroundRenderer` görüntüyü orthographic kameranın tüm görüş alanına cover ölçeklemesiyle yerleştirir; en-boy oranı korunur, gerekirse merkezden kırpılır. Sorting order `-100` değerindedir. Nesnede collider yoktur. 9:16, 9:19.5 ve 9:20 dikey oranlar desteklenir.
 
+Oynanış kamerası `BoardCameraFitter` ile cihaz en-boy oranına, güvenli alana ve üst/alt HUD yüksekliğine göre sığdırılır. Sığdırma, sprite’ların şeffaf kenarları yerine görünen altın çerçeve genişliğini kullanır. Dikey alan yettiğinde çerçeve ekran genişliğinin yaklaşık %90–91’ini kaplar. 8x8 hücreler ve görünen çerçevenin tamamı ekranda kalır. Hücre dünya konumları ve dokunma collider hizası değişmez.
+
+Responsive yerleşim kullanıcı doğrulaması:
+
+- EditMode testleri: 207/207
+- Failed: 0, Skipped: 0
+- iPhone 12 Pro Game View doğrulandı
+- Güncel iOS derlemesi fiziksel iPhone’a kuruldu
+- Görünen tahta çerçevesi ekran genişliğinin yaklaşık %90–91’ini kapladı
+- 64 hücre ve altın çerçevenin tamamı görünür kaldı
+- HUD kenar boşlukları, tahta konumu, dokunma ve oynanış doğrulandı
+
 ## Faz 5.4 oynanış HUD ve dil
 
-HUD `Canvas` + TextMeshPro kullanır. Referans çözünürlük 1080x1920’dir. Üst panel Gemora, bölüm, kalan hamle, skor, en yüksek skor ve yıldız eşiğini gösterir. Alt panel hedefleri mevcut taş, buz ve özel taş sprite’ları ile gösterir. Tamamlanan hedef onay işareti alır. Can ve ayar için yer ayrılmıştır; sahte can veya çalışmayan ayar düğmesi yoktur. Kazanma ve kaybetme ekranları Faz 5.5 sonuç panellerini kullanır. Oynanıştaki ana menü düğmesi `home_button_ui.png` sprite’ını `GameplayHud` üzerinde serileştirilmiş olarak kullanır.
+HUD `Canvas` + TextMeshPro kullanır. Referans çözünürlük 1080x1920’dir. Üst panel ve alt hedef paneli her iki yanda `HudLayout.BarHorizontalMargin` kadar içeri alınır. Üst panel Gemora, bölüm, kalan hamle, skor, en yüksek skor ve yıldız eşiğini gösterir. Alt panel hedefleri mevcut taş, buz ve özel taş sprite’ları ile gösterir. Tamamlanan hedef onay işareti alır. Can ve ayar için yer ayrılmıştır; sahte can veya çalışmayan ayar düğmesi yoktur. Kazanma ve kaybetme ekranları Faz 5.5 sonuç panellerini kullanır. Oynanıştaki ana menü düğmesi `home_button_ui.png` sprite’ını `GameplayHud` üzerinde serileştirilmiş olarak kullanır.
 
 Seviye asset adları ve kimlikleri değişmez. Arayüz `GameLocalization` üzerinden Türkçe ve İngilizce destekler. Varsayılan dil Türkçedir. Seçim `Gemora.Language` anahtarında saklanır.
 
@@ -527,8 +539,9 @@ En büyük dokular yaklaşık 6 MiB:
 
 ## Bilinen sınırlar
 
-- Son doğrulanmış EditMode sonucu 198/198’dir. Failed: 0, Skipped: 0.
-- Android ve iOS derleme modülleri bu makinede kurulu değildir. Mobil derleme doğrulanmadı.
+- Son doğrulanmış EditMode sonucu 207/207’dir. Failed: 0, Skipped: 0.
+- Güncel iOS derlemesi fiziksel iPhone’da kuruldu ve responsive tahta yerleşimi doğrulandı.
+- Android derlemesi bu kapanışta doğrulanmadı.
 - Varsayılan ve 8 Standalone ikon yuvası bağlandı. Android/iOS platform ikon yuvaları ilgili Build Support olmadan tamamlanmış sayılmaz.
 - `ProjectSettings` içinde `cloudProjectId` ve `organizationId` duruyor. Unity Connect kapalıdır. Herkese açık depo öncesi bu kimliklerin temizlenmesi onay ister.
 - Ayarlar paneli ana menüden açılır. Oynanış HUD’unda ayrı bir ayarlar düğmesi yoktur.

@@ -10,6 +10,7 @@ public static class HudLayout
     public const float TopBarHeight = 280f;
     public const float BottomBarHeight = 300f;
     public const float SidePadding = 28f;
+    public const float BarHorizontalMargin = 48f;
 
     public static readonly Color Navy = new Color(0.07f, 0.12f, 0.24f, 0.92f);
     public static readonly Color NavyDeep = new Color(0.04f, 0.07f, 0.16f, 0.96f);
