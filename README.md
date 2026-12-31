@@ -1,41 +1,126 @@
-# Gemora — Mobile Match-3 Puzzle Game
+<h1 align="center">GEMORA</h1>
 
-A Unity and C# mobile puzzle game set in an enchanted fantasy kingdom.
+<p align="center">
+  <strong>Mobile Match-3 Puzzle Game</strong>
+</p>
 
-**Developer:** Kevser Ünaldı
+<p align="center">
+  A Unity and C# portrait match-3 game set in an enchanted fantasy kingdom.<br />
+  Built to demonstrate gameplay systems, core-logic separation, EditMode coverage, and device-tested mobile layout.
+</p>
 
-**GitHub:** [https://github.com/Kevser2209](https://github.com/Kevser2209)
+<p align="center">
+  <strong>Developer:</strong> Kevser Ünaldı<br />
+  <a href="https://github.com/Kevser2209">https://github.com/Kevser2209</a>
+</p>
 
-**Planned repository name:** `gemora-match3`
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity%206-6000.7.1f1-000000?style=flat-square&amp;logo=unity&amp;logoColor=white" alt="Unity 6" />
+  <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&amp;logo=csharp&amp;logoColor=white" alt="C#" />
+  <img src="https://img.shields.io/badge/URP-2D-2196F3?style=flat-square" alt="URP 2D" />
+  <img src="https://img.shields.io/badge/EditMode%20Tests-207%2F207%20Passed-2E7D32?style=flat-square" alt="207/207 EditMode Tests Passed" />
+  <img src="https://img.shields.io/badge/Physical%20iPhone-Tested-1565C0?style=flat-square" alt="Physical iPhone Tested" />
+  <img src="https://img.shields.io/badge/Version-1.0.0-6A1B9A?style=flat-square" alt="Version 1.0.0" />
+</p>
 
-Gemora is a portrait match-3 project built to demonstrate gameplay systems, separation of core logic from presentation, automated EditMode coverage, and device-tested mobile layout.
+<p align="center">
+  Static project badges. The EditMode result is a verified local Test Runner run, not automated CI.
+</p>
 
-The original Turkish development history is preserved in [`docs/DEVELOPMENT_LOG_TR.md`](docs/DEVELOPMENT_LOG_TR.md).
+## Project Highlights
+
+| 207/207 | 23 | 10 | 3 | 6 | Physical iPhone |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Passed EditMode tests | Test classes | Campaign levels | Special gem types | Special gem combinations | Device validation |
+
+<p align="center">
+  <a href="docs/media/gameplay-demo.mp4"><strong>Watch Gameplay Demo</strong></a>
+</p>
+
+<p align="center">
+  Physical iPhone gameplay recording.
+</p>
 
 ## Screenshots
 
 All screenshots below were captured on a physical iPhone.
 
-<p align="center">
-  <img src="docs/media/main-menu.jpeg" alt="Gemora main menu captured on a physical iPhone" width="240" />
-  <img src="docs/media/gameplay.jpeg" alt="Gemora gameplay board captured on a physical iPhone" width="240" />
-  <img src="docs/media/level-map.jpeg" alt="Gemora kingdom level map captured on a physical iPhone" width="240" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/media/main-menu.jpeg" alt="Gemora main menu captured on a physical iPhone" width="210" />
+      <br />
+      <sub>Main Menu</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/media/gameplay.jpeg" alt="Gemora gameplay board captured on a physical iPhone" width="210" />
+      <br />
+      <sub>Gameplay</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/media/level-map.jpeg" alt="Gemora kingdom level map captured on a physical iPhone" width="210" />
+      <br />
+      <sub>Level Map</sub>
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/media/special-gems.jpeg" alt="Gemora special gems on the gameplay board captured on a physical iPhone" width="240" />
-  <img src="docs/media/victory.jpeg" alt="Gemora victory screen captured on a physical iPhone" width="240" />
-  <img src="docs/media/defeat.jpeg" alt="Gemora defeat screen captured on a physical iPhone" width="240" />
-  <img src="docs/media/settings.jpeg" alt="Gemora settings panel captured on a physical iPhone" width="240" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/media/special-gems.jpeg" alt="Gemora special gems on the gameplay board captured on a physical iPhone" width="160" />
+      <br />
+      <sub>Special Gems</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/media/victory.jpeg" alt="Gemora victory screen captured on a physical iPhone" width="160" />
+      <br />
+      <sub>Victory</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/media/defeat.jpeg" alt="Gemora defeat screen captured on a physical iPhone" width="160" />
+      <br />
+      <sub>Defeat</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/media/settings.jpeg" alt="Gemora settings panel captured on a physical iPhone" width="160" />
+      <br />
+      <sub>Settings</sub>
+    </td>
+  </tr>
+</table>
 
-## Gameplay Demo
+## Table of Contents
 
-Watch the physical iPhone gameplay recording: [docs/media/gameplay-demo.mp4](docs/media/gameplay-demo.mp4)
+- [Overview](#overview)
+- [Verified Results](#verified-results)
+- [Technology Stack](#technology-stack)
+- [Gameplay Features](#gameplay-features)
+- [Match-3 Algorithms](#match-3-algorithms)
+- [Board Generation and Deadlock Recovery](#board-generation-and-deadlock-recovery)
+- [Special Gems and Combinations](#special-gems-and-combinations)
+- [Campaign Levels](#campaign-levels)
+- [Frozen Tile Obstacles](#frozen-tile-obstacles)
+- [Objectives and Progression](#objectives-and-progression)
+- [Software Architecture](#software-architecture)
+- [Core Logic and Presentation](#core-logic-and-presentation)
+- [Object Pooling and Events](#object-pooling-and-events)
+- [ScriptableObject Configuration](#scriptableobject-configuration)
+- [Responsive Mobile Layout and Safe Area](#responsive-mobile-layout-and-safe-area)
+- [Audio, VFX and Localization](#audio-vfx-and-localization)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Testing and Quality Assurance](#testing-and-quality-assurance)
+- [Physical iPhone Validation](#physical-iphone-validation)
+- [Known Limitations](#known-limitations)
+- [Asset Credits](#asset-credits)
+- [Developer](#developer)
+
+The original Turkish development history is preserved in [`docs/DEVELOPMENT_LOG_TR.md`](docs/DEVELOPMENT_LOG_TR.md).
 
 ## Overview
 
-The player swaps adjacent gems on an 8x8 board, creates matches of three or more, and completes level objectives within a move limit. The campaign contains ten production levels. Special gems, cascade resolution, deadlock recovery, frozen-tile obstacles, local progression, and a responsive portrait HUD are implemented in C#.
+The player swaps adjacent gems on an 8x8 board, creates matches of three or more, and completes level objectives within a move limit. The campaign contains ten production levels. Special gems, cascade resolution, deadlock recovery, local progression, and a responsive portrait HUD are implemented in C#.
 
 Production flow:
 
@@ -134,15 +219,15 @@ Objective types:
 - `ActivateSpecialGem`
 - `ClearIce`
 
-Frozen tiles are implemented and tested in development level `9001`. They are not included in the 10 campaign levels. `ClearIce` is implemented for the obstacle rules and that development level.
-
 Stars are awarded only on a win, using the level score thresholds. Replaying a level keeps the best score and star count.
+
+Frozen tiles are implemented for development level `9001`. They are not part of the ten campaign levels. See [Frozen Tile Obstacles](#frozen-tile-obstacles).
 
 ## Frozen Tile Obstacles
 
 Frozen tiles belong to board coordinates, not to a gem instance. Ice durability ranges from 1 to 3. A match or special effect can damage a given ice cell at most once per resolution wave. `ClearIce` counts only fully destroyed ice cells.
 
-Frozen tiles are implemented and tested in development level `9001`. That level is excluded from the production catalog, main menu, and kingdom map, and it does not write `Gemora.Progress`. The 10 campaign levels do not include frozen tiles.
+Frozen tiles are implemented and tested in development level `9001`. That level is excluded from the production catalog, main menu, and kingdom map, and it does not write `Gemora.Progress`. The ten campaign levels do not include frozen tiles.
 
 ## Objectives and Progression
 
@@ -280,7 +365,7 @@ Android device validation has not been completed.
 - The project is not published on the App Store.
 - Texture compression remains disabled.
 - Shuffle has no dedicated animation.
-- Frozen tiles are implemented and tested in development level `9001`, but they are not included in the 10 campaign levels.
+- Frozen tiles are implemented and tested in development level `9001`, but they are not included in the ten campaign levels.
 - The settings panel opens from the main menu. Gameplay HUD does not include a separate settings button.
 - No project `LICENSE` file is present.
 
