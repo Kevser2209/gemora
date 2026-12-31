@@ -12,6 +12,27 @@ Gemora is a portrait match-3 project built to demonstrate gameplay systems, sepa
 
 The original Turkish development history is preserved in [`docs/DEVELOPMENT_LOG_TR.md`](docs/DEVELOPMENT_LOG_TR.md).
 
+## Screenshots
+
+All screenshots below were captured on a physical iPhone.
+
+<p align="center">
+  <img src="docs/media/main-menu.jpeg" alt="Gemora main menu captured on a physical iPhone" width="240" />
+  <img src="docs/media/gameplay.jpeg" alt="Gemora gameplay board captured on a physical iPhone" width="240" />
+  <img src="docs/media/level-map.jpeg" alt="Gemora kingdom level map captured on a physical iPhone" width="240" />
+</p>
+
+<p align="center">
+  <img src="docs/media/special-gems.jpeg" alt="Gemora special gems on the gameplay board captured on a physical iPhone" width="240" />
+  <img src="docs/media/victory.jpeg" alt="Gemora victory screen captured on a physical iPhone" width="240" />
+  <img src="docs/media/defeat.jpeg" alt="Gemora defeat screen captured on a physical iPhone" width="240" />
+  <img src="docs/media/settings.jpeg" alt="Gemora settings panel captured on a physical iPhone" width="240" />
+</p>
+
+## Gameplay Demo
+
+Watch the physical iPhone gameplay recording: [docs/media/gameplay-demo.mp4](docs/media/gameplay-demo.mp4)
+
 ## Overview
 
 The player swaps adjacent gems on an 8x8 board, creates matches of three or more, and completes level objectives within a move limit. The campaign contains ten production levels. Special gems, cascade resolution, deadlock recovery, frozen-tile obstacles, local progression, and a responsive portrait HUD are implemented in C#.
@@ -24,30 +45,14 @@ Production flow:
 
 | Check | Result |
 |---|---|
-| EditMode tests | 207/207 passed after repository sanitization |
+| EditMode tests | 207/207 passed |
 | Test classes | 23 |
 | Failed | 0 |
 | Skipped | 0 |
 | Physical iPhone | Installed and gameplay validated |
 | Layout | Responsive portrait board fitting validated |
 
-The 207/207 result is the verified EditMode run completed after repository sanitization, including the updated identity tests. PlayMode coverage, Android device validation, App Store publication, measured performance gains, and production readiness are not claimed.
-
-## Screenshots
-
-Media slots reserved for later integration:
-
-- Main menu
-- Kingdom level map
-- Gameplay board
-- Special gem activation
-- Victory screen
-
-No screenshot files are included in this revision.
-
-## Gameplay Demo
-
-A gameplay demo slot is reserved for later media integration. No demo file or external video link is included in this revision.
+The 207/207 result is the verified EditMode run, including the identity tests. PlayMode coverage, Android device validation, App Store publication, measured performance gains, and production readiness are not claimed.
 
 ## Technology Stack
 
@@ -129,7 +134,7 @@ Objective types:
 - `ActivateSpecialGem`
 - `ClearIce`
 
-The ten production levels do not place frozen tiles. `ClearIce` is implemented for the obstacle rules and the development frozen-tile level.
+Frozen tiles are implemented and tested in development level `9001`. They are not included in the 10 campaign levels. `ClearIce` is implemented for the obstacle rules and that development level.
 
 Stars are awarded only on a win, using the level score thresholds. Replaying a level keeps the best score and star count.
 
@@ -137,7 +142,7 @@ Stars are awarded only on a win, using the level score thresholds. Replaying a l
 
 Frozen tiles belong to board coordinates, not to a gem instance. Ice durability ranges from 1 to 3. A match or special effect can damage a given ice cell at most once per resolution wave. `ClearIce` counts only fully destroyed ice cells.
 
-A development level with ID `9001` exists for frozen-tile testing. It is excluded from the production catalog, main menu, and kingdom map, and it does not write `Gemora.Progress`.
+Frozen tiles are implemented and tested in development level `9001`. That level is excluded from the production catalog, main menu, and kingdom map, and it does not write `Gemora.Progress`. The 10 campaign levels do not include frozen tiles.
 
 ## Objectives and Progression
 
@@ -227,6 +232,7 @@ Assets/
   Tests/EditMode/      EditMode tests
 docs/
   DEVELOPMENT_LOG_TR.md
+  media/               Physical iPhone screenshots and gameplay demo
 Tools/
   generate_audio.py
   generate_app_icons.py
@@ -253,7 +259,7 @@ EditMode tests:
 
 **Window > General > Test Runner > EditMode > Run All**
 
-Last verified result, recorded after repository sanitization: **207/207** passed, **23** test classes, **0** failed, **0** skipped. `ReleaseIdentityTests` passed as part of that run.
+Last verified result: **207/207** passed, **23** test classes, **0** failed, **0** skipped. `ReleaseIdentityTests` passed as part of that run.
 
 Coverage includes match detection, board generation, special gems, scoring, hints, shuffle, objectives, progression, frozen tiles, HUD, results, menus, settings, audio, VFX, and responsive layout.
 
@@ -274,9 +280,8 @@ Android device validation has not been completed.
 - The project is not published on the App Store.
 - Texture compression remains disabled.
 - Shuffle has no dedicated animation.
-- Frozen tiles are implemented and tested, but they are not used in the ten production campaign levels.
+- Frozen tiles are implemented and tested in development level `9001`, but they are not included in the 10 campaign levels.
 - The settings panel opens from the main menu. Gameplay HUD does not include a separate settings button.
-- Current `ProjectSettings` clear the Unity Cloud project and organization identifiers and keep Cloud integration disabled. Those identifiers remain in the original local Git history.
 - No project `LICENSE` file is present.
 
 ## Asset Credits
