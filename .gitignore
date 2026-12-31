@@ -47,6 +47,59 @@ sysinfo.txt
 *.unitypackage
 *.app
 *.exe
+*.ipa
+
+# Generated iOS / Xcode output
+Gemora-iOS-Build/
+Gemora-iOS-Build-*/
+Gemora-iOS-Build*/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BackUpThisFolder_ButDontShipItWithYourGame.meta
+[Xx]code/
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Signing credentials, certificates and keystores
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.crt
+*.certSigningRequest
+*.pem
+*.p8
+*.key
+*.keystore
+*.jks
+*.keystore.meta
+*.jks.meta
+
+# Local environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Local Unity logs and temporary artifacts
+*.log
+*.pid
+*.pidb
+sysinfo.txt
 
 # Crashlytics
 crashlytics-build.properties
@@ -73,3 +126,7 @@ Thumbs.db
 
 # Plastic SCM
 .plastic/
+
+# Unused generated Dedicated Server settings
+/ProjectSettings/Packages/com.unity.dedicated-server/
+/ProjectSettings/Packages/

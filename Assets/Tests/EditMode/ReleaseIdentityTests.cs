@@ -23,8 +23,11 @@ public class ReleaseIdentityTests
         Assert.IsTrue(settings.Contains("AndroidMinSdkVersion: 26"));
         Assert.IsTrue(settings.Contains("defaultScreenOrientation: 0"));
         Assert.IsTrue(settings.Contains("iPhone: 1"));
-        Assert.IsTrue(settings.Contains("cloudProjectId:"));
-        Assert.IsTrue(settings.Contains("organizationId:"));
+        Assert.IsTrue(HasEmptyYamlScalar(settings, "cloudProjectId"));
+        Assert.IsTrue(HasEmptyYamlScalar(settings, "organizationId"));
+        Assert.IsTrue(settings.Contains("cloudEnabled: 0"));
+        string connectSettings = File.ReadAllText("ProjectSettings/UnityConnectSettings.asset");
+        Assert.IsTrue(connectSettings.Contains("m_Enabled: 0"));
         Assert.AreEqual("Kevser Unaldi", PlayerSettings.companyName);
         Assert.AreEqual("Gemora", PlayerSettings.productName);
         Assert.AreEqual("1.0.0", PlayerSettings.bundleVersion);
@@ -131,6 +134,27 @@ public class ReleaseIdentityTests
         Assert.AreEqual(OriginalIconSha256, Sha256(OriginalIconPath));
         Assert.IsTrue(GamePrefs.IsMemoryStore);
         GemoraTestIsolation.AssertProductionPreferencesUnchanged();
+    }
+
+    private static bool HasEmptyYamlScalar(string settings, string key)
+    {
+        string prefix = key + ":";
+        using (StringReader reader = new StringReader(settings))
+        {
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                string trimmed = line.TrimStart();
+                if (!trimmed.StartsWith(prefix))
+                {
+                    continue;
+                }
+
+                return trimmed.Substring(prefix.Length).Trim().Length == 0;
+            }
+        }
+
+        return false;
     }
 
     private static void AssertIcon(string path, int width, int height, bool expectAlpha)
