@@ -37,6 +37,8 @@
   <a href="docs/media/gameplay-demo.mp4"><strong>Watch Gameplay Demo</strong></a>
 </p>
 
+https://github.com/user-attachments/assets/1b00d687-bf52-4a6a-a58f-286387f172d4
+
 <p align="center">
   Physical iPhone gameplay recording.
 </p>
